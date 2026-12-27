@@ -31,7 +31,7 @@ The full responsibilities are in §9 of the [master prompt](master-prompt.md). "
 | [Gameplay Designer](https://ampcode.com/threads/T-01a2b5ee-8271-77f2-a93b-496abfdf4bc1) | Opus, High | `ACTIVE`, runs as assigned | `docs/design/gameplay/` |
 | [Game Design Expert](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189) | Opus, High | `ACTIVE`, runs as assigned | No files; returns independent design reviews |
 | Creative Quality Director | Opus, High | `PLANNED` | No files; returns quality gate reviews and can reject work |
-| Technical Architect | Opus, High | `PLANNED` | `docs/architecture/` except `feasibility/` and `performance.md` |
+| [Technical Architect](https://ampcode.com/threads/T-46f8c225-58b7-45bb-baf8-6d90bb6437ff) | Opus, High | `ACTIVE`, runs as assigned, without the BAKAS definition | `docs/architecture/` except `feasibility/` and `performance.md` |
 | Software Engineer | Opus, High | `PLANNED` | `docs/architecture/feasibility/`; all code and tests, inside an approved scope |
 | [Art Director](https://ampcode.com/threads/T-01a2b5ee-b1d3-7780-9873-c7639c01e09b) and Asset Creator | Astra, Medium | Art Director: `ACTIVE`, runs as assigned; temporary, for written planning without images ([Q-002](open-questions.md#for-joff-before-specific-work-starts)). Asset Creator: `PLANNED` | Art Director: `docs/art/` except `characters/`, `environments/` and `asset-registry.md`. Asset Creator: `docs/art/asset-registry.md`; `assets/` inside an approved scope |
 | [UI/UX Designer](https://ampcode.com/threads/T-01a2b5ee-8f05-724f-b2f7-c6fa87f410d5) | Astra, Medium | `ACTIVE`, runs as assigned | `docs/ui/` |

@@ -1,0 +1,273 @@
+# How should BAKAS be built? (RB-08)
+
+**Owner:** Technical Architect · Topics 14 (technical part) and 19 · Pre-production, 27 Dec 2026 · **PROPOSED.** Passed independent review by a Software Engineer agent on 27 Dec 2026, with minor fixes applied. Joff has not approved an engine or this structure.
+
+**PROPOSED: keep each case as a package of data, text and art that no engine owns, and build one player that can play any package.** A new case is then new files, not new code. A program can check every scene before anyone opens the game, and the content survives if the engine changes.
+
+The [engine comparison](engine-comparison.md) recommends Godot 4.8, on a condition. This page works with any of the three engines there. Joff approves the architecture (Q-018). Nothing here is built, and the folders named below do not exist.
+
+## Three ways to hold the content
+
+| | A. Engine-neutral packages (recommended) | B. Content made inside the engine | C. A script for each level |
+|---|---|---|---|
+| How a level is made | Data and text files, plus art, checked by a separate program | Arranged in the engine's editor and saved in its own format | Code written for each level |
+| Strength | Checks run without the engine; changes are easy to review; survives an engine change | Fastest to see; uses the editor's own tools | Any level can do anything |
+| Weakness | We must build the checker, the shot player and a preview, in any engine | Tied to one engine; its checks need that engine | Every level can break in its own way |
+| New case without new code | Yes | Mostly | No, which fails [section 20](../management/master-prompt.md) |
+
+**We recommend A, with one part of B:** motion that data describes poorly, such as rain or mist, may be an effect made in the engine. The package refers to it by name and gives a still version.
+
+**What would change this:** if the test shot (T4) takes much longer to describe in data than to arrange in the editor, make cutscenes in the engine's editor and keep the levels as data. That weakens Flutter, so compare Godot and Unity again.
+
+## The parts
+
+| Part | What it does | What it must not do |
+|---|---|---|
+| **Case package** | Holds levels, cutscenes, text, sound and art | Contain code |
+| **Rules** | Decides taps, hints, clocks, states and completion | Draw anything, or know which engine or case it runs in |
+| **Scene view** | Draws the picture, zooms, and turns a finger position into a place in the picture | Decide whether a tap was correct |
+| **Cutscene player** | Plays a list of shots and lines | Change progress, except to report that it ended |
+| **Interface** | Shows the list, settings and case file, and speaks | Repeat a rule |
+| **Save** | Stores and restores progress | Know what a level means |
+| **Checker** | Tests packages on a computer, before the game opens them | Ship with the game |
+
+Keeping the rules separate lets the QA plan's automated tests run in seconds with a simulated clock. Write the expected results, such as "this tap finds this object", as data too, so they would still apply after an engine change.
+
+## The picture and the finger
+
+**One coordinate system.** Every shape is stored in scene units: 3,840 wide and 2,160 high, whatever size the art is exported at. A larger or smaller export then needs no change to the data.
+
+```text
+fit    = the smaller of (view width ÷ 3840) and (view height ÷ 2160)
+screen = view center + (scene point − camera center) × fit × zoom
+scene  = camera center + (screen point − view center) ÷ (fit × zoom)
+```
+
+**One function does this** for drawing, taps, hints and the test overlay. Two versions would drift apart, and taps would miss.
+
+**Shapes are stored; tap squares are calculated.** The visible shape grows with zoom. The 9 mm square does not, so it is worked out on screen from the shape's center:
+
+```text
+side = the larger of the chosen tap size (9 mm, or 14 mm if offered) in pixels
+       and the platform's minimum control size
+```
+
+The shape and the square together are the **selection area**. Under AX-18, the 14 mm setting applies in full only at full zoom, because at 1× the areas may not fit. Below full zoom, areas grow only as far as the 2 mm gap allows. The exact steps are not designed yet, and the checker must test them once they are.
+
+The order of tests follows [Rules 2](../design/gameplay/hidden-object-rules.md#2-a-tap-has-one-result): guard, interface, visible shape, square with the nearest center, spent item, then wrong tap. [Taps](engine-comparison.md#taps-millimeters-are-the-hard-part) explains how to find real millimeters.
+
+**Drawing:** use one uncompressed picture with smaller copies for the zoomed-out view, which stops fine detail from shimmering. Add tiles only if art is wider than 4,096 pixels. Add GPU compression only if a phone test shows a need, and only after the Art Director compares the results.
+
+## A level as data
+
+A shortened example. **TEST ONLY, NOT CANON.** The names come from the interface draft's test copy. A real level lists 10 to 12 objects.
+
+```json
+{
+  "format": 1,
+  "level": "test-level-01",
+  "scene": { "art": "test-scene-01", "units": [3840, 2160] },
+  "list": ["mirror", "envelope"],
+  "items": [
+    {
+      "id": "mirror", "type": "named", "depth": "near", "hiding": [],
+      "shape": [[620, 1250], [980, 1250], [980, 1550], [620, 1550]],
+      "center": [800, 1400],
+      "hint": { "center": [1130, 1400], "radius": 730 }
+    },
+    {
+      "id": "drawer", "type": "container", "depth": "middle", "contains": "envelope",
+      "shape": [[2290, 1320], [2910, 1320], [2910, 1680], [2290, 1680]],
+      "center": [2600, 1500], "openArt": "test-drawer-open",
+      "hint": { "center": [2600, 1170], "radius": 730 }
+    },
+    {
+      "id": "envelope", "type": "contained", "depth": "middle", "hiding": [],
+      "shape": [[2430, 1380], [2770, 1380], [2770, 1620], [2430, 1620]],
+      "center": [2600, 1500]
+    },
+    {
+      "id": "trace-01", "type": "trace", "depth": "far", "hiding": ["context"],
+      "shape": [[1750, 570], [2050, 570], [2050, 830], [1750, 830]],
+      "center": [1900, 700], "closeView": "test-trace-close",
+      "hint": { "center": [2230, 700], "radius": 730 }
+    }
+  ],
+  "props": [
+    { "id": "jar", "shape": [[300, 500], [600, 500], [600, 800], [300, 800]] }
+  ],
+  "next": "test-cutscene-02"
+}
+```
+
+Text lives apart, one file for each language, with the same keys:
+
+| Key | Filipino | English |
+|---|---|---|
+| `mirror.name` | Basag na side mirror | Broken side mirror |
+| `envelope.name` | Punit na sobre ng liham | Torn letter envelope |
+| `trace-01.question` | Ano ang naiwan dito? | What was left here? |
+
+- **Each object also needs** a description, a plain picture (AX-04), a silhouette, accepted names and its identifying cue. The last two are for reviewers and stay out of the game.
+- **A recorded line** uses the same key as its text, so a missing recording is easy to find.
+- **A trace with several marks** has a list of shapes and centers. **A second object that also counts** gets its own item, which names the entry it completes.
+- **Unlisted props** have an ID and shape, so the checker can count them and keep them outside selection areas. They never react. A prop that partly covers a find does not count toward the total and is not listed here.
+- **A contained object uses its container's hint circle,** which must hold both.
+- **IDs never change or get reused** after release, because saves refer to them. An object or trace with a new meaning gets a new ID. IDs are compared alphabetically where the rules ask for the lower one.
+
+**The case's data file** lists its levels and cutscenes in order, and what each one unlocks. It needs no branching, because no approved design asks for it.
+
+## Cutscenes
+
+The format is `OPEN` (Q-015), so the player should support the proposed mix and nothing more.
+
+| Option | Strength | Weakness |
+|---|---|---|
+| **A list of shots and lines (recommended)** | Covers stills, layered motion and dialogue. Subtitles, skipping and reduced motion work the same everywhere | Complex movement is awkward to describe |
+| Scenes made in the engine's animation editor | Best for rich movement | Tied to the engine, and each scene must handle pausing, skipping and reduced motion |
+| Finished video files | Looks the same on every phone, and suits full animation | Lines cannot wait for the player, and a change means a new export |
+
+Each shot names its picture layers, their start and end positions, a still version, and its lines with speaker, text and sound. **A line waits for the player** (AX-22). Every cutscene must have a summary for skipping and a text version (AX-23). The checker rejects one without them.
+
+## Saving
+
+| Option | Strength | Weakness |
+|---|---|---|
+| **A full snapshot after every action (recommended)** | Simple to load and to test. It is only a few kilobytes | Rewrites the whole file each time |
+| A log of every action | Shows how a player got there | Must be replayed to load, and old logs can break when rules change |
+
+1. Write the new save to a temporary file, then rename it into place as one of two copies. It replaces a missing or damaged copy first, otherwise the older one. Each copy has a counter and a checksum.
+2. On loading, if both copies pass their checksums, use the newer. If one is damaged, show the progress in the other and offer Resume, because the damaged one may have been newer. Never roll back silently. A missing copy is not damage. With one copy, use it. With none, start a new game. If neither passes, show the choices in the [interface draft](../ui/interface-direction.md#pause-read-and-recover).
+3. Keep settings, each case and an unfinished replay in separate files, so one damaged file cannot harm the others. To remove a replay, do not delete its files. Write its next save as "no replay", or as the new replay if the player chose Start again or started another. Otherwise, a sudden close between two deletions could bring the old one back. If there is no replay file, there is no replay. If there is no settings file, use the default settings. Ignore a replay whose level is not complete in the case's save.
+4. Store waits as time remaining and count them with a clock that ignores the phone's date. Changing the date then never shortens a hint (QT-24).
+
+Each save starts with a format number. Together, the case and replay saves hold everything in [Rules 11](../design/gameplay/hidden-object-rules.md#11-leaving-and-replaying). **The case's save** holds its current level, including the ID, type, container and completed entry of each item and whether the [restart message](#when-an-update-changes-a-level) is still waiting. It also holds one trace ID for each completed level. **The replay's save** holds the same details for its own level only, and never the trace IDs of completed levels. The game must be able to read every save format it has ever released.
+
+**This covers the game being closed. Losing power is harder**, because Godot does not force data to the disk. The second copy helps, but several recent actions could still be lost. If that matters, add a small native call that forces the save to disk. T5 does not test power loss. Cloud saves are left out until someone asks for them.
+
+### When an update changes a level
+
+**PROPOSED, agreed with the Gameplay Designer:** restart an unfinished level only if the update adds, removes or replaces an item, changes an item's type, container or the entry it completes, or replaces the trace.
+
+The [full rule](../design/gameplay/hidden-object-rules.md#when-an-update-changes-an-unfinished-level) says when the game checks, what a restart clears and how a hint in use follows its object.
+
+- **What counts as a change:** a different set of item IDs, or a different type, container or completed entry for any item. The trace is an item too. Unlisted props do not count. The game compares these with the save.
+- **Why a person confirms each ID:** the game cannot see that a redrawn object or reworded trace now means something else. A new meaning needs a new ID, and anything that is still the same thing keeps its ID. To help, the checker compares each package with the last released one, and lists every redrawn scene and every item whose name, shape, cue or trace text changed. It also compares every new ID with all IDs ever released, because a player who skipped updates may still have an old one in a save. This needs a kept list of released IDs and what each one meant.
+- **What keeps all progress:** moved objects, redrawn art, new tap areas or hint circles, a new list order, and corrected names, texts or translations.
+- **What always stays:** completed levels, the case file and settings. A level is complete once the trace's close view opens. The case file stores level IDs, so a completed level shows its current trace. An unfinished replay follows the same rule as an unfinished level.
+- **How a replaced trace is marked as updated:** the save keeps one trace ID for each completed level, and the case file shows the mark while that ID differs from the current trace's. The ID is set once, in the save that completes the level. After that, it changes only when the player opens the entry in the case file. Seeing the new trace in Understand or in a replay does not change it.
+- **A level left in Understand** is already complete, so the game must check for that before it compares items. It shows the current trace, does not restart the level, and does not set the saved ID again when Understand reopens or the player continues. The entry is then marked as updated.
+- **What the player sees:** a short message at Arrive that says why, and that the case is safe. It stays until they press Start, even if they leave and return or another update arrives. It is left out only if they had never pressed Start, because there was no search to lose. The level starts with a hint ready, and no cutscene replays.
+- **Why the save remembers the message:** after a restart, the save holds the new items and the level is back at Arrive, so nothing else shows that a search was lost. In the same save as the restart, the game marks the message as waiting if the level was past Arrive. If it was still at Arrive, the mark stays as it was. Pressing Start clears it. An unfinished replay has its own mark. Choosing Start again removes that mark with the old replay save.
+
+This rule does not cover adding, removing or reordering levels. Do not ship such an update until it has its own rule.
+
+Avoid updates that force a restart unless a level is broken or unfair. **The strongest alternative** is to keep progress by ID. Choose it if such updates become common, or if tests show that players with access needs take much longer to finish a level.
+
+## Loading and memory
+
+- Hold one scene at a time. Load the next cutscene's pictures while the trace explanation is open, and release the scene when the cutscene starts.
+- Load list pictures only when the list opens.
+- Release scene art when the game goes to the background if memory runs short. The save already holds the progress.
+- If loading takes more than a moment, show the loading screen. If it fails, offer Retry and Back, as the interface draft asks.
+- **For one case, ship everything at install,** using an install-time asset pack on Android. Consider separate downloads when a second case exists, or if the 200 MB warning puts players off. [Sizes](engine-comparison.md#memory-and-download-size) shows the sums.
+
+## Language and accessibility
+
+Build these in from the first slice, because each is costly to add later:
+
+- No text in code or inside pictures, unless the same words are also given as text (AX-10).
+- Test every screen with the longest Filipino name at 200% size.
+- Every control has a spoken name, role and state. The scene picture is one element with a short description, so it does not reveal where objects are.
+- The game reads the phone's text size and reduced motion when it can, and always offers its own settings.
+- Speech looks for a recorded line first, then the phone's voice for that language, then shows a clear notice that none is available. **How recorded speech and VoiceOver work together needs a phone test (T1).**
+
+## Checking scenes by program
+
+| Option | Strength | Weakness |
+|---|---|---|
+| **A separate checker (recommended)** | Runs on any computer and on every change, without an engine | A new tool to build |
+| A check inside the engine's editor | Shows problems while arranging | Runs only where the engine runs |
+| Checking by hand | Nothing to build | 74 finds in a case, at two tap sizes, on every phone |
+
+**It fails a level** when any of these is true:
+
+- An ID is repeated, an ID that was not in the last release matches one from an earlier release, or a picture, name, text or recording is missing in any launch language.
+- A listed object has no shape, or a selection area leaves the picture.
+- Selection areas that are live together overlap or sit closer than 2 mm on any test phone, at 9 mm and 1×. Marks of one trace may overlap. If the game offers 14 mm, it checks that too, at full zoom.
+- There are too few unlisted props, or a listed one overlaps a selection area.
+- Counts, spread, depth, hiding factors or containers break the [scene requirements](../design/gameplay/hidden-object-rules.md#requirements-for-every-scene).
+- A hint circle is too small, does not hold its target's whole selection area, or has its center inside that area, at the largest tap size offered.
+- The art is too narrow for the chosen zoom.
+- A cutscene has no summary, text version or still version, or a subtitle is too long.
+
+**It also draws a picture for people:** the scene at each phone's size, with every shape, square and hint circle on top. A person compares it with the art (QT-06), because a program cannot tell whether a shape sits on the right object.
+
+**It cannot judge** whether an object is recognizable, fair, well drawn or culturally right. Those checks stay with people and reviewers.
+
+For the slice, 13 finds and one container can be typed in and checked on the overlay. A drawing tool for shapes becomes worthwhile for a whole case.
+
+## The path of a picture into the game (topic 14)
+
+This is the technical part. The Art Director owns creation and review, in the [consistency strategy](../art/consistency-strategy.md).
+
+1. **Master.** The approved original at full size, with layers if it has them. It is never edited in place; a change makes a new version.
+2. **Record.** One small file for each version, with every field in [section 16.2](../management/master-prompt.md) and a checksum of the master.
+3. **Export.** A program makes the game's copies from the master, always with the same settings. Nobody edits an export by hand.
+4. **Check.** The program confirms that the record says approved, the checksum matches, the size is right and the color profile is sRGB.
+5. **Compare.** A reviewer looks at the export beside the master on a test phone (QT-44).
+
+**Master size:** at least 4,320 × 2,430 for a scene, which gives 2× zoom on the example tablet, or 6,480 × 3,645 for 3×. If tablets were dropped, 3,840 × 2,160 and 5,760 × 3,240 would cover the example phones. **Settle zoom before final art starts**, because enlarging a finished picture cannot add detail.
+
+### Where masters should live
+
+**This repository is public, so any art saved here is published.** The art license is also undecided (Q-027).
+
+| Option | Strength | Weakness |
+|---|---|---|
+| **Private storage for masters, with records and checksums here (recommended)** | Nothing is published by accident | A second place to manage, and someone must choose and pay for it |
+| GitHub's large file storage in this repository | One place for everything | Public. Every version counts toward [10 GiB of free storage, and every download toward 10 GiB of bandwidth][lfs] |
+| Ordinary files in this repository | Simplest | Public and permanent. GitHub [blocks files over 100 MiB][gh-size] |
+
+Records here must leave out private links and unpublished story details. The choice of storage is Joff's, because it may cost money.
+
+## Where files would go (Q-024)
+
+**PROPOSED** for the Project Manager and the Steward. Do not create these until Joff approves the engine, this structure and the start of implementation.
+
+| Folder | Holds |
+|---|---|
+| `docs/` | As now |
+| `content/cases/<case>/` | Levels, cutscenes and text for one case |
+| `content/records/` | Asset records and checksums |
+| `game/` | The engine project |
+| `tools/` | The checker and the art exporter |
+
+This replaces the `assets/` tree sketched in section 22, because masters would not live here.
+
+## Left out on purpose
+
+Accounts, online features, cloud saves, analytics, branching stories, a puzzle system, a level editor and downloadable cases. No approved design needs them. Each could be added later without changing the parts above.
+
+## Risks
+
+| Risk | Response |
+|---|---|
+| Millimeters are wrong on an unlisted phone | Extend the list of measured phones, and leave spare room in each scene. The platform minimum cannot correct a wrong density |
+| The data format grows into a programming language | Refuse conditions and scripts in level files. A need for one is a design question first |
+| Screen reader support is added late | T1 comes first, and the slice must pass it |
+| An engine update breaks something | Fix the version for each release, and update between releases |
+| A few people know the format | Keep one worked example and a clear error message for every check |
+
+## What we could not verify
+
+1. None of this has been built. Save size, load order and the checker are designs.
+2. The example passes our geometry checks at 1× for the iPhone SE and the Galaxy A07, with tap areas of 9 and 14 mm. Nobody has drawn it, and it is too short to pass the count and spread rules.
+3. How each engine's screen reader handles a zoomed picture and recorded speech is unknown.
+4. We did not compare private storage services or their prices.
+5. Every limit taken from another document is still a proposal.
+
+GitHub's pages were opened on 27 Dec 2026. The engine comparison lists the other sources.
+
+[lfs]: https://docs.github.com/en/billing/concepts/product-billing/git-lfs
+[gh-size]: https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github

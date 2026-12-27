@@ -1,6 +1,6 @@
 # Case and level progression
 
-**Owner:** Gameplay Designer. **Version:** 0.7, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.3 on 27 Dec 2026. Version 0.4 updated what the paper test can show. It passed independent review with minor fixes, which version 0.6 applies. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.9, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.3 on 27 Dec 2026. Version 0.4 updated what the paper test can show. It passed independent review with minor fixes, which version 0.6 applies. Version 0.8 lit the kitchen example with a kerosene lamp and rewrote the comparison to match. It passed independent review with minor fixes, which version 0.9 applies. Joff has not approved it.
 
 **Recommendation (PROPOSED):** a case has 6 levels in 4 places, with two places returning changed. The first level should be a small, lit indoor place.
 
@@ -140,23 +140,35 @@ Both use level 1's 10 objects and RB-03's two phones. The size a find needs depe
 | 2 m | About 12 cm (14) | About 9 cm (11) |
 | 3 m | About 18 cm (21) | About 14 cm (16) |
 
-| Question | Outdoor: shed bench and tricycle at night | Indoor: kitchen corner under one bulb |
+| Question | Outdoor: shed bench and tricycle at night | Indoor: kitchen corner lit by one kerosene lamp |
 |---|---|---|
 | Can the frame be close enough? | Only by choosing. Shed and tricycle together need about 3 m, so finds must be about 18 cm or larger on the SE and 14 cm on the A07. The bench alone fits in 2 m | Yes. A counter, shelf and floor fit in 1.5 to 2 m |
-| Ordinary things that may be large enough | 18: lantern, bag, basket, pail, fuel can, spare tire, radio, hat, folded sack, raincoat, poster, route sign, broom, blanket, bottle crate, seat cushion, water jug, cardboard box | 30: cooking pot, kettle, pan, basin, water dipper, plates, serving tray, winnowing basket, vacuum flask, lamp, radio, clock, calendar, glass jar, chopping board, pail, stool, market basket, bag, hat, framed photo, mirror, folded cloth, broom, charcoal stove, clay water jar, coconut grater, mortar, rice sack, egg tray |
+| Ordinary things that may be large enough | 18: lantern, bag, basket, pail, fuel can, spare tire, radio, hat, folded sack, raincoat, poster, route sign, broom, blanket, bottle crate, seat cushion, water jug, cardboard box | 31: cooking pot, kettle, pan, basin, water dipper, plates, serving tray, winnowing basket, vacuum flask, lamp, radio, clock, calendar, glass jar, chopping board, pail, stool, market basket, bag, hat, framed photo, mirror, folded cloth, broom, raised clay stove, firewood, clay water jar, coconut grater, mortar, rice sack, egg tray |
 | Enough for level 1? It needs 10 finds and 5 props | Yes, with 3 to spare | Yes |
-| Enough for place A? Levels 1 and 4 need 22 different listed objects | **No, 4 short** | Yes, with 8 to spare before any fail a check |
-| Where objects can sit | Bench, floor and posts. Sky, rain and dark road stay empty | Wall, shelf, counter, table and floor |
-| Random layouts that fit [10 mixed objects and a trace](hidden-object-rules.md#do-the-objects-fit-on-a-phone) | SE: **26%**. A07: **100%**. Both at 55% usable | SE: **96%**. A07: **100%**. Both at 80% usable |
-| Fair light | Hard. A lamp and headlight leave deep shadow, and rain adds reflections | Easier. One bulb can light every surface |
-| Believable containers | A bag or the tricycle's compartment | Cabinet, drawer, jar or covered pot |
+| Enough for place A? Levels 1 and 4 need 22 different listed objects | **No, 4 short** | Yes, with 9 to spare before any fail a check |
+| Where objects can sit | Bench, floor and posts. Sky, rain and dark road stay empty | Wall, shelf, counter, table and floor, where the lamp reaches |
+| Random layouts that fit [10 mixed objects and a trace](hidden-object-rules.md#do-the-objects-fit-on-a-phone) | SE: **26%**. A07: **100%**. Both at 55% usable | SE: **96%**. A07: **100%**. Both at 80% usable, **if the lamp lights that much** |
+| Fair light | Hard. A lamp and headlight leave deep shadow, and rain adds reflections | Also hard, but easier to plan. The room is dry, the walls return some light, and the lamp can stand among the finds. Corners, the backs of shelves and the floor under a counter still go dark |
+| Believable containers | A bag or the tricycle's compartment | Lidded basket, jar, covered pot or simple cabinet. RB-05 found that about half of rural Leyte homes in 1980 stored things in baskets instead of cabinets. It does not say whether the baskets had lids |
 | Trace | Strong: marks on a wet floor can tell a story at once | Good: something moved, missing or facing the wrong way |
 | Mood and identity | Stronger hook, and a more distinctive picture | Everyday Filipino life first, which fits level 1's job |
-| Main art risk | Tricycle construction, wet surfaces and night light must all be right | Household details must suit the region and period |
+| Main art risk | Tricycle construction, wet surfaces and night light must all be right | Household details must suit the region and period, and lamplight must look real and still show every find |
 
-The object lists and sizes are everyday estimates, and the 55% and 80% shares are assumptions. On the SE, the vacuum flask, water dipper, glass jar and clock sit near the size limit. The Hidden-Object Scene Designer must measure real examples, and research must confirm that each object suits the region and years (RB-05). A different writer could find more objects for either place.
+The object lists and sizes are everyday estimates, and the 55% and 80% shares are assumptions. On the SE, the vacuum flask, water dipper, glass jar and clock sit near the size limit. Firewood counts only as a bundle, because single sticks are too thin, and the raised stove may serve better as a surface than as a find. **The kitchen has just enough large objects on paper:** without those six, and without the lamp itself, 24 remain for the 22 that place A needs. That leaves only 2 to spare, and level 4's two containers may use them up. Find more candidates before choosing the place. The Hidden-Object Scene Designer must measure real examples, and research must confirm that each object suits the region and years. [RB-05](../../research/period-references.md#the-kitchen-wood-fire-clay-stove-baskets-carried-water) supports the raised clay stove, firewood and kerosene lamp for rural homes, but its evidence comes from other years or provinces. A different writer could find more objects for either place.
 
-**We recommend an indoor first level.** It has simpler light, more surfaces and enough objects for two visits, and it can show ordinary life before anything goes wrong. **Fit is not the reason:** it favors the indoor scene on the SE, but on the A07 both scenes have room. The outdoor scene is possible for a single level of 10 objects. We are fairly confident about light, surfaces and supply, and unsure about the appeal, because players may find the outdoor scene more exciting.
+**We still recommend the indoor first level, but no longer for its light.** It has more surfaces, better places for containers and enough objects for two visits, and it can show ordinary life before anything goes wrong. **Fit is not the reason:** it favors the indoor scene on the SE, but on the A07 both scenes have room. The outdoor scene is possible for a single level of 10 objects. We are fairly confident about surfaces and supply. We are unsure about light, and about the appeal, because players may find the outdoor scene more exciting.
+
+**Fair light is now the kitchen's main risk.** A kerosene lamp is much dimmer than a bulb. RB-05 gives 10 to 15 lumens for a portable one, "a small, dim pool of light". That light also falls off fast. Without light from the walls, an object 1.5 m from the flame gets about a ninth of the light of one at 0.5 m. Dark areas cost room as well. If only 70% of the picture can hold finds instead of 80%, the share of random SE layouts that fit drops from 96% to 79% with 10 objects, and from 51% to 20% with the 12 that level 4 needs. On the A07, all of them still fit. These figures are optimistic for a lamp. The model blocks one patch and checks only each area's center, while real lamplight fades in every direction and can leave part of an object dark.
+
+So the kitchen has conditions too. The distances and shares are untested:
+
+- stand the lamp among the finds, with every find within about 1 m of it. In a 2 m wide picture, that means near the middle;
+- paint the lamplight brighter than in life if needed, but keep the lamp as the believable source of every highlight and shadow;
+- check every find, and the inside of every open container, for contrast and in grayscale as [RB-03](../../ui/object-size.md#3-check-the-light-and-identity) describes, and put dark pots and pans against something lighter;
+- if the SE is supported, light at least 80% of the picture well enough to hold finds;
+- keep the flame steady, because the [accessibility page](../../ui/accessibility.md) asks for no flickering lamps. Keep the stove unlit, because a fire would be a second light that flickers.
+
+**The same kitchen by day is the safer choice for light,** with light from a window or door. It keeps every advantage above, so nothing in this comparison favors the lamp over daylight. Use the lamp only if the story or mood needs it and the finds pass the checks above. Moving the lamp to level 4 is riskier, because that level has 12 objects and two containers. A pressure lamp is brighter, at 40 to 100 lumens, but only 2% of homes used one in the survey RB-05 cites, so it would need a reason to be there.
 
 **This does not reject *Huling Biyahe* as the first case.** It can still open outdoors in its cutscene and begin play in a small indoor place linked to the driver, if the Story Orchestrator finds a true reason for one. The shed suits level 3, which is used once and has no container. If the SE is supported, ask for 10 objects there instead of 12. Level 5 is also used once, but it is the hardest level and has two containers.
 
@@ -171,7 +183,7 @@ If the first playable level must be the shed, use these conditions:
 
 If the brief fails any of them, use another place. An outdoor scene by day, such as a market stall or yard, may avoid the light problem and is worth comparing later.
 
-**What would make us look again.** The paper test uses line drawings without light or reflections, so it cannot reverse this choice. If testers call several indoor objects hidden or misnamed, or most would rather play the outdoor drawing again, we would review both briefs. Only real scene images, tested with players, could settle it, and those need Joff's permission (Q-003).
+**What would make us look again.** The paper test uses line drawings without light or reflections, so it cannot reverse this choice. If testers call several indoor objects hidden or misnamed, or most would rather play the outdoor drawing again, we would review both briefs. A lamplit kitchen picture would tell us most, because light is now its main risk. Only real scene images, tested with players, could settle the choice, and those need Joff's permission (Q-003).
 
 ## Values to test
 

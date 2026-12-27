@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.7, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.8, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -218,7 +218,7 @@ The Audio and Sound Designer owns the direction. The design needs ambience for e
 
 | Situation | Proposed behavior |
 |---|---|
-| The player leaves in the middle of a level | Every find and opened container, the recharge and pause time left, and any hint in use are saved. The level resumes there, at the starting zoom |
+| The player leaves in the middle of a level | Every find and opened container, the recharge and pause time left, and any hint in use are saved. The level resumes there, at the starting zoom. **PROPOSED** exception: if an update changes a level's items or trace, an unfinished search in that level [starts again](gameplay/hidden-object-rules.md#11-leaving-and-replaying) |
 | The player taps an object already found | Nothing happens, and it does not count as a mistake |
 | A tap could belong to two objects | Only things still unfound or unopened count. The one whose visible shape contains the tap reacts. If there is none, and the tap is inside more than one tap area, the one with the nearest square center reacts. At 9 mm, a scene passes only if the tap areas of things still unfound or unopened do not overlap. The rules page gives the [full order](gameplay/hidden-object-rules.md#2-a-tap-has-one-result) |
 | A hint is used while the scene is zoomed in | The view centers on the hint circle and zooms out only as far as needed to show the part inside the picture. One press of a separate return control goes back to the place and zoom the player last chose. The second step uses the zoom the player last chose, centers on the object, and zooms out only if its outline does not fit. If the whole circle, or the whole outline at the zoom the player last chose, is already in view, nothing moves |

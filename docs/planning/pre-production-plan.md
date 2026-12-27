@@ -1,12 +1,12 @@
 # BAKAS Pre-production Plan
 
-**Owner:** Game Planning Lead. **Version:** 0.4, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.5, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Pre-production ends when Joff can decide, from evidence, whether to plan a first playable slice. This plan lists the choices he needs to make, the research behind them, and what is missing for the 25-topic proposal in section 25 of the master prompt.
 
 The [roadmap](../management/roadmap.md) holds milestones, dependencies, review gates and risks. The [Decision Register](../management/decision-register.md) and [Open Questions](../management/open-questions.md) hold the official records. All options and recommendations here are **PROPOSED**.
 
-**Reviewed research now informs most of the leans below, but Joff has approved none of them.** Seven of the ten [research briefs](#research-needed) have a reviewed page. An eighth has a reviewed method, but its image test is not authorized. The last two, on engines and audio, have no result on `main`. A review checks that a page is sound. It does not approve what the page recommends.
+**Reviewed research now informs most of the leans below, but Joff has approved none of them.** Eight of the ten [research briefs](#research-needed) have a reviewed page. A ninth has a reviewed method, but its image test is not authorized. The last, on audio, has no result on `main`. A review checks that a page is sound. It does not approve what the page recommends.
 
 ## Decisions for Joff
 
@@ -39,7 +39,7 @@ Stage 5 brings these to Joff together, with the evidence for each. They are grou
 |---|---|---|---|
 | Hidden-object rules | [List, then trace; evidence on the list; trace question from the start](../design/gameplay/hidden-object-rules.md#the-choice-for-joff) | List, then trace, with unlimited recharging hints | Test results showing that the trace feels like a delay |
 | Collecting a hinted object with the hint button | [A setting that is off by default; always on; never](../design/gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button) | The setting | Players who need it and miss it, or others who use it and skip the search |
-| Case length | Five levels; six levels; eight to ten levels | Six levels, with no length in minutes. The [margin over five is small](../design/gameplay/level-progression.md#case-length) | Timed play by both kinds of player, a first case with only five true discoveries, and player expectations at the chosen price and platform |
+| Number of levels in a case | Five levels; six levels; eight to ten levels | Six levels, with no length in minutes. The [margin over five is small](../design/gameplay/level-progression.md#case-length) | Timed play by both kinds of player, a first case with only five true discoveries, and player expectations at the chosen price and platform |
 
 **No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 30 to 42 minutes and a newcomer about 61 to 88. Both are untested.
 
@@ -58,7 +58,7 @@ The [Game Design Document](../design/game-design-document.md#case-length) shows 
 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
-| Engine and architecture | To be shortlisted by the Technical Architect | None | Platforms, scene needs and content tools |
+| Engine and architecture | Engine: [Godot 4.8, Flutter or Unity](../architecture/engine-comparison.md#the-choice). Content: [packages that no engine owns; content made inside the engine; a script for each level](../architecture/architecture-options.md#three-ways-to-hold-the-content) | Godot 4.8, only if it passes tests on real phones. Flutter is a close second and Unity is third. With any engine, keep each case as a content package that no engine owns | The [phone tests](#permissions-needed-earlier), above all whether the iPhone screen reader can reach the game's buttons. Platforms and scene needs could also change it |
 | Audio direction | Licensed, commissioned or generated sources; with or without voices | None | Rights, cost and language choice |
 | Interface direction | Controls that look like objects in the case; plain controls that stay out of the way; a mix | A mix, as the reviewed [interface direction](../ui/interface-direction.md) proposes: plain controls during the search, and a mark from the trace that carries into the case file. No choice is needed until there is an art direction | Readability on the smallest screen, and accessibility findings |
 
@@ -77,6 +77,7 @@ Each of these informs a larger decision. None is approved, and none starts from 
 1. **Concept images during Stage 4.** Joff cannot compare art directions without seeing them, and section 17 calls its consistency test "approved". The team needs his permission for a limited set of test images. He has already been asked about the first two images of the forest study, so do not repeat that question. The section 17 test and the comparison of art directions are separate requests ([Q-003](../management/open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)).
 2. **A paper test with invited people.** It would give a first answer on the trace, the hint pause and the time for each find. It needs [eight people who have not seen the scenes](../design/gameplay/hidden-object-rules.md#paper-test-plan) and a person to draw two scenes by hand. It also needs named people to run the sessions and hold the testers' details. Agents cannot stand in for any of them. The test times four experienced players and four newcomers separately. It can suggest that an estimate is wrong, but it cannot set a case length. Contact with local readers is a separate part of the same request ([Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it)).
 3. **A small gameplay test before the slice plan.** Tap accuracy, zoom and hint waits cannot be judged on paper. We recommend a throwaway test with simple art before paying for slice-quality art ([Q-004](../management/open-questions.md#for-joff-before-specific-work-starts)).
+4. **Engine tests on real phones before the slice is built.** A small throwaway app would test [screen readers, scene loading, tap size, one cutscene shot and saving](../architecture/engine-comparison.md#what-only-a-prototype-can-answer). This is a separate request under [Q-018](../management/open-questions.md#for-joff-after-stage-4-research). A yes to the gameplay test in item 3 does not cover it.
 
 ## Research needed
 
@@ -91,7 +92,7 @@ Each brief should follow section 13 of the master prompt: several credible sourc
 | RB-05 | What did homes, roads, vehicles, clothing, work and technology look like in candidate regions and years? | Research Lead | Setting, art | Reviewed: [period references](../research/period-references.md) |
 | RB-06 | Which case themes could cause harm or raise the age rating? | Folklore Researcher | Case selection, age rating | Reviewed: [sensitive themes](../research/folklore/sensitive-themes.md) |
 | RB-07 | Can we keep one character and one place consistent across several images, at what cost and with what records? | Art Director | Art direction, cutscenes, budget | Method reviewed: [consistency strategy](../art/consistency-strategy.md). Image test not authorized |
-| RB-08 | Which engines suit the chosen platforms, zoomable scenes, tap areas, cutscenes, languages and content tools? | Technical Architect | Engine, architecture | No result on `main` |
+| RB-08 | Which engines suit the chosen platforms, zoomable scenes, tap areas, cutscenes, languages and content tools? | Technical Architect | Engine, architecture | Reviewed: [engine comparison](../architecture/engine-comparison.md) and [architecture options](../architecture/architecture-options.md). Based on documents; no engine has been run |
 | RB-09 | What are realistic sources, rights and costs for music, sound and voice? | Audio and Sound Designer | Audio, budget | No result on `main` |
 | RB-10 | Which accessibility practices work for games that depend on searching a picture? | Accessibility Specialist, UI/UX Designer | Rules, interface | Reviewed: [accessibility requirements](../ui/accessibility.md). No player has tested them |
 
@@ -107,7 +108,6 @@ The historical, cultural and visual reviewers check this research. They do not l
 
 - **Reviewed:** a specialist's page passed independent review and is on `main`.
 - **Outline:** a first version exists, but no specialist's page on `main` develops it.
-- **Direction only:** the master prompt gives guidance, and no option has been developed.
 
 | # | Topic | Now | Still needed | Lead |
 |---|---|---|---|---|
@@ -124,12 +124,12 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 11 | Folklore research | Reviewed: [RB-04](../research/folklore/case-traditions.md) and [RB-06](../research/folklore/sensitive-themes.md) | A named place for each case, and local readers | Folklore Researcher |
 | 12 | Art direction options | Written options are held until Q-027 is answered; none on `main` | Joff's answer on the license (Q-027), then permission for comparison images | Art Director |
 | 13 | Character and environment consistency | Reviewed: [written method](../art/consistency-strategy.md). Untested | Permission for the image test | Art Director |
-| 14 | Asset production pipeline | A written draft is held until Q-027 is answered; none on `main` | RB-07, storage and record format | Art Director, Technical Architect |
+| 14 | Asset production pipeline | The technical part is reviewed: [the path of a picture into the game](../architecture/architecture-options.md#the-path-of-a-picture-into-the-game-topic-14). A written draft of the rest is held until Q-027 is answered | RB-07, and Joff's choice of storage | Art Director, Technical Architect |
 | 15 | Audio direction | Outline: needs listed in [GDD](../design/game-design-document.md#audio-needs) | RB-09 | Audio and Sound Designer |
 | 16 | UI/UX direction | Reviewed: [interface direction](../ui/interface-direction.md) | Art direction, smallest phone, tests on devices | UI/UX Designer |
 | 17 | Accessibility | Reviewed: [accessibility requirements](../ui/accessibility.md) | Joff's answers to its [five decisions](../ui/accessibility.md#decisions-this-needs); tests with disabled players | Accessibility Specialist |
-| 18 | Engine and platform options | Platform evidence reviewed (RB-01 and RB-03). Engine open | RB-08 | Technical Architect |
-| 19 | Architecture options | Direction only | RB-08 | Technical Architect |
+| 18 | Engine and platform options | Reviewed: [engine comparison](../architecture/engine-comparison.md). No engine has been run | Joff's choice of platforms (Q-008); permission for the phone tests, then his choice of engine (Q-018) | Technical Architect |
+| 19 | Architecture options | Reviewed: [architecture options](../architecture/architecture-options.md). Nothing is built | The phone test of one cutscene shot, then Joff's choice (Q-018) | Technical Architect |
 | 20 | Vertical-slice scope | Outline below. QA's [acceptance criteria](../playtesting/qa-and-playtest-plan.md#proposed-criteria-for-accepting-the-slice) are reviewed | Case choice, cost estimate | Game Planning Lead |
 | 21 | MVP scope | Outline below | Case length and cost evidence | Game Planning Lead |
 | 22 | Production roadmap | Outline in [roadmap](../management/roadmap.md) | Schedule and budget after the slice estimate | Project Manager |
@@ -137,11 +137,10 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 24 | Risks and dependencies | Outline in roadmap | Updates from each discipline | Project Manager |
 | 25 | Outstanding decisions | Listed above | Evidence for each choice | Project Manager, Canon and Documentation Steward |
 
-**Three roles outside Stage 4's starting list have no result on `main` yet.** Section 24 names seven roles, and the master prompt allows more when they are needed. The [Agent Registry](../management/agent-registry.md#role-threads) says who has started.
+**Two roles outside Stage 4's starting list have no result on `main` yet.** Section 24 names seven roles, and the master prompt allows more when they are needed. The [Agent Registry](../management/agent-registry.md#role-threads) says who has started.
 
 | Role | When to start | For |
 |---|---|---|
-| Technical Architect | Now possible: RB-01 and RB-03 have given their platform evidence | RB-08 and topics 14, 18 and 19 |
 | Cutscene Director | When the RB-07 image test starts | Topic 7, so cutscene formats and image consistency are costed together |
 | Audio and Sound Designer | When the setting proposal is ready for review | RB-09 and topic 15 |
 
@@ -177,7 +176,7 @@ The slice ends by unlocking a next-location card, so progression can be tested w
 
 **The lean is Case 002, *Huling Biyahe*, with conditions.** It has a small situation, a clear human question, and a benchmark scene already described in section 17. Its creature can also stay unseen. RB-04 supports it as a first case under [eight conditions](../research/folklore/case-traditions.md#is-it-a-sound-first-case), because its subject comes close to real violence. *Ang Puno* is the strongest alternative.
 
-**We propose a small, lit indoor place for the first playable level.** The benchmark scene is a wide, dark, rainy road with few natural objects and poor visibility for searching. The Gameplay Designer [compared a close view of the waiting shed with an indoor kitchen corner](../design/gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level). The indoor place has simpler light, more surfaces and enough objects for two visits. This comparison used written layouts only, and players may find the outdoor scene more exciting.
+**We propose a small, lit indoor place for the first playable level.** The benchmark scene is a wide, dark, rainy road with few natural objects and poor visibility for searching. The Gameplay Designer [compared a close view of the waiting shed with an indoor kitchen corner](../design/gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level). The indoor place has more surfaces, better places for containers and enough objects for two visits. Its light needs care if one lamp lights it. This comparison used written layouts only, and players may find the outdoor scene more exciting.
 
 This does not reject *Huling Biyahe*. The case can open on the road in a cutscene and begin play indoors, if the story gives a true reason for that place. The shed can still appear in a later level. The slice should be indoors too, because the shed suits a level with 10 objects and no container.
 

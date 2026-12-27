@@ -1,6 +1,6 @@
 # Hidden-object rules
 
-**Owner:** Gameplay Designer. **Version:** 0.12, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.14, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Joff has not approved it.
 
 **Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas. A larger phone has room for more.
 
@@ -167,10 +167,27 @@ After 90 seconds without a find, an opened container or a hint press, the hint b
 ### 11. Leaving and replaying
 
 - The game saves after every find, opened container, hint press and state change, and when the player leaves or the game goes to the background.
-- It saves the state, spent items, trace, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, and whether the offer was dismissed, so a resumed level does not show it again. The level resumes at 1× with descriptions closed.
+- It saves the state, spent items, trace, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, and whether the offer was dismissed, so a resumed level does not show it again. It also saves the ID, type, container and completed entry of every item in the level, including the trace, and whether the [restart message](#when-an-update-changes-an-unfinished-level) is still waiting to be shown. For each completed level, it keeps a trace ID for the "updated" mark, explained below. The level resumes at 1× with descriptions closed, unless [an update forces a restart](#when-an-update-changes-an-unfinished-level).
 - A player who leaves during Understand returns to Understand.
 - **A replay** starts at Arrive with the same objects and trace, and plays no cutscene. Continue in Understand returns to the screen where the replay was started.
 - A replay has its own save. The screen where replays start offers Resume or Start again for it. Finishing it, or starting another replay, removes it. It never changes a level in progress, case progress, unlocks or the case file.
+
+#### When an update changes an unfinished level
+
+**PROPOSED: restart an unfinished level only if the update adds, removes or replaces an item, changes an item's type, container or the entry it completes, or replaces the trace.** Any other change keeps all progress. That covers moved or redrawn objects, new selection areas or hint circles, a new list order, and corrected names, texts or translations.
+
+- **When the game checks.** When the player next opens the level, the game compares its items with those in the save: their IDs, types, containers and the entries they complete. Several updates in between count as one. Each level is checked alone, so a change to one never restarts another, even if both show the same place.
+- **If progress is kept,** every find, opened container and hint in use stays with its object, wherever the object has moved. The hint keeps its step and its remaining waits, and whatever it was showing, the circle or the outline, appears at the new position.
+- **If the level restarts,** it goes back to Arrive, and everything from the old search is cleared: finds, opened containers, an early trace, the chosen entry, revealed names, the hint and its waits, the time toward the offer of help and whether the offer was dismissed. Search then begins as on a first visit, with the first entry chosen and a hint ready. No cutscene plays. One line at Arrive explains why, for example: "This level was updated, so this search starts again. Your case progress is safe." Leave the line out if there was no search to lose, because the player had never pressed Start. Otherwise keep showing it until they press Start, even if they leave and return or another update arrives. The save marks the message as waiting in the same step as the restart, and pressing Start clears the mark. An unfinished replay has its own mark. Choosing Start again for that replay removes the mark with the old replay save, so no message appears, because the player chose to start over.
+- **Completed levels, the case file and settings always stay.** A level is complete once Understand opens. If the trace was replaced, a player in Understand sees the new explanation, and the case file shows the new version for every completed level, because the game no longer has the old one. Mark that entry as updated until the player opens it.
+- **The "updated" mark** appears when a completed level's current trace has a different ID from the one in the save. The saved ID is set when the level is completed, and after that it changes only when the player opens the entry in the case file. Seeing the new trace in Understand or in a replay does not clear the mark.
+- **An unfinished replay** follows the same rule.
+
+This rule does not cover adding, removing or reordering levels. Do not ship such an update until it has its own rule.
+
+**A new meaning needs a new ID.** The game cannot notice that a redrawn object or a reworded trace now means something else. If an object now needs a name for a different thing, or a trace now tells the player something different, give it a new ID. A new ID must never match any ID from any earlier release, because a player who skipped updates may still have the old one in a save. Anything that is still the same thing keeps its ID. Before an update ships, a person compares every changed level with the last released version and confirms the IDs, and each new ID is checked against every earlier release. If a trace was replaced, they also check that later levels, cutscenes and the ending still agree with it. If the place returns in another level, they also check that no object is asked for twice. A tool can list the changes, but it cannot judge the meaning.
+
+**The strongest alternative keeps all progress, matched by ID,** even when items change. It is kinder to the player. It also needs separate rules for a missing chosen entry, hint target, container or trace, and it could mix finds from the old scene with a trace from the new one. A restart costs one unfinished search, by our untested estimates about 4 to 5 minutes for an experienced player and 9 to 13 for a newcomer if the level was nearly finished. Some players, including those with low vision, may lose much more. Avoid updates that force a restart unless a level is broken or unfair.
 
 ### 12. Puzzles and scores
 
@@ -239,6 +256,7 @@ This is a check of the text, not a test. The level has 12 listed objects, one of
 | No time limits | Searching needs calm, and timers shut people out | Optional timed replay | Finishers ask for a challenge after launch |
 | Zoom never needed | A phone player sees the same clues as anyone else | Small finds that need zoom | Testers find 1× scenes sparse or too easy |
 | No score | Hints stay free of shame | A completion record | Players say finishing a case feels unrewarded |
+| An update restarts an unfinished level only if it changes which items there are, their type, container or entry, or the trace | Few cases to build and test, and no mix of old finds and a new trace | Keep all progress, matched by ID | Such updates turn out to be common, or tests show that players with access needs take much longer to finish a level |
 | No puzzles in the first case | Protects the hidden-object core (D-003, D-009) | One or two skippable puzzles | A case outline has a key action that no search can show |
 
 ## Do the objects fit on a phone?
