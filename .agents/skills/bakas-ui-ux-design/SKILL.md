@@ -27,7 +27,7 @@ The interface serves the picture. If the player looks at a panel more than at th
 ## Standards
 
 - Keep the scene clear. No list, button or subtitle may cover a required object at any supported size.
-- Design for touch and mouse until the platforms are settled. Nothing important may depend on hovering.
+- Design for desktop first, then web, then mobile (D-037). PROPOSED: Design for mouse first, let players complete every action with the keyboard alone, and support touch. Never require hovering or right-clicking.
 - Take visual cues from the case world, but keep reading and tapping easy. A paper texture never justifies faint text.
 - Avoid dashboard layouts, generic card grids and decorative panels.
 - Give a correct find, a wrong tap, a hint, a story discovery and a completed level clearly different feedback in both sight and sound.

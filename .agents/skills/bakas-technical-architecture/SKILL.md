@@ -36,7 +36,7 @@ Do not pick the engine first. Platforms, scene needs and cutscene format come be
 
 ## Workflow
 
-1. Turn the design into measurable needs, such as "a full scene opens in under 2 seconds on the target phone". Label assumed numbers.
+1. Turn the design into measurable needs, such as "a full scene opens in under 2 seconds on the named test laptop, on desktop and in a browser once its files have downloaded". Label assumed numbers.
 2. Remove options that fail a hard requirement. Say which requirement.
 3. Compare two or three remaining options on the same needs.
 4. Estimate memory, storage and loading for a full scene and a full case, and show the calculation.
