@@ -87,7 +87,7 @@ We multiplied these paces by the draft's 76 finds and added its 7 to 10.5 minute
 | Newcomer | 40–60 seconds (one game maker's guess) | **About 58–87 minutes** |
 | Draft | | 45–65 minutes |
 
-The draft sits mostly between the two groups, so it may promise too much to one and too little to the other. Only a timed test with both can settle this.
+The draft sits mostly between the two groups, so it may promise too much to one and too little to the other. Only timing both in a finished level on a phone can settle this.
 
 ### How long should a case be?
 
@@ -111,7 +111,7 @@ In our draft a cutscene of 60 to 90 seconds follows every level. By our calculat
 
 **Strongest alternative:** let players leave a level after finding most of the list and the trace. Choose it if tests show that the last one or two objects are where people quit.
 
-**PROPOSED case length (Q-013):** Keep 6 levels. Do not promise a length, or plan a budget around 45 to 65 minutes, until a paper test has timed both experienced players and newcomers. Timing newcomers means asking people outside the team, so this test needs Joff's agreement. A new test picture may also need his answer to Q-003. Give each case its own complete ending. If tests come in short, add story and changed scenes rather than more objects, because longer lists make phone scenes more crowded. If newcomers need well over an hour, shorten the lists first.
+**PROPOSED case length (Q-013):** Keep 6 levels. Do not promise a length, or plan a budget around 45 to 65 minutes. A paper test may show that our estimates are wrong, but cannot show that they are right. Planning the length of a whole case needs both kinds of player timed in a finished level on a phone. Both tests need Joff's agreement, and a new test picture may also need his answer to Q-003. Give each case its own complete ending. If tests come in short, add story and changed scenes rather than more objects, because longer lists make phone scenes more crowded. If newcomers need well over an hour, shorten the lists first.
 
 **Strongest alternative:** a longer case of 8 to 10 levels. It gives a paid game more value, but costs more environments and cutscenes before we know that one case works.
 

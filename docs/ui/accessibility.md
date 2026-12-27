@@ -1,6 +1,6 @@
 # BAKAS Accessibility Requirements
 
-**Owner:** UI/UX Designer. **Author:** Accessibility Specialist. **Version:** 0.5, 27 Dec 2026. **Status:** independent review passed; every requirement is still `PROPOSED`.
+**Owner:** UI/UX Designer. **Author:** Accessibility Specialist. **Version:** 0.6, 27 Dec 2026. **Status:** version 0.5 passed independent review. Version 0.6 updates the comparison with the Game Design Document, and that update passed independent review with minor fixes, now applied. Every requirement is still `PROPOSED`.
 
 **Everything here is `PROPOSED`.** Joff has approved no requirement, number or limit on this page. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
@@ -123,7 +123,7 @@ The recharge and the pause still follow the separate Hint speed setting.
 - With it on, press the hint button as fast as possible. Nothing is opened or collected until its mark has shown for one second.
 - With it off, no number of presses collects anything.
 
-**This goes further than any rule proposed so far.** The [Game Design Document](../design/game-design-document.md#how-hints-work) proposes accepting that No wait can remove the search, but there the player still taps each object.
+**This goes further than No wait.** The [Game Design Document](../design/game-design-document.md#how-hints-work) proposes accepting that No wait can remove the search, but there the player still taps each object. It [leaves this setting to Joff](../design/game-design-document.md#mistakes-hints-and-scoring).
 
 ### Turning on speech without reading
 
@@ -142,7 +142,7 @@ The line should be a recording, so that it works where a phone has no Filipino v
 
 That is a large share for one level and two cutscenes, and we have not estimated time or money. The main costs are:
 
-- **Object pictures (AX-04):** 12 for the slice and about 70 for a six-level case, one for each listed object.
+- **Object pictures (AX-04):** 12 for the slice and 68 for a six-level case, one for each listed object.
 - **Larger scene art (AX-03):** see the [picture widths](#sharp-zoom-needs-larger-pictures).
 - **Speech (AX-12):** every line of text in each launch language, including Filipino on iPhone.
 - **Device tests (AX-21):** real phones, a switch and a keyboard. If the slice must shrink, keep the switch test and move the voice and keyboard tests later.
@@ -235,8 +235,8 @@ This is one input to RB-08, not a recommendation. Pages were read on 27 Dec 2026
 
 | Engine | What its documentation says |
 |---|---|
-| Unity 6.3 | [Supports the built-in screen readers][unity] on iPhone, Android, Windows and Mac. The team must describe every element by hand. Without that work, a Unity game [cannot be used while a screen reader is on][unity-default]. |
-| Godot 4.8 | [Lists Android, Linux, macOS and Windows][godot], but not iPhone. Its separate [text-to-speech feature][godot-tts] does list iPhone, so a game could speak its own text there if the phone has a voice for the language. |
+| Unity 6.7 LTS | [Supports the built-in screen readers][unity] on iPhone, Android, Windows and Mac. The team must describe every element by hand. Without that work, a Unity game [cannot be used while a screen reader is on][unity-default]. |
+| Godot 4.8 | The [release notes][godot-notes] and source include iPhone and Android, but the [reference page][godot] omits iPhone. An [open report][godot-voiceover] says VoiceOver cannot reach any control in 4.8. We have not tested this. Its separate [text-to-speech feature][godot-tts] does list iPhone, so a game could speak its own text there if the phone has a voice for the language. |
 | Unreal | [Supports Windows screen readers and VoiceOver on iPhone][unreal], and calls the feature experimental. Android is not mentioned. |
 
 ### Flash testing needs two checks
@@ -257,27 +257,18 @@ IRIS does not certify anything. The free tool often named for this, PEAT, [forbi
 
 ## Check of the existing minimums
 
-These are the minimums in the [Game Design Document](../design/game-design-document.md#accessibility). Its owner, the Game Planning Lead, decides whether to change them.
+We compared this page with version 0.7 of the [Game Design Document](../design/game-design-document.md#accessibility). **Its minimums now cover most of what we proposed**, including control by single taps and a ban on unsafe flashing. That ban matters because some people have their [first seizure while gaming][gag-flicker], so a setting would come too late. The Game Planning Lead owns that document and decides on the rest.
 
-| Current minimum | Finding | Proposed change |
-|---|---|---|
-| Text size can be changed, and text has strong contrast | Right, but nobody can test "strong" | Use the numbers in AX-08 and AX-09 |
-| Subtitles are on by default and name the speaker | Good; matches XAG 104 | Add captions for important sounds and length limits (AX-13, AX-14) |
-| Color is never the only clue, and no required information is given by sound alone | Good | Add the grayscale check (AX-01) |
-| Zoom works with one finger or one mouse button | Not enough, because one finger can still mean dragging | Say "with single taps or clicks, including moving the view" |
-| Flashing, screen shake and sudden loud sounds can be turned off | **Unsafe for flashing.** Some people have their [first seizure while gaming][gag-flicker], so a setting comes too late | Ban unsafe flashing outright. Keep settings for shake and loud sounds |
-| Music, effects and voice have separate volume controls | Good | Add ambience, reading aloud and mono |
-| Hint speed can be set to No wait | Good, and more important than the document suggests | Offer it at first launch |
-| *Missing* | Reading aloud, tap size, first-launch settings, player-paced text, reduced motion, health and content notes, honest limits | Add AX-12, AX-17, AX-18, AX-22, AX-27, AX-29 and AX-30, and AX-20 if Joff agrees |
+**The document also takes the six points that we found missing for the first playable slice:** subtitle length (AX-13), tap size of controls and the 14 mm setting (AX-18), switch, voice and pointer tools (AX-21), limits for flashing, flicker and bold stripes (AX-26), reduced motion (AX-27), and the other first-launch choices (AX-30). It covers the other slice requirements in its Accessibility section, elsewhere in the document, or through the [hidden-object rules](../design/gameplay/hidden-object-rules.md#requirements-for-every-scene), which hold object contrast (AX-02) and sharp zoom (AX-03). The picture in a description (AX-04) is still open, as noted below.
 
-Other changes to consider, also for the Game Planning Lead unless noted:
+**Other launch requirements can wait, because the document's Accessibility section covers only the slice.** The document does not mention these yet: writing in pictures as text (AX-10), captions for important sounds (AX-14), mono sound (AX-16), dialogue that waits for the player (AX-22), a text version of each cutscene (AX-23), a way to repeat the lesson (AX-24), switching off scene movement (AX-25), switching off vibration (AX-28), and health and content notes (AX-29). The health notice is needed sooner if anyone outside the team plays the slice.
 
-- **Hint while zoomed in:** the document moves the view out, which can lose the place of a player who needs zoom. Go to the hint circle instead, and zoom out only if the circle does not fit (AX-06).
-- **Rapid wrong taps:** remove the possible pause. It would hit players with tremor first (AX-19).
-- **Timers:** add the rules in AX-07, so that slow readers lose no hint time.
-- **Silhouettes:** the document promises "a short description and silhouette" for every entry. Replace that silhouette with a clear picture (AX-04). Silhouettes as list entries can stay if the name is always offered (AX-11).
-- **Slice scope:** the [pre-production plan](../planning/pre-production-plan.md#slice-and-mvp) lists "basic settings". Name the settings in AX-30 there.
-- **Creative pillars:** add "a difference in color alone" to what pillar 2 rejects.
+**The collect setting has a cost that Joff should weigh for AX-20.** Even at Standard speed, someone could finish a level without looking at the picture, because hints are unlimited. For 12 objects that takes at least 5.7 minutes, of which 5.5 are recharges.
+
+Other changes to consider:
+
+- **Object pictures (Game Planning Lead):** the document leaves open whether a description shows a silhouette or a clear drawing. We still recommend the clear drawing (AX-04).
+- **Creative pillars (Game Planning Lead):** add "a difference in color alone" to what [pillar 2](../planning/creative-pillars.md) rejects.
 - **Cutscene format (Cutscene Director):** motion comics and parallax must work as still images with fades.
 
 Nothing we read supports or contradicts a 30-second recharge.
@@ -285,7 +276,7 @@ Nothing we read supports or contradicts a 30-second recharge.
 ## Where sources conflict
 
 - **Tap size.** WCAG asks for 24 CSS pixels at its middle level and 44 at its highest. Apple gives 44 points as the default, about 6.9 mm on the iPhone SE, and 28 as the minimum. Android recommends 48 units, about 9 mm. GAG recommends at least 9.6 mm on phones. XAG asks for 15 mm on phones and 24 mm on tablets. **A floor of 9 mm meets Android and exceeds Apple, but misses GAG by a little and XAG by a lot. The 14 mm setting still misses XAG's 15 mm.** By our calculation, as many areas of 9.6 mm fit on the SE as of 9 mm, so the UI/UX Designer could meet GAG without losing objects there.
-- **Why 14 mm waits for full zoom.** On the SE, at most 15 areas of 14 mm fit at the starting zoom, even in a perfect grid with 2 mm gaps. A level with 14 objects and a trace would leave no spare room. Centers 11 mm apart are too close for 14 mm areas, but at 2 times zoom they are 22 mm apart. Below full zoom, areas should grow only as far as the gap allows.
+- **Why 14 mm waits for full zoom.** On the SE, at most 15 areas of 14 mm fit at the starting zoom, even in a perfect grid with 2 mm gaps. In random layouts with a fifth of the picture unusable, the [hidden-object rules](../design/gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone) estimate that only about 6 objects and the trace would fit. Centers 11 mm apart are too close for 14 mm areas, but at 2 times zoom they are 22 mm apart. Below full zoom, areas should grow only as far as the gap allows.
 - **Text size.** Apple's default is 17 points. In the draft interface, that makes letters about 2.5 mm tall on the SE, measured the same way as XAG's 4.6 mm. We follow XAG on reading screens because it was written for games. **A 17-point default in the search strip would depart from Microsoft's guideline**, which asks for 4.6 mm by default and growth to about 9.2 mm. We accept testing it because a taller strip shrinks the picture, and only if the player can enlarge the strip and open the same text on a reading screen with one tap.
 - **Subtitle size.** XAG lets subtitles use its text minimum, 18 pixels on a 1080p PC. GAG asks for at least 46 on a 1080p screen, by default or as an option, and even 200% of XAG's minimum is only 36. We chose 46 as the PC default, because a cutscene has no object list competing for space. On phones, 4.6 mm is already a larger share of the SE's screen than GAG's.
 - **Flash area.** WCAG's basic level and GAG allow flashes in small areas, up to about a quarter of a defined area. XAG says about a fifth of the screen. We ignore size and use WCAG's strictest rule. **This is safer but harder to check**, because automatic tools skip small flashes.
@@ -308,7 +299,7 @@ The Project Manager should carry these to Joff with the Stage 5 proposal. None i
 | Decision | Our recommendation | Strongest alternative |
 |---|---|---|
 | Release a game whose search blind players cannot play | Accept, state it openly, and plan option A as the first addition | Build option A for launch, which delays release |
-| Let a player collect a hinted object with a button (AX-20) | Yes, as a setting that is off by default and offered at first launch | Require a tap on the object. This keeps one search action for everyone, but leaves out some switch users and rules out option A |
+| Let a player collect a hinted object with a button (AX-20) | Yes, as a setting that is off by default and offered at first launch. The cost is that someone could finish a level without looking at the picture, even at Standard speed | Require a tap on the object. This keeps one search action for everyone, but leaves out some switch users and rules out option A |
 | Portrait play (AX-36), **before any scene is framed** | Landscape only at launch, either way up, and say so on the store page. Have the Art Director try one composition upright first | Support both. This serves players whose phone is fixed upright, but needs a second layout and more than halves the picture on a small phone |
 | Launch without Filipino reading aloud on iPhone, if it proves costly | No. Cost recorded speech first | Accept the gap for launch and state it |
 | Launch without sign language (AX-33) | Accept for launch, and ask Deaf Filipino players what they want | Sign the opening and ending of the first case |
@@ -394,9 +385,11 @@ All were opened on 27 Dec 2026. The Research Lead assigns `SRC-` numbers and add
 [apple-hig]: https://developer.apple.com/design/human-interface-guidelines/accessibility
 [apple-langs]: https://www.apple.com/ios/feature-availability/
 [talkback]: https://support.google.com/accessibility/android/answer/11101402?hl=en
-[unity]: https://docs.unity.com/en-us/engine/6000.3/manual/accessibility/module-intro
-[unity-default]: https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/accessibility/assistivesupport
+[unity]: https://docs.unity.com/en-us/engine/6000.7/manual/accessibility/module-intro
+[unity-default]: https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/accessibility/assistivesupport
 [godot]: https://docs.godotengine.org/en/stable/classes/class_accessibilityserver.html
+[godot-notes]: https://godotengine.org/releases/4.8/
+[godot-voiceover]: https://github.com/godotengine/godot/issues/126385
 [godot-tts]: https://docs.godotengine.org/en/stable/classes/class_displayserver.html
 [unreal]: https://dev.epicgames.com/documentation/en-us/unreal-engine/supporting-screen-readers-in-unreal-engine
 [peat]: https://trace.umd.edu/peat/

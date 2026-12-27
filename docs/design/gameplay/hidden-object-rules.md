@@ -1,6 +1,6 @@
 # Hidden-object rules
 
-**Owner:** Gameplay Designer. **Version:** 0.7, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changes the scene checks to match the QA review and clarifies the return control. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.12, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Joff has not approved it.
 
 **Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas. A larger phone has room for more.
 
@@ -22,7 +22,7 @@ All three options use the same picture, objects and trace, and all three end by 
 | Weakness | One more search when the player may feel finished | The key find feels like any other | An early find leaves only chores |
 | Choose it if | Players remember what the trace showed | Players ignore or dislike the extra step | Players like the question but find it late |
 
-**We recommend A** because only A gives the trace its own final search. C is the strongest alternative: it keeps the question and removes the possible delay. RB-02 found no game or study that compares these options, so this is design reasoning. "Several equal modes", an option in the pre-production plan, is left out because section 4.2 of the [master prompt](../../management/master-prompt.md) wants other mechanics as occasional variations.
+**We recommend A** because only A gives the trace its own final search. C is the strongest alternative: it keeps the question and removes the possible delay. RB-02 found no game or study that compares these options, so this is design reasoning. "Several equal modes", an option in an earlier pre-production plan, is left out because section 4.2 of the [master prompt](../../management/master-prompt.md) wants other mechanics as occasional variations.
 
 ## Terms
 
@@ -146,7 +146,7 @@ So a player at 2× sees a small step out, and one at 3× always sees a larger on
 
 #### Why the recharge starts at 30 seconds
 
-**We keep 30 seconds as the first value to test, but for a new reason.** The GDD justifies it by a level of 6 to 9 minutes, but our untested estimates put experienced players below that target and newcomers above it. The new reason compares the recharge with how long one find takes, using RB-02's untested paces:
+**We keep 30 seconds as the first value to test, but for a new reason.** An earlier GDD justified it by a level of 6 to 9 minutes, but our untested estimates put experienced players below that target and newcomers above it. The new reason compares the recharge with how long one find takes, using RB-02's untested paces:
 
 - **Newcomers** may take 40 to 60 seconds a find. At 30 seconds, a hint is usually ready again before they need it. At 45, some would wait.
 - **Experienced players** may take 12 to 20 seconds a find. A hint is ready only every second or third find, so hints cannot replace most of the search.
@@ -182,7 +182,7 @@ The first case has no contextual puzzles and no score. Finding objects already c
 
 RB-10 proposes a setting that lets a player collect an outlined object with the hint button instead of tapping it. **This is Joff's choice, because it affects what finishing a level means.**
 
-After "Show me", the outline has already given the answer, so the button removes a movement and not a discovery. On Standard, someone who uses hints for all 12 objects still waits 5.5 minutes for recharges. With No wait, though, 39 presses of one button, plus one for each container, would finish a 12-object level without looking at the picture.
+After "Show me", the outline has already given the answer, so the button removes a movement and not a discovery. With the setting on, 39 presses of one button, plus one for each container, would finish a 12-object level without looking at the picture. On Standard that takes at least 5.7 minutes, of which 5.5 are recharges. With No wait it takes under a minute.
 
 | Option | Effect |
 |---|---|
@@ -269,13 +269,13 @@ RB-03 calls the iPhone SE a small stress case, not a typical Filipino phone. It 
 
 **Scale limits the scene too.** If objects keep their real size, a phone picture can show only a small piece of a place. This table gives the smallest real short side that passes.
 
-| Real width shown, at the object's distance | iPhone SE, 5 mm trial (6 mm) | Galaxy A07, 5 mm trial (6 mm) | Tablet, 6 mm | Desk display, 10 mm |
+| Real width shown, at the object's distance | iPhone SE, 5 mm trial (6 mm) | Galaxy A07, 5 mm trial (6 mm) | Tablet, 6 mm, full width (side column) | Desk display, 10 mm |
 |---|---|---|---|---|
-| 1 m | 5.9 cm (7.1) | 4.5 cm (5.4) | 3.5 cm | 2.1 cm |
-| 1.5 m | 8.8 cm (10.6) | 6.8 cm (8.2) | 5.2 cm | 3.1 cm |
-| 2 m | 11.8 cm (14.2) | 9.1 cm (10.9) | 7.0 cm | 4.2 cm |
-| 3 m | 17.7 cm (21.2) | 13.6 cm (16.3) | 10.4 cm | 6.3 cm |
-| 4 m | 23.6 cm (28.3) | 18.2 cm (21.8) | 13.9 cm | 8.4 cm |
+| 1 m | 5.9 cm (7.1) | 4.5 cm (5.4) | 2.9 cm (3.5) | 2.1 cm |
+| 1.5 m | 8.8 cm (10.6) | 6.8 cm (8.2) | 4.3 cm (5.2) | 3.1 cm |
+| 2 m | 11.8 cm (14.2) | 9.1 cm (10.9) | 5.8 cm (7.0) | 4.2 cm |
+| 3 m | 17.7 cm (21.2) | 13.6 cm (16.3) | 8.7 cm (10.4) | 6.3 cm |
+| 4 m | 23.6 cm (28.3) | 18.2 cm (21.8) | 11.5 cm (13.9) | 8.4 cm |
 
 A slipper about 10 cm wide needs a picture no wider than 1.7 m at that distance on the SE, or 2.2 m on the A07. In the 6 mm trial, those are 1.4 m and 1.8 m. Phone scenes are therefore a counter, a shelf or a bench. That limits environmental storytelling, so a whole room or road must appear in the cutscene before the level.
 
@@ -299,7 +299,7 @@ These apply to artists and scene designers. The object rules in the [GDD](../gam
 | Trace | Has at most one hiding factor and no glow. No listed name could describe it. It is visible from the start |
 | Hint circles | Each circle contains its target's selection area, and its centre lies outside it |
 | Difficulty | Matches the hiding factors in the [level map](level-progression.md#level-map) |
-| Sharpness | Still sharp at 2×, which takes twice the picture's width on screen: 2,176 pixels for the iPhone SE, 2,272 for the Galaxy A07, 3,584 for RB-03's tablet and 8,192 for its desk display. At 3×, multiply those by 1.5 |
+| Sharpness | Still sharp at 2×, which takes twice the picture's width on screen: 2,176 pixels for the iPhone SE, 2,272 for the Galaxy A07, 4,320 for the example tablet in the preferred full-width layout (3,584 with a side column) and 8,192 for RB-03's desk display. At 3×, multiply those by 1.5 |
 
 **Hiding factors** are how we count difficulty. A find has 0 (easy), 1 (medium) or 2 (hard), never more:
 
@@ -341,37 +341,68 @@ If one reader misses an object, two new readers repeat that check on the unchang
 
 ## Paper test plan
 
-**Status: written only. Nobody has been contacted, and nothing is scheduled.** QA and Playtesting owns the test, including a written plan for finding testers, consent and age rules. It needs eight people who have not seen the scenes. Agents cannot stand in for them. Nobody may be contacted before Joff approves.
+**Status: written only. Nobody has been contacted, and nothing is scheduled.** QA and Playtesting owns the test, including a written plan for finding testers, consent and age rules. It needs eight people who have not seen the scenes: **four experienced players and four newcomers**. Agents cannot stand in for them. Nobody may be contacted before Joff approves.
 
 **Questions**
 
 1. Do players understand and enjoy the trace more in option A than in B or C?
 2. Does a 5-second pause make players search the hint circle?
-3. How long do easy, medium and hard finds take without a hint? The [case length estimate](level-progression.md#case-length) depends on this.
+3. How long does a find take for experienced players, and how long for newcomers? The [case length estimate](level-progression.md#case-length) uses a separate pace for each group.
 4. Which objects in the two drawings are hidden or named unfairly?
 
-**Materials.** Two hand-drawn line scenes marked "TEST ONLY, NOT CANON", one set indoors and one outdoors. The Hidden-Object Scene Designer writes both briefs to the requirements above. Do not use an image generator (Q-003). Each scene has 10 listed objects (4 easy, 4 medium and 2 hard, one of them in a paper-flap container) and a trace. Draw them large, then print them 85 × 48 mm, the iPhone SE size, with an A4 copy for the interview. Also prepare list cards, description cards, the trace question, a close-view card, clear hint rings 24 mm wide, a stopwatch and an observation sheet.
+**Materials.** Two hand-drawn line scenes marked "TEST ONLY, NOT CANON", one set indoors and one outdoors. The Hidden-Object Scene Designer writes both briefs to the requirements above. Do not use an image generator (Q-003). Each scene has 10 listed objects (4 easy, 4 medium and 2 hard) and a trace. One of the easy or medium objects is in a paper-flap container. Draw them large, then print them 85 × 48 mm, the iPhone SE size, with an A4 copy for the interview. Also prepare list cards, description cards, the trace question, a close-view card, clear hint rings 24 mm wide, two stopwatches and an observation sheet with each object and its difficulty already printed.
 
-**Schedule.** Every tester plays both scenes, once with option A and once with a rival. Testers 5 to 8 repeat this table with C in place of B. For each rival, scene, order and pause are balanced against the option.
+### Placing testers in a group
 
-| Tester | First round | Second round |
+Ask about experience before booking, after QA's first consent step. Describe the games first: "You search a detailed picture on a screen for the things on a list." Hidden-object scenes inside other games count. Printed puzzle books do not count as playing. Then use the first row that fits:
+
+| Group | Who belongs in it | Tester numbers |
 |---|---|---|
-| 1 | A, indoor, 5 s pause | B, outdoor, no pause |
-| 2 | A, outdoor, no pause | B, indoor, 5 s pause |
-| 3 | B, indoor, no pause | A, outdoor, 5 s pause |
-| 4 | B, outdoor, 5 s pause | A, indoor, no pause |
+| Experienced player | Has played hidden-object games for at least 5 hours in total and, in the past 12 months, either reached the end of one or played in at least 4 different weeks | 1, 3, 6, 8 |
+| Newcomer | Has played hidden-object games for an hour or less in total, ever, and has not used printed hidden-object puzzle books in 4 or more different weeks in the past 12 months | 2, 4, 5, 7 |
+| Not in this test | Anyone else | None |
 
-**Running a session (about 40 minutes)**
+- These answers alone decide the group. Skill at other games does not count, and nobody changes group after booking.
+- Draw lots for the tester numbers within each group.
+- Someone who drops out before starting, or withdraws their results before the report, is replaced from the same group and the replacement plays the same rounds. Someone who stops partway counts as a result, unless they withdraw it.
+- Aim for a similar spread of ages in both groups. With four people in each, we could not tell the effect of age from the effect of experience.
 
-1. Follow QA's consent steps. Record a tester number, not a name.
+The limits of 5 hours, 12 months, 4 weeks and 1 hour are our judgment. Leaving out the people in between makes the two groups clearly different.
+
+### Schedule
+
+Every tester plays both scenes, once with option A and once with a rival.
+
+| Tester | Group | First round | Second round |
+|---|---|---|---|
+| 1 | Experienced | A, indoor, 5 s pause | B, outdoor, no pause |
+| 2 | Newcomer | A, outdoor, no pause | B, indoor, 5 s pause |
+| 3 | Experienced | B, indoor, no pause | A, outdoor, 5 s pause |
+| 4 | Newcomer | B, outdoor, 5 s pause | A, indoor, no pause |
+| 5 | Newcomer | A, indoor, 5 s pause | C, outdoor, no pause |
+| 6 | Experienced | A, outdoor, no pause | C, indoor, 5 s pause |
+| 7 | Newcomer | C, indoor, no pause | A, outdoor, 5 s pause |
+| 8 | Experienced | C, outdoor, 5 s pause | A, indoor, no pause |
+
+**These rounds work with four people in each group.** Everyone plays option A. Within each group, A is balanced for scene, order and pause, and two people meet each rival. So experience is not mixed up with the option a person saw.
+
+**One thing is tied together.** Experienced players meet B without the pause and C with it, and newcomers the reverse. Any split of these rounds that keeps A balanced and gives each rival two people from each group ties the rival to the scene, the order or the pause. We chose the pause because it begins only after a hint, so it should affect search times least. **Read the option and hint results across both groups, and never compare what the two groups think of a rival.**
+
+The strongest alternative drops B and gives all eight people C. Nothing would be tied, but we would learn nothing about B. We keep B because it tests whether the trace needs a search of its own.
+
+### Running a session (about 40 minutes)
+
+1. Follow QA's consent steps. Record a tester number and group, not a name. Head each round's sheet with the option, scene, order and pause.
 2. Read the same short introduction to everyone. It says: "Find the things on the list. You may also point at anything else that seems odd, even if it is not on the list. Hints are free, and you can ask for one at any time. Point at each thing as you check it, and say its name when you choose it." Seat the tester about 35 cm from the picture.
-3. The tester points with a pencil. Only a named choice counts as a find or a wrong choice. The facilitator marks finds and applies the hint rule with the stopwatch. Do not help or explain.
-4. The observer writes the time of each find, wrong choice, opened description, hint step and early trace, and marks every find that had a hint.
+3. The tester points with a pencil. Only a named choice counts as a find or a wrong choice. The facilitator marks finds and applies the hint rule with a second stopwatch. Do not help or explain.
+4. Start the stopwatch when the tester first sees the picture and list, and let it run while they read. For **every find by every tester**, the observer marks the object on the sheet and writes the stopwatch time and whether it had a hint. They also write the time of each wrong choice, opened description, hint step and early trace, and of the trace question in option A.
 5. For each hint, the observer notes whether the tester **searched the ring**: before asking for step two, they pointed at or named at least one thing inside it. Silent looking cannot be counted reliably, so remind a tester once per round if they stop pointing.
 6. After each round ask: "What did you learn about this place?" and "How did the last part feel?" Do not say "trace" or "delay" first.
 7. After both rounds ask which one they would play again and why. Show the A4 copy and ask whether each missed object was visible and fairly named.
 
-**Reading the result.** These limits are set now so nobody can bend them later. Report counts, not percentages. If testers had no real preference, 3 or more of 4 would still choose the rival about one time in three. The test therefore chooses what to try next in software and settles no rule.
+### Reading the result
+
+These limits are set now so nobody can bend them later. Report counts, not percentages. If testers had no real preference, 3 or more of 4 would still choose the rival about one time in three. The test therefore chooses what to try next in software and settles no rule.
 
 For the choice between A, B and C, use the first row that fits:
 
@@ -382,7 +413,7 @@ For the choice between A, B and C, use the first row that fits:
 | 6 or more of 8 can say what the trace showed in option A, at most 2 call the question a delay, fewer than 3 of testers 5 to 8 prefer C, and fewer than 3 of testers 1 to 4 prefer B | Keep A as the lean |
 | Any other pattern | No answer. Compare A and C in software |
 
-For hints, count nothing until each pause setting has at least 10 hint uses from at least 4 testers. With fewer, leave the question to the software test.
+For hints, count only each tester's first three uses in each pause setting, and report the rest beside them, so that one heavy user cannot decide the result. Draw no conclusion until each pause setting has at least 10 counted uses from at least 4 testers. With fewer, leave the question to the software test. That may well happen, because eight testers can give at most 24 counted uses in each setting, and experienced players may rarely ask for a hint. Say how many uses came from each group, because newcomers may supply most of them.
 
 | Result | What we do |
 |---|---|
@@ -390,49 +421,53 @@ For hints, count nothing until each pause setting has at least 10 hint uses from
 | With the pause, testers searched in at least half of uses, but not clearly more often than without it | Keep both steps, and try no pause in software |
 | With the pause, testers searched in fewer than half of uses | Try a one-step hint in software, as the GDD proposes |
 
+**Do not compare the pauses within option A alone.** There, the 5-second pause always comes with the indoor scene first or the outdoor scene second. A difference could come from the pause or from that pairing of scene and order. The table above counts both rounds, where each pause meets every pairing in the same number of rounds. Hint uses may still be uneven, so say how many came from each pairing.
+
 For the scenes:
 
 | Result | What we do |
 |---|---|
-| In option A, nobody notices the trace early, or 6 or more do | Make the trace easier or harder to notice, then retest |
-| Unhinted hard finds are not slower than unhinted easy ones | Rewrite the hiding factors |
+| In option A, nobody notices the trace early, or 6 or more do | Make the trace easier or harder to notice, then retest. Report first-round and second-round testers separately |
+| Across all eight testers, the middle search time for hard finds is no longer than for easy ones | Rewrite the hiding factors. If "at least" times could change this answer, or fewer than half of the hard finds have a time, give no answer |
 | 2 or more testers call the same object hidden or misnamed | Redesign that object |
 
-Time each find from the one before it, and **leave hinted finds out of the times.** Report how many were left out, because hard finds will be missing most often. Pointing at everything also slows people down, so treat the times as high.
+For the times, work out two things:
 
-**What paper cannot show:** tap accuracy, zoom, blind tapping, sound, whether 30 seconds feels fair or how a real screen looks. Line drawings also leave out night light and reflections, so **this test cannot compare indoor with outdoor places.** Those questions need the small software test in Q-004 or real scene images, which Joff has not approved.
+- **Search time for each find** runs from the listed find before it, or from the start of the round. An early trace does not restart it. If the find had a hint, stop at the request for step one and write "at least", because the tester was still looking. If the request came before the previous find, record no search time for this one. A find counts as hinted only if the hint was for that object. Use these times to compare easy, medium and hard finds.
+- **Each tester's pace** comes from their option A round: the time from the start to the last listed find, divided by 10. It includes hinted finds, because players will use hints too. State the number of hints beside it. If a tester stops early, report the time and number of finds instead of a pace, and use "Any other pattern" for that group.
+
+Report the four paces in each group separately. **Never average all eight into one "typical player".** Compare each group with the pace in our estimate: 12 to 20 seconds for experienced players, and 40 to 60 for newcomers.
+
+| Result for a group | What we do |
+|---|---|
+| All four paces are above the range, or all four are below it | Say that our range may be too low or too high, and show the four paces beside it. If all are above, say that pointing may be the cause. If all are below, say how many hints were used. Do not work out a new case length |
+| Any other pattern | Keep the range, and show the four paces beside it. This does not confirm the range |
+
+**Neither result sets a case length or changes the number of levels.**
+
+### What four people per group can show about case length
+
+**Four people can suggest that our estimate is wrong. They cannot tell us how long a case is.**
+
+They can show:
+
+- **that a range may be wrong.** If our range held a group's true middle pace, four people picked at random would all land above it, or all below it, at most 1 time in 16 for each direction.
+- **that newcomers are slower,** as our estimate assumes. If the groups did not really differ, all four newcomers would be slower than all four experienced players only 1 time in 70.
+
+They cannot:
+
+- **give a precise pace.** Even with four people picked at random, a group's true middle pace would fall outside their fastest and slowest about 1 time in 8. Volunteers are not a random sample. If people's paces vary by a spread of 0.4 on a log scale (our assumption, untested), the true middle pace could be about one and a half times what we measure, or two-thirds of it.
+- **choose between 5 and 6 levels.** Our estimates for those differ by only about a fifth.
+- **describe all players.** The test leaves out people between the two groups, and it does not show how common each group is.
+- **give the time on a phone.** Pointing at everything slows people down, and a line drawing may be easier or harder to search than a finished scene. Two short rounds also miss silhouettes, cutscenes, and how people speed up or tire over six levels. In each group, two of the four paces come from a second round, after practice. Hints can make a slow player look faster: asking for one on every object takes about 27 seconds a find. A 10-object scene may also give a different pace from the 12-object scenes in most levels.
+
+So **case length stays `OPEN` after this test.** Timing both groups in a finished level on a phone would give the first pace worth planning with. Only a whole case, played through, shows its real length. Both need work that Joff has not approved.
+
+**What else paper cannot show:** tap accuracy, zoom, blind tapping, sound, whether 30 seconds feels fair or how a real screen looks. Line drawings also leave out night light and reflections, so **this test cannot compare indoor with outdoor places.** Those questions need the small software test in Q-004 or real scene images, which Joff has not approved.
 
 ## Changes to send to the Game Planning Lead
 
-The Game Planning Lead owns these documents. Nothing in them has been edited.
-
-| Where | Proposed change | Why |
-|---|---|---|
-| GDD, One level, step 2, and playtest question 2 | Try 10 to 12 listed objects, not 10 to 14, if a phone as small as the iPhone SE is supported | Room at 9 mm |
-| GDD, Difficulty across a case | Level 4 drops from 14 to 12. Totals become 68 listed objects and 74 finds. Use the new [level map](level-progression.md#level-map) | Room; one new idea at a time |
-| GDD, One level | Replace "A level should take about 6 to 9 minutes on a first play" with "The original target was 6 to 9 minutes on a first play. Untested estimates are about 4 to 5 minutes for experienced players and 9 to 13 for newcomers, without cutscenes. Level length is `OPEN`." | The target fits neither group; [case length](level-progression.md#case-length) |
-| GDD, Case length | Keep 45 to 65 minutes as the original target. Beside it, show the untested estimates for six levels: 30 to 42 minutes for experienced players and 61 to 88 for newcomers | The same |
-| GDD, How hints work, reason for 30 seconds | Replace the two sentences that begin "We start at 30 seconds because 45 leaves too little time to play" with "We start at 30 seconds because it should be shorter than a newcomer's usual find and longer than an experienced player's. The paces behind this are untested, so compare 30 with 45." | The old reason rests on the level target; [new reason](#why-the-recharge-starts-at-30-seconds) |
-| GDD, How hints work, rule 1 | The hint is for the chosen entry, whose name stays on screen after its description closes | "Open entry" fails on a phone |
-| GDD, How hints work, rule 7 | The recharge and pause also run while the list or a description is open, on every device | One rule for all screens, fair to slow readers |
-| GDD, How hints work, recharge table and text | Remove the 14-object row. At 45 seconds the longest total is now 8.25 minutes. Separate recharges would total about 10 to 12 minutes, not 10 to 14. Change "The one exception" to "The main exception" | Follows from 12; an earlier review note |
-| GDD, Mistakes, hints and scoring | Remove "a short pause after rapid wrong taps is the first fix to try" and its setting. Mark blind tapping `OPEN` | It does not stop blind tapping and would punish players with tremor |
-| GDD, Mistakes, hints and scoring | Add that found objects stay, the 90-second offer, which counts only while the picture accepts taps, and the half-second guard. It exempts the buttons that move the view, list paging and volume steps, except when the larger tap setting is on. List "Move on" as an alternative to requiring every object | Missing detail; RB-02 |
-| GDD, Mistakes, hints and scoring | If Joff agrees, add the collect setting | RB-10 |
-| GDD, States, hint while zoomed in | "The view centres on the hint circle and zooms out only as far as needed to show the part inside the picture. One press of a separate return control goes back to the place and zoom the player last chose. The second step centres on the object at the zoom the player last chose" replaces "The view moves out if the object is off screen" | Moving out loses the place of players who need zoom |
-| GDD, States, two overlapping objects | Replace with tap rule 2 above | RB-03's separate selection areas |
-| GDD, States, trace found early | Add that its meaning is shown only at the end | A lucky tap should not spoil it |
-| GDD, States, a level is replayed | Add that a replay plays no cutscene and has its own save | Missing detail |
-| GDD, Rules for every object | Finds are recognizable without zoom. Remove "or the scene clearly invites a closer look" | RB-03 |
-| GDD, Rules for every object | "Either both count" becomes "either one completes the entry" | Two programmers could read it differently |
-| GDD, Rules for every object | Overlap means unlisted props covering finds, never finds covering finds | RB-03's separate selection areas |
-| GDD, Object types | Add the "inside something" sign, and that a silhouette entry always gives its name when opened | Fairness; RB-10 |
-| GDD, The trace | Name option C as an alternative beside the ordinary list | Strongest alternative |
-| GDD, Accessibility | Zoom, including moving the view, works with single taps | RB-10 |
-| GDD, Cutscenes or a new art count | Count one close view for each trace, 6 in a case | Missing from the art estimate |
-| Pre-production plan, Slice and MVP | MVP finds become 68 and 6. Say whether the slice is a first level (10 objects, no container) or a mid-case level (12 with a container) | Totals; the current slice matches a mid-case level |
-| Pre-production plan, Case length | "2 hours or more" needs about 14 levels at the GDD's times. Compare 5 and 10 levels too | [Case length](level-progression.md#case-length) |
-| Pre-production plan, Which case comes first | Use the [indoor and outdoor comparison](level-progression.md#indoor-or-outdoor-for-the-first-level) | The plan asked for it |
+Version 0.7 of the GDD and version 0.4 of the pre-production plan include the changes that follow from the split in the paper test.
 
 ## Conflicts to settle
 
@@ -441,4 +476,4 @@ The Game Planning Lead owns these documents. Nothing in them has been edited.
 3. **Zoom of 2× or 3×.** At 3×, the picture needs 3,264 pixels across on the iPhone SE, 3,408 on the Galaxy A07 and 12,288 on the desk example. The Technical Architect and Art Director should say what is affordable.
 4. **The master prompt's test road (section 17).** Its slipper, cigarette and broken mirror are too small to find in a wide road view on a phone. Use the road for art tests and cutscenes, and a closer view for play.
 5. **Tap movement of 3 or 4.5 mm.** RB-10 leaves both open. A larger limit helps players with tremor but may turn a short drag into a find.
-6. **The picture in a description.** The GDD and this page show a silhouette. RB-10 wants a clear drawing that can be enlarged, one for each listed object. That is fairer to players who cannot read shapes, and it adds 68 drawings to a case.
+6. **The picture in a description.** This page shows a silhouette, and the GDD leaves it open. RB-10 wants a clear drawing that can be enlarged, one for each listed object. That is fairer to players who cannot read shapes, and it adds 68 drawings to a case.

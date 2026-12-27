@@ -1,6 +1,6 @@
 # Case and level progression
 
-**Owner:** Gameplay Designer. **Version:** 0.3, 27 Dec 2026. **Phase:** pre-production. Passed the Game Design Expert's review on 27 Dec 2026. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.7, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.3 on 27 Dec 2026. Version 0.4 updated what the paper test can show. It passed independent review with minor fixes, which version 0.6 applies. Joff has not approved it.
 
 **Recommendation (PROPOSED):** a case has 6 levels in 4 places, with two places returning changed. The first level should be a small, lit indoor place.
 
@@ -35,7 +35,7 @@ Both add 1.5 minutes a level for the arrival, trace and close view, and 60 to 90
 
 **The original target is separate.** The GDD aimed for 6 to 9 minutes a level and 45 to 65 minutes a case. No evidence supports either, and 6 to 9 minutes fits neither group above. At that level length, 4, 5, 6 and 10 levels would take 29 to 44, 36 to 54, 43 to 65 and 71 to 107 minutes.
 
-**RB-02's own case figures differ slightly:** 22 to 36 minutes for experienced players and 58 to 87 for newcomers. It counts the GDD's 76 finds, including traces, and leaves out arrivals. We count 68 listed objects and cover the traces and arrivals in the 1.5 minutes.
+**RB-02's own case figures differ slightly:** 22 to 36 minutes for experienced players and 58 to 87 for newcomers. It counts an earlier GDD's 76 finds, including traces, and leaves out arrivals. We count 68 listed objects and cover the traces and arrivals in the 1.5 minutes.
 
 **We recommend 6 levels, and the margin over 5 is small.** The GDD asks an ending to use at least three earlier traces, and both leave enough. Six levels give each story job in the map below its own level. With five, one level must do two jobs, such as breaking the first explanation and bringing the causes together. Six also leave two spare traces for a wrong explanation, and both returning places. The price is one more level, one more changed picture and one more cutscene.
 
@@ -43,7 +43,7 @@ Both add 1.5 minutes a level for the arrival, trace and close view, and 60 to 90
 
 If tests come in short, add story or a changed scene, not more objects. Longer lists crowd a phone scene.
 
-The pre-production plan also lists "2 hours or more". That needs about 14 levels at the original target's pace (99 to 149 minutes).
+An earlier pre-production plan also listed "2 hours or more". That needs about 14 levels at the original target's pace (99 to 149 minutes).
 
 ## Level map
 
@@ -70,7 +70,7 @@ This is a generic case for the Story Orchestrator to fill. `C0xx` stands for any
 
 Difficulty points add the [hiding factors](hidden-object-rules.md#requirements-for-every-scene) of the listed objects. **The middle estimate** shows how time follows difficulty from level to level. It takes 1.5 minutes for the arrival, trace and close view, plus 20, 30 or 45 seconds for an easy, medium or hard find. We chose those seconds; nothing supports them yet. With cutscenes, the case comes to about 48 to 52 minutes. Half those times gives 32 to 36, and double gives 81 to 84.
 
-The [paper test](hidden-object-rules.md#paper-test-plan) gives a first measure. Change the number of levels only after that.
+The [paper test](hidden-object-rules.md#paper-test-plan) gives a first pace for four experienced players and four newcomers. It can suggest that a pace above is wrong, but it [cannot choose between 5 and 6 levels](hidden-object-rules.md#what-four-people-per-group-can-show-about-case-length).
 
 ### Why the difficulty rises this way
 
@@ -78,7 +78,7 @@ The [paper test](hidden-object-rules.md#paper-test-plan) gives a first measure. 
 
 Level 5 is the hardest. Level 6 drops to 6 points so that a stubborn object does not stall the ending. It adds nothing new, and its one hard find should not be last on the list.
 
-The GDD puts the peak in level 4, with 14 objects and containers introduced together. We moved the peak to level 5 so that players learn containers before the hardest search. The strongest alternative is to keep the peak in level 4, which gives a longer rest before the ending. Choose it if testers reach level 6 tired.
+An earlier GDD put the peak in level 4, with 14 objects and containers introduced together. We moved the peak to level 5 so that players learn containers before the hardest search. The strongest alternative is to keep the peak in level 4, which gives a longer rest before the ending. Choose it if testers reach level 6 tired.
 
 **Reading the map as a player** shows two risks. Levels 2 to 5 may feel alike because their counts match, so each needs a different kind of place and mood. The drop at level 6 may feel empty, so its trace must carry the weight.
 
@@ -125,7 +125,7 @@ If the story has only five true discoveries, use five levels. Do not add a fille
 | Base places, plus changed versions | 4 + 2 |
 | Items with selection areas: 68 listed objects, 6 traces and 4 containers | 78 |
 | Pictures of open containers | 4 |
-| Close views of traces | 6, not yet counted in the GDD |
+| Close views of traces | 6 |
 | Descriptions and silhouettes for listed objects | 68 of each, with text in every launch language |
 
 ## Indoor or outdoor for the first level
@@ -184,4 +184,4 @@ If the brief fails any of them, use another place. An outdoor scene by day, such
 | Candidates listed for a returning place | 28 | The first two scene briefs: how many fail the checks? |
 | Levels in a case | 6 | A full-case test: where do people stop, and do they want another? |
 
-The [rules page](hidden-object-rules.md#changes-to-send-to-the-game-planning-lead) lists every proposed change to the GDD and the pre-production plan.
+The [rules page](hidden-object-rules.md#changes-to-send-to-the-game-planning-lead) says which versions of the GDD and the pre-production plan include our latest changes.

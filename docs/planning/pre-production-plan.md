@@ -1,6 +1,6 @@
 # BAKAS Pre-production Plan
 
-**Owner:** Game Planning Lead. **Version:** 0.3, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.4, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Pre-production ends when Joff can decide, from evidence, whether to plan a first playable slice. This plan lists the choices he needs to make, the research behind them, and what is missing for the 25-topic proposal in section 25 of the master prompt.
 
@@ -43,7 +43,7 @@ Stage 5 brings these to Joff together, with the evidence for each. They are grou
 
 **No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 30 to 42 minutes and a newcomer about 61 to 88. Both are untested.
 
-Do not promise a length or set scope, budget or price from these numbers until a paper test has timed both kinds of player. That test needs Joff's permission if it involves people outside the team.
+Do not promise a length or set scope, budget or price from these numbers. A paper test may show that they are wrong, but cannot show that they are right. Planning the length of a whole case needs both kinds of player timed in a finished level on a phone. Both tests need Joff's permission.
 
 The [Game Design Document](../design/game-design-document.md#case-length) shows the calculation. The [level progression](../design/gameplay/level-progression.md#case-length) compares 4, 5, 6 and 10 levels.
 
@@ -75,7 +75,7 @@ The [Game Design Document](../design/game-design-document.md#case-length) shows 
 Each of these informs a larger decision. None is approved, and none starts from this document.
 
 1. **Concept images during Stage 4.** Joff cannot compare art directions without seeing them, and section 17 calls its consistency test "approved". The team needs his permission for a limited set of test images. He has already been asked about the first two images of the forest study, so do not repeat that question. The section 17 test and the comparison of art directions are separate requests ([Q-003](../management/open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)).
-2. **A paper test with invited people.** It would give a first answer on the trace, the hint pause and the time for each find. It needs [eight people who have not seen the scenes](../design/gameplay/hidden-object-rules.md#paper-test-plan) and a person to draw two scenes by hand. It also needs named people to run the sessions and hold the testers' details. Agents cannot stand in for any of them. **The written test does not yet separate experienced players from newcomers, so it cannot settle case length as it stands.** Its owners should add that split before Joff is asked. Contact with local readers is a separate part of the same request ([Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it)).
+2. **A paper test with invited people.** It would give a first answer on the trace, the hint pause and the time for each find. It needs [eight people who have not seen the scenes](../design/gameplay/hidden-object-rules.md#paper-test-plan) and a person to draw two scenes by hand. It also needs named people to run the sessions and hold the testers' details. Agents cannot stand in for any of them. The test times four experienced players and four newcomers separately. It can suggest that an estimate is wrong, but it cannot set a case length. Contact with local readers is a separate part of the same request ([Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it)).
 3. **A small gameplay test before the slice plan.** Tap accuracy, zoom and hint waits cannot be judged on paper. We recommend a throwaway test with simple art before paying for slice-quality art ([Q-004](../management/open-questions.md#for-joff-before-specific-work-starts)).
 
 ## Research needed

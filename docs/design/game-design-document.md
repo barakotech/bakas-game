@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.6, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.7, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -89,7 +89,7 @@ Unlimited hints mean nobody gets stuck, so a level can require every listed obje
 
 **Blind tapping is OPEN.** A patient player could clear a level by tapping everywhere. A pause after rapid wrong taps would not stop that. If a software test shows people tapping instead of looking, first try offering help earlier, then review the scene.
 
-**Collecting with the hint button is Joff's choice.** A setting could let the hint button collect an object that it has already outlined, so that players who cannot aim at a spot in the picture can finish a level. With No wait also on, someone could then finish without looking at the picture. The gameplay and accessibility pages both recommend offering it, off by default. The rules page [compares the options](gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button). Unless Joff agrees, the setting is not part of this design.
+**Collecting with the hint button is Joff's choice.** A setting could let the hint button collect an object that it has already outlined, so that players who cannot aim at a spot in the picture can finish a level. With it on, someone could finish a level without looking at the picture, because hints are unlimited. For 12 objects that takes at least 5.7 minutes at Standard speed, or under a minute with No wait. The gameplay and accessibility pages both recommend offering it, off by default. The rules page [compares the options](gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button). Unless Joff agrees, the setting is not part of this design.
 
 ### How hints work
 
@@ -163,7 +163,7 @@ Everything here is **PROPOSED**.
 
 **No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 30 to 42 minutes and a newcomer about 61 to 88. Both are untested.
 
-Do not promise a length or set scope, budget or price from these numbers until a paper test has timed both kinds of player. That test needs Joff's permission if it involves people outside the team.
+Do not promise a length or set scope, budget or price from these numbers. A paper test may show that they are wrong, but cannot show that they are right. Planning the length of a whole case needs both kinds of player timed in a finished level on a phone. Both tests need Joff's permission.
 
 | Part of six levels | Experienced player | Newcomer |
 |---|---|---|
@@ -196,13 +196,17 @@ These are the proposed minimums for the first playable slice. The reviewed [acce
 
 - Text size can be changed, and all text meets the size and contrast limits in AX-08 and AX-09.
 - All text can be read aloud in each launch language.
-- Subtitles are on by default and name the speaker.
+- Subtitles are on by default, name the speaker, and use at most 40 characters a line and two lines at a time (AX-13).
 - Color is never the only clue, and no required information is given by sound alone.
 - Single taps or clicks can do everything, including zooming and moving the view.
-- Unsafe flashing never appears, whatever the settings. A setting to turn it off would come too late for someone's first seizure.
-- Screen shake and sudden loud sounds can be turned off.
+- Controls and objects meet the tap sizes and gaps in AX-18, including its setting for 14 mm tap areas.
+- The game works with the phone's own switch, voice and pointer tools, and the pointer never jumps between hidden objects (AX-21).
+- Flashing, flicker and bold stripes stay within the limits in AX-26, whatever the settings. A setting to turn unsafe flashing off would come too late for someone's first seizure.
+- One setting replaces shake, parallax, animated zoom and sudden movement with fades or cuts, and follows the device's own reduced-motion setting (AX-27).
+- Sudden loud sounds can be turned off.
 - Music, effects, ambience, voice and reading aloud have separate volume controls.
-- Hint speed can be set to No wait, and the game offers this at first launch.
+- Hint speed can be set to No wait.
+- The first launch offers every choice in AX-30, including hint speed. It offers the collect setting only if Joff agrees.
 
 Hidden-object games depend on sight. Zoom, strong hints and reading aloud should let many players with low vision finish a case, but some people with very little sight may still be unable to search. **A blind player cannot play the search**, and we should say so before anyone buys the game. The accessibility page proposes [what we can offer instead](../ui/accessibility.md#what-we-can-offer-blind-players).
 
@@ -234,4 +238,4 @@ The Audio and Sound Designer owns the direction. The design needs ambience for e
 7. Does a 30-second or 45-second recharge feel fair to people who rely on hints? Record how long they sit idle, especially with one listed object left.
 8. Can players with low vision or slower movement finish a level comfortably with the hint speed setting? Also record how many players who do not need No wait turn it on.
 
-The rules page has a written [paper test plan](gameplay/hidden-object-rules.md#paper-test-plan) that could give early answers to questions 1 and 6. It needs eight people who have not seen the scenes, so it needs Joff's permission. Questions 7 and 8 need timed play in software, which also needs his permission ([Q-004](../management/open-questions.md)). The [testing plan](../playtesting/qa-and-playtest-plan.md#what-each-question-gets) gives each question a test round. No test is scheduled.
+The rules page has a written [paper test plan](gameplay/hidden-object-rules.md#paper-test-plan) that could give early answers to questions 1 and 6. It would also give a first pace for each group. It needs four experienced players and four newcomers who have not seen the scenes, so it needs Joff's permission. Questions 7 and 8 need timed play in software, which also needs his permission ([Q-004](../management/open-questions.md)). The [testing plan](../playtesting/qa-and-playtest-plan.md#what-each-question-gets) gives each question a test round. No test is scheduled.

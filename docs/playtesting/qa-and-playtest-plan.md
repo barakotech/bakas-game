@@ -1,6 +1,6 @@
 # QA and playtesting plan
 
-**Owner:** QA and Playtesting. **Version:** 0.4, 27 Dec 2026. **Phase:** pre-production. **Status:** independent review passed; everything here is still `PROPOSED`.
+**Owner:** QA and Playtesting. **Version:** 0.6, 27 Dec 2026. **Phase:** pre-production. **Status:** version 0.4 passed independent review. In version 0.5, the local reader section passed with minor fixes and the QA review asked for text edits. Version 0.6 makes them, and reviewers have checked the changes. Everything here is still `PROPOSED`.
 
 **Only written checks can start now.** Everything else waits for a picture, a build, a real phone or people, and each of those needs Joff's permission first. Even checking one finished picture needs four people who have never seen it. Joff is the only person named on the team. The other roles are agents, and an agent cannot stand in for a player.
 
@@ -27,7 +27,7 @@ If one of these changes, the linked parts of the plan change with it.
 1. Phones held sideways come first, Android before iPhone (Q-008, `OPEN`), as the [player research](../research/players-and-platforms.md) proposes.
 2. The main audience is Filipino adults and teens, then mystery players elsewhere (Q-006, `OPEN`).
 3. Text is in Filipino and English (Q-009, `OPEN`).
-4. The rules come from five drafts: version 0.7 of the [hidden-object rules](../design/gameplay/hidden-object-rules.md) ("Rules" below), version 0.3 of the [level progression](../design/gameplay/level-progression.md), version 0.5 of the [accessibility requirements](../ui/accessibility.md) (`AX-` numbers), the [interface direction](../ui/interface-direction.md) and the [object-size study](../ui/object-size.md). **All five have passed review.** Version 0.7 of Rules came after its review: it changed the scene checks to match this plan and clarified the return control. All five are PROPOSED, because Joff has approved none of them.
+4. The rules come from five drafts: version 0.12 of the [hidden-object rules](../design/gameplay/hidden-object-rules.md) ("Rules" below), version 0.7 of the [level progression](../design/gameplay/level-progression.md), version 0.6 of the [accessibility requirements](../ui/accessibility.md) (`AX-` numbers), the [interface direction](../ui/interface-direction.md) and the [object-size study](../ui/object-size.md). **All five have passed review.** Rules 0.8 and level progression 0.4 passed with minor fixes, and the versions named here include them. All five are PROPOSED, because Joff has approved none of them.
 5. The [slice](../planning/pre-production-plan.md#slice-and-mvp) is one level with 12 listed objects, one trace, one container and two cutscenes.
 
 Until Joff approves a rule, a test against it is an **experiment** that reports what happened. It becomes pass or fail only after approval.
@@ -45,7 +45,7 @@ The drafts now agree on most rules. These points remain, and each needs an answe
 | How large is the default text beside the picture? | `OPEN` in AX-08 and the interface draft | UI/UX, Accessibility |
 | What happens to a damaged save? | The interface draft proposes Retry, Home or a confirmed fresh start | Technical Architect, UI/UX |
 
-The [design document](../design/game-design-document.md#one-level) still says 10 to 14 listed objects. Rules proposes 10 to 12, and this plan uses that range.
+The [design document](../design/game-design-document.md#one-level), Rules and this plan all use *10 to 12* listed objects. That assumes a phone as small as the iPhone SE is supported (Q-008, `OPEN`).
 
 ## Test cases
 
@@ -191,7 +191,7 @@ The Software Engineer writes and owns these checks, and QA supplies the cases. T
 
 | Round | Question | Players | Needs first |
 |---|---|---|---|
-| 1. Paper | Is the trace a good ending, and do hint circles make people search? | 8 | Permission to invite people, and two hand-drawn scenes. No software |
+| 1. Paper | Is the trace a good ending, and do hint circles make people search? How fast does each group find things? | 8: **4 experienced and 4 newcomers** | Permission to invite people, two hand-drawn scenes, and three or four people we do not have ([below](#the-paper-test)). No software |
 | 2. Throwaway build | Are sizes, taps, zoom and hint waits comfortable? | 10, plus 4 with access needs | Q-004, and a clean flash check of that build |
 | 3. Slice | Is the finished level clear, fair, good to look at and worth continuing? | 10 new people, plus 5 with access needs | An approved slice |
 | 4. Whole case | Do players remember the story after a week, and does the ending feel earned? | 12, in two sittings 7 days apart | An approved MVP |
@@ -209,9 +209,13 @@ Some checks need small groups outside these rounds. Each scene needs its four re
 
 So these rounds find common problems and miss some rarer ones. They do not prove that a rule is liked. Report counts, never percentages.
 
-**Who to invite for rounds 2 and 3 (10 people):** six Filipino phone players in the Philippines, two overseas Filipinos and two mystery players from elsewhere. Across the ten, include at least four who play hidden-object games, four aged 45 or over and three who do not know the folklore. We ask for four older players because the best-documented audience for this genre is mainly older women.
+**Who to invite for round 1 (8 people):** four experienced hidden-object players and four newcomers, all adults, with a similar spread of ages in both groups. Rules [defines the groups](../design/gameplay/hidden-object-rules.md#placing-testers-in-a-group). People in between do not take part. Someone who drops out before starting, or withdraws their results before the report, is replaced from the same group and the replacement plays the same rounds. Someone who stops partway counts as a result, unless they withdraw it.
+
+**Who to invite for rounds 2 and 3 (10 people):** six Filipino phone players in the Philippines, two overseas Filipinos and two mystery players from elsewhere. Across the ten, include at least four experienced hidden-object players and four newcomers, by the paper test's definitions, four aged 45 or over and three who do not know the folklore. We ask for four older players because the best-documented audience for this genre is mainly older women.
 
 The access group covers low vision, color blindness, hearing loss, limited movement, and attention or memory difficulties, with Filipino speakers among them. One person cannot represent a whole disability.
+
+**Round 4 (12 people)** also has at least four experienced players and four newcomers.
 
 ### What each question gets
 
@@ -219,8 +223,8 @@ The [design document](../design/game-design-document.md#questions-for-playtests)
 
 | Question | Round | What we measure |
 |---|---|---|
-| Is the trace exciting or a delay? (GDD 1) | 1, 3 | "How did the last part feel?" Count who calls it a delay. Round 1 uses the limits in Rules |
-| Do 10 to 12 objects hold attention? (GDD 2, which says 10 to 14) | 3, 4 | How many objects were left when a player first stopped searching or asked to stop |
+| Is the trace exciting or a delay? (GDD 1) | 1, 3, and 2 if round 1 leaves a doubt | "How did the last part feel?" Count who calls it a delay. Round 1 uses the limits in Rules |
+| Do 10 to 12 objects hold attention? (GDD 2) | 3, 4 | How many objects were left when a player first stopped searching or asked to stop |
 | Is a changed place satisfying or reused? (GDD 3) | 4 | How many name a change without being asked, and how many call the place reused |
 | Do descriptions help too much? (GDD 4) | 2 | Time to find an object after opening its description, compared with others of the same difficulty. A weak signal, because people open descriptions when stuck |
 | Do players remember the case after a break? (GDD 5) | 4 | Story questions with a written key, asked before the player reopens the game, then again after |
@@ -234,23 +238,35 @@ The [design document](../design/game-design-document.md#questions-for-playtests)
 | Are the culture and period right? | Before 3, then 3, 4 | QT-43, then what players say. Neither proves accuracy, and a human specialist is `OPEN` |
 | Does the sound work? | 3 | "What did you hear?" and whether anything was unpleasant, on the phone speaker and with earphones |
 | Is the mystery fair and the ending earned? | Outline, then 4 | A blind review of the outline by the Mystery and Puzzle Expert, then players name the clues that led to the ending |
-| How long does a level take? | 1 to 4 | Minutes for each level, compared with the draft's untested *4 to 5* for experienced players and *9 to 13* for newcomers |
+| How long does a find or level take? | 1 to 4 | **Experienced players and newcomers reported separately, never averaged together.** Round 1 gives each person's pace on paper. Rounds 3 and 4 give minutes for each level, compared with the draft's untested *4 to 5* for experienced players and *9 to 13* for newcomers. Round 2 players talk while they play, so compare round 2 times only with each other. Round 3 gives the first pace worth planning with, and round 4 the first real case length. Both stay rough, because each group may have only four people |
 | Would people pay, and how much? | Not tested | Needs a separate study (Q-020) |
 | Do overseas Filipinos, or players elsewhere, understand it as well as players in the Philippines? | Not tested | Two people from each group can raise a problem, but cannot answer this |
 
 ### The paper test
 
-Rules holds the [full script and schedule](../design/gameplay/hidden-object-rules.md#paper-test-plan), and QA owns running it. Its limits were set before the test, and it treats every result as a lean, not a rule. Three points need attention:
+Rules holds the [full script and schedule](../design/gameplay/hidden-object-rules.md#paper-test-plan), and QA owns running it. Its limits were set before the test, and it treats every result as a lean, not a rule.
 
-1. **Nobody can draw the two scenes yet.** They must be drawn by hand, because image generators are barred until Q-003 is answered. The Scene Designer can write the briefs, but it is an agent. A person has to draw them.
-2. **One person can still sway the hint result.** Rules asks for at least 10 hint uses from at least 4 testers. We suggest counting only each tester's first three uses for each pause setting.
-3. **Option B may not need testers.** Four people compare the recommended option A with B, and four with C. If people chose at random, 3 or more of 4 would still prefer the rival 31% of the time. Dropping B would let all eight compare A with C, the stronger rival. The Gameplay Designer decides.
+**The test still needs three or four people we do not have.** Agents cannot do these jobs:
+
+1. **Someone to draw the two scenes by hand.** Image generators are barred until Q-003 is answered. The Scene Designer can only write the briefs.
+2. **Someone to run the sessions,** with a second person to take notes.
+3. **Someone to hold the testers' details** in private. This can be the person who runs the sessions.
+
+**The paper test cannot set the length of a case.** It can suggest that our estimate for a group is wrong. Four people are too few to give a precise pace, and pointing at a line drawing is not the same as playing on a phone. Case length stays `OPEN`.
+
+**The combined marks still work, but they can hide a weak group.** Every row about options A, B and C counts all eight testers, or the four who met one rival. That suits the choice between A, B and C, because each half has two people from each group. But 6 of 8 can explain the trace even if only 2 of the 4 newcomers can. So:
+
+- **Report every count by group,** beside the total.
+- **If 2 or fewer of the 4 in either group can explain the trace, say so beside the result** and check that group again in the next software round. It does not change which row applies. A flag is a question, not a finding: if 80% of a group would understand, it would still be flagged about 18% of the time for each group.
+- **Do not set a pass mark for a group of four.** If only half of all newcomers understood, 3 or more of 4 would still do so 31% of the time.
+
+**One person cannot decide the hint result.** Rules counts only each tester's first three hint uses in each pause setting, and reports the rest beside them. It draws no conclusion until each setting has at least 10 counted uses from at least 4 testers.
 
 ### Running a session
 
 1. A person facilitates and a second person takes notes. **Who facilitates is `OPEN`.**
 2. Run the session in the language the player chooses, and pilot it once. Pilot results do not count, so **each round needs one extra person for the pilot.**
-3. Explain the consent form, then ask the player to think aloud. Do not help, explain or mention folklore, "trace" or "delay".
+3. Explain the consent form, then ask the player to think aloud, except in round 1, which follows the script in Rules, and in rounds 3 and 4, where we ask afterwards. Do not help, explain or mention folklore, "trace" or "delay".
 4. Record what the player does before asking what they think.
 5. End by showing each missed object and asking whether it was visible and fairly named.
 6. **Write the answer key before the first session.** Two people score the answers separately. If they disagree, count the answer as not understood.
@@ -262,7 +278,7 @@ QA plans recruitment. **Nobody is contacted, and no money is spent, until Joff a
 
 | Option | How it charges | Good for | Weakness |
 |---|---|---|---|
-| A. Open invitation through Filipino gaming and community groups | A thank-you payment to each person | Scene readers, rounds 1 and 2 | Takes Joff's or a helper's time. Do not rely on friends: [one study](https://link.springer.com/chapter/10.1007/978-3-032-30089-8_28) found them a riskier sample than strangers |
+| A. Open invitation through Filipino gaming and community groups | A thank-you payment to each person | Scene readers, rounds 1 and 2. **Look for newcomers outside gaming groups,** whose members are more likely to have played | Takes Joff's or a helper's time. Do not rely on friends: [one study](https://link.springer.com/chapter/10.1007/978-3-032-30089-8_28) found them a riskier sample than strangers |
 | B. Philippine research recruiter | For each interview: [STARS](https://stars.com.ph/qualitative-research) or [Field Market Research](https://fieldmarketresearch.com/fieldwork-market-research-in-the-philippines-a-complete-guide-to-surveys-data-collection-and-working-with-local-research-firms) | Rounds 3 and 4 | Neither page says it covers a game session |
 | C. Online playtest service | For each player: [Antidote](http://antidote.gg/faq). By the month: [PlaytestCloud](https://www.playtestcloud.com/pricing), which [includes five one-hour sessions](https://www.playtestcloud.com/indie-studios) and is limited to small studios | Players outside the Philippines | Needs a build. Players are mostly in [Europe, the US and Canada](https://antidote.gg/faqconc/where-do-players-come-from) or the [US, UK and Canada](https://help.playtestcloud.com/en/articles/1148740-who-are-the-players) |
 | D. Disability organizations | Not known | Players with access needs | [Allow a month](https://www.gov.uk/service-manual/user-research/find-user-research-participants), and pay for travel, helpers or interpreters |
@@ -278,11 +294,12 @@ QA plans recruitment. **Nobody is contacted, and no money is spent, until Joff a
 | Scene readers | 4 for each new place, who may read other new places. Different people for a changed version. 2 more for each repeated check | A | Payments, number of repeats |
 | Phone picture check (QT-44) | 2 | Joff or helpers, otherwise A | Payments |
 | Filipino text | 2 native speakers | A, or paid translators | Their fee |
-| Round 1 | 8 | A | Payments, **an illustrator for two line scenes**, printing, room, travel |
-| Round 2 | 10, plus 4 with access needs | A, plus D | Payments, the organization's fee, test phones, tablet, helpers, room, the build itself |
+| Round 1 | 4 experienced and 4 newcomers | A | Payments, **an illustrator for two line scenes**, a facilitator, a note-taker, printing, room, travel |
+| Round 2 | 10, plus 4 with access needs | A, plus D, and C for the two players from elsewhere | Payments, service fee, the organization's fee, test phones, tablet, helpers, room, the build itself |
 | Round 3, in the Philippines | 6 | B | Recruiter's fee, and whether it includes payment, room and facilitator |
 | Round 3, abroad | 4 | C, plus A for overseas Filipinos | Service fee or payments. We do not know whether either can find overseas Filipinos |
 | Round 3, access group | 5 | D | Payments, the organization's fee, travel, helpers |
+| Local readers | At least 1 from each chosen town or province, plus those [Sensitive Themes](../research/folklore/sensitive-themes.md#people-who-should-read-a-case-before-it-is-final) lists | Through trusted groups | Payments to readers and groups, an interpreter, the contact person, a qualified check of the rules on Indigenous knowledge |
 | Slice flash test | None | OnlineFlashTest | Fee for each try, number of tries |
 | Round 4 | 12, twice | B if round 3 went well, otherwise A | Recruiter's fee or payments, for two sittings |
 | Checks before release | 10 for AX-11 and 5 for AX-14 | A | Payments, the teenage round, legal review |
@@ -297,13 +314,14 @@ A separate release rule is easy to confuse with playtesting: a new personal Goog
 
 This is planning advice, not legal advice. Someone qualified should check the form before first use.
 
-**Other countries' privacy laws may apply to the four players abroad.** **We have read only some Philippine rules, and not as lawyers.**
+**Other countries' privacy laws may apply to the players abroad in rounds 2 and 3.** **We have read only some Philippine rules, and not as lawyers.**
 
 ### Before a session
 
-- **Ask in two steps.** Philippine rules treat [age and health as sensitive](https://www.privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012) (sections 3(t) and 22) and, where consent is the basis, require it before the information is collected. So first ask permission to collect an age band and access needs, and say why. Only then ask the screening questions. Ask what help or settings a person needs, not for a diagnosis.
+- **Ask in two steps.** Philippine rules treat [age and health as sensitive](https://www.privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012) (sections 3(t) and 22) and, where consent is the basis, require it before the information is collected. So first ask permission to collect an age band, access needs and experience with hidden-object games and puzzle books, and say why. Only then ask the screening questions. Ask what help or settings a person needs, not for a diagnosis.
+- **Ask about hidden-object games at the same point,** after the first permission and before booking. Say that the answer decides which places are open, and that neither answer is better. Someone who prefers not to answer cannot join round 1, because the groups depend on it. If we turn a person away, we delete their answers and contact details at once, unless they agreed to be contacted again.
 - **Use a short form in Filipino and English.** The [consent rules](http://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) ask it to say what is collected, why, for how long, who holds it, and what rights the player has.
-- **Give separate yes or no choices** for taking part, age and access needs, being recorded, having notes sorted by an AI service, being quoted without a name, and being contacted again. Saying no to recording, AI, quotes or later contact never excludes anyone. **Anyone may decline to give an age band or access needs. They only confirm that they are 18 or over.** We may then be unable to offer a place reserved for a particular group.
+- **Give separate yes or no choices** for taking part, age, access needs and game experience, being recorded, having notes sorted by an AI service, being quoted without a name, and being contacted again. Saying no to recording, AI, quotes or later contact never excludes anyone. **Anyone may decline to give an age band or access needs. They only confirm that they are 18 or over.** We may then be unable to offer a place reserved for a particular group.
 - **Check understanding.** Ask each person to say in their own words what they are agreeing to and how to stop. Offer the form read aloud, and welcome a supporter. If understanding is unclear, do not go ahead.
 - **Warn people first.** Tell them about suspense, possible themes such as death or disappearance, and moving or flashing images. Ask them not to take part if they have ever had a seizure or unexplained blackout, or if flashing images have made them ill. They need not tell us which. Let anyone decline without giving a reason. No one plays a build whose flash check has failed or is missing.
 
@@ -326,6 +344,71 @@ The facilitator is responsible for the player's safety and can end a session at 
 - **Let people withdraw.** The [consent rules](http://privacy.gov.ph/wp-content/uploads/2023/11/NPC-Circular-No.-2023-04_Guidelines-on-Consent_07Nov2023.pdf) generally let a person withdraw at any time and have their data deleted, with some limits. Withdrawing must be as easy as agreeing: one message to the contact on the form, with no reason needed and no payment returned. We then stop using their data and promptly delete their notes, recordings and contact details, including any copy given to an AI service. If a service cannot delete its copy, the form says so first.
 - **Cut the link to names.** No later than 90 days after the last session, we destroy the list linking names to tester numbers. We also remove ages, access needs and other identifying details from the notes. Consent forms never show the tester number. The form gives the date and says that afterwards we may not be able to find one person's notes. Counts already reported stay. Quotes stay out of the public repository, because its history cannot be fully erased.
 - **Plan for a leak.** The data holder writes down every incident. Philippine rules set a [72-hour deadline](https://www.privacy.gov.ph/implementing-rules-regulations-data-privacy-act-2012) for reporting some leaks (section 38). The data holder asks a qualified person at once whether it applies.
+
+## Local readers
+
+**A local reader checks whether a story is fair to the people and places it draws on.** They are advisers, not testers. Some live in the place, and others work with people the subject affects. Nobody asks them to approve the game. Agents cannot do this job. A test picture of a real place needs a reader too, before any public use. The Folklore Researcher lists [who should read each case](../research/folklore/sensitive-themes.md#people-who-should-read-a-case-before-it-is-final).
+
+This whole section is `PROPOSED`. Joff has approved none of it. **Nobody is contacted until Joff answers [Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it) and approves the reader's role, the way we approach them, what they will see and the payment.** He must also first answer whether a community's refusal is final. The consent, privacy and safety rules above also apply, except where this section says otherwise.
+
+**We propose seven steps that are never skipped:**
+
+1. Joff approves first, and a named person makes contact.
+2. We ask through a trusted group, and accept no.
+3. We check the risk to the reader before contact.
+4. We get consent in the reader's language, and name the themes before showing anything.
+5. We pay in full, whatever the reader concludes.
+6. We keep names away from agents, threads and the repository.
+7. We stop work on a part when a reader objects, and use no Indigenous tradition without the community's consent.
+
+### Finding and asking
+
+- **A named person makes every contact.** Who that is remains `OPEN`. Agents may draft a message, but never send one or pose as a person.
+- **Go through a group that already has people's trust,** such as a local cultural office, a patient group, a counselling service or a families' organization. Ask the group first whether the request is welcome, and accept no as an answer. We ask the group to pass on our request and not to give us a name until that person agrees. We do not tell the group who refused. We offer to pay the group for its time.
+- **Never approach someone because of their loss.** We do not contact bereaved families, patients or victims' relatives we found in the news or online. For these subjects, first ask for someone whose work is supporting the people affected. Someone with that experience may still choose to read. We never ask a group to find one.
+- **Being seen with us can put a reader at risk,** especially on killings, disappearances, armed conflict or accusations against a neighbor, or in a place where people may still remember armed conflict. In these cases we do not go through police, soldiers, local officials or any government office, including a cultural office. If the rules for an Indigenous community require an application to a government office, the qualified person first checks whether that could put anyone at risk. If it might, we do not make contact or use the tradition. We first ask the group whether contact could put anyone at risk, and we stop if it might. The reader chooses a safe place and way to talk. We never ask about real cases, names or suspects. If a reader mentions one, we do not write it down or give it to an AI service. We say beforehand that we cannot promise complete secrecy, because the law may require us to share something. A qualified person should check that last sentence before we use it.
+- **For an Indigenous community, a qualified person checks the rules before anyone makes contact.** One reader cannot give a community's consent. The [1998 rules](https://www.wipo.int/wipolex/en/legislation/details/9710) under the Indigenous Peoples' Rights Act say that Indigenous culture "shall not be commercialized" without the free and prior informed consent of the people concerned (Rule VI, section 16). The [2012 research guidelines](https://www.wipo.int/wipolex/en/legislation/details/16036) require that consent for research on a community's knowledge and practices. They start with an application to the regional office of the National Commission on Indigenous Peoples. The community then decides, and it checks the result before publication. They do not name games, and they send commercial research to a separate order, Administrative Order 3 of 2012. According to [one article](https://www.philippine-resources.com/articles/2026/11/the-2026-fpic-guidelines-a-new-community-contract-for-mining), that order was replaced in October 2026. We have not read the new one. So we treat any use as needing consent. Without it, we do not use a community's tradition, even one already published. No answer counts as no.
+- **Ask early.** Readers see the outline while the story can still change, and the finished words and pictures before the case is final.
+- **Say plainly** who we are, what the game is, that it will be sold, if that is the plan, why we ask them, what we pay, and that parts of the text and art are made with AI. Payment is the same whatever they conclude.
+
+### What they see
+
+1. **First, a one-page summary** of the subjects, without scenes or pictures. It names any theme such as a killing, a disappearance, armed conflict, the death of a child, an accusation of being an aswang or a witch, or an illness that people have linked to a belief. We never suggest that the link is true. The reader then chooses to go on, skip parts or stop.
+2. **Then only the parts they agreed to read.** This includes the ending when fairness depends on it. We warn them that it gives away the solution.
+3. **In their own language, in the form they prefer:** on paper, on a private screen or read aloud. The consent form follows the same rule. Files never go through the public repository. If we need an interpreter, we pay one the reader accepts, who agrees to keep the conversation private.
+
+We ask readers not to publish the solution. They may share it with anyone they need to consult, such as elders or family. **We never ask them to stay silent about harm.** They may criticize the game in public.
+
+### Agreeing, stopping and being credited
+
+- **Separate choices:** reading, having comments sorted by an AI service, being quoted, being credited and being contacted again. No to any of the last four never excludes them.
+- **Sacred or restricted knowledge:** we do not ask for it. If a reader shares some, we do not write it down, give it to an AI service or use it, even if that reader agrees, because it may belong to the whole community.
+- **Stopping:** at any time, without a reason. We pay in full before reading starts, and nothing is returned. We do not ask readers to describe their own losses. If reading upsets someone, we stop, and offer the support contact that the group suggested beforehand. Without a support contact, we do not send parts about death, disappearance or violence.
+- **Withdrawing comments:** one message is enough. We delete the comments and stop using them. The form asks in advance whether a change that came from their comments may stay. It also says that we cannot recall a game already released, and that once contact details are deleted we may not be able to tell which comments were theirs.
+- **Credit is the reader's choice:** their name, a wording they write themselves, or nothing. The default is nothing. They approve the exact words and may change their mind until release. After that, we remove the credit in the next update, if there is one. The form says that older copies will keep it. A credited name never goes in this repository. The data holder keeps it and supplies it for the released game.
+- **Credit never means approval.** We do not write "approved by" a person, group or community, or use a reader in advertising.
+- **Even without a name, a place and a role can identify someone** in a small community. Public files say only that "a local reader" commented, unless the reader agrees to more. The form says that public text cannot be fully erased.
+
+### What we keep
+
+| What | Who holds it | How long (our proposal) |
+|---|---|---|
+| Name, contact and payment details, and the list linking names to reader numbers | The named data holder (`OPEN`), in private storage | Until 90 days after the case is final or dropped, the test picture is settled, or the reader stops, whichever comes first. If the reader withdraws, we delete them promptly. Payment records may have to be kept longer by law |
+| Consent form and credit choice, including any name to be credited | The same person | `OPEN`, as for players. A credited name is kept at least until release, unless the reader changes their mind |
+| Comments and the reader's role, under a reader number and without names | The data holder. Agents see the comments only if the reader agreed, and never see a role that reveals a sensitive detail | Until the case is released or dropped, or the test picture is settled |
+| The change we made and a general reason, with no trace of who asked, their community or their place | The project's files | Permanently, unless the reader said on the form that it may not stay |
+
+We do not write a reader's religion, health, ethnic group or losses in our notes. The data holder keeps contact details apart from the reader's role and comments, linked only by a number. The consent form does not name a sensitive subject. If the role itself reveals one of these details, we ask permission before recording it, and only the data holder sees it. If a reader wants a personal reason recorded, we agree the words with them.
+
+### When a reader objects, or two disagree
+
+1. **Stop work on that part.** The rest of the case can continue.
+2. **Ask what would fix it,** and offer to change it, remove it or move it to another setting. The reader does not owe us an answer.
+3. **Do not count votes or look for a reader who will say yes.** Record each view and the reason for it. Give most weight to the people the story could harm. If readers from the same community disagree about harm, or about what may be shown, leave the disputed part out. If they tell a tradition differently, both may be right: record each version with its place in the private comments, and do not call either one wrong. A public page names the place only if a published source does or the reader agrees. Never tell one reader what another said in a way that identifies them.
+4. **Joff decides anything still unresolved.** He sees each objection in the reader's own meaning, with the option of dropping the part or the case. Until he decides, the part stays out. **We propose that he cannot overrule a community's refusal about its own sacred or restricted tradition.** That part is dropped, and we do not replace it with a renamed copy. If one reader says that something may be sacred or restricted, it stays out unless the community itself agrees, in its own way of deciding. This limits Joff's own choice, so only he can approve it. If he says no, the consent rule above still applies to Indigenous communities, because the law may require it. His answer would then matter mainly for other communities' traditions.
+5. **Tell every reader what we did and why** as soon as the case is final, before we delete their contact details, if they agreed to later contact.
+
+**A reader who finds no problem has not approved the story for a whole community.** The report says which kinds of reader were not consulted. It never names a person, group or community that declined.
 
 ## Defects and acceptance
 
@@ -366,7 +449,7 @@ Joff sets the final list when he approves the slice plan. **Only he can waive a 
 
 By our calculation, a trace that only half of all players understand would pass about 6% of the time. One that 80% understand would still fail about 15% of the time, or 1 in 7. If 90% of players would finish and 80% understand, the slice would miss at least one of the two items about 1 time in 4. **So a failure means we find out why before we redesign anything.** The second group plays the same build, and counts only for the item that nearly missed.
 
-**Even a pass does not speak for each audience.** Ten mixed players cannot show that Filipino players, overseas Filipinos and players elsewhere each understand the game.
+**Even a pass does not speak for each audience.** Ten mixed players cannot show that Filipino players, overseas Filipinos and players elsewhere each understand the game. The same is true of experienced players and newcomers, so report both marks by group as well. If one group accounts for most of the misses, say so even when the slice passes. A second group of ten has the same mix.
 
 We also record whether players want to continue, how long the level takes and which finds took longest. These have no pass mark yet, because we have nothing to compare them with.
 
@@ -377,8 +460,11 @@ None of these is needed today. The Project Manager brings these to him, with the
 | Decision | Our recommendation | Alternative | Needed before |
 |---|---|---|---|
 | May we invite and pay people from outside the team for the small checks: four adults to look at each finished picture, two to compare it on a phone (QT-44) and two native Filipino speakers to read the text? | Yes, once there is a picture (Q-003) or text to check. Agents cannot tell us whether a stranger recognizes the objects, how a phone screen looks or whether the Filipino sounds natural. Joff or a helper could do the phone check | Agents screen the pictures and text, and we learn the truth in round 3, when changes cost more | The first of these checks |
-| May we invite 8 adults for a paper test, with a spending limit? | Yes. It is the cheapest way to learn whether the trace works | Skip paper and wait for the throwaway build | Round 1 |
+| May we invite 8 adults, 4 experienced players and 4 newcomers, plus one for the pilot and replacements for dropouts, for a paper test, with a spending limit? | Yes. It is the cheapest way to learn whether the trace works, and whether our two paces look wrong | Skip paper and wait for the throwaway build | Round 1 |
 | Who confirms by eye that the character and place match? | Joff, or one person he names | Rely on agent reviewers, whose skill across angles is unproven | Slice acceptance |
+| May we ask local readers from outside the team to check stories, names and pictures, starting with Bohol (not an approved setting)? | Yes, through trusted groups, once there is an outline or a test picture to show | Use published sources only for now, and treat no case or place as final. Leave out every subject that needs a reader with specific experience, and every Indigenous community's tradition | The first contact. A reader must see a test picture before any public use, and a case before it is final |
+| Who contacts the local readers? | One person Joff names: himself, a helper or a paid coordinator. The same person may hold the readers' details | One person makes contact and another holds the details | The first contact |
+| May a community's refusal about its own sacred or restricted tradition be final, even for Joff? | Yes. We drop that part, even late in the work, and do not replace it with a renamed copy. If one reader raises the concern, it stays out unless the community agrees | No. Joff hears each refusal and decides himself. For Indigenous traditions we would still need the community's consent, because the law may require it | The first contact |
 | Who draws the two paper scenes? | A paid illustrator, for line drawings only | Joff or a helper draws them | Round 1 |
 | Who runs sessions and holds player data? | One named person for each job. A recruiter can supply the facilitator | Joff does both | Any check with people |
 | May the team make a throwaway build (Q-004), and buy test phones? | Yes. Paper cannot test taps, zoom or waiting | Learn these things in the slice, where changes cost more | Round 2 |
@@ -391,6 +477,7 @@ None of these is needed today. The Project Manager brings these to him, with the
 
 - The save format, the cutscene format and the case outline. Each will add test cases.
 - Confirmed prices for the Galaxy A07, a tablet, an illustrator, disability organizations, legal review and the live-gameplay Harding tool.
+- Whether the rules on Indigenous knowledge cover a game, and what the 2026 consent guidelines say about commercial use. We have not read those guidelines, and we are not lawyers.
 - A human specialist in Philippine culture and the chosen period. Our reviewers are agents.
 - Full papers: we read only the abstracts of the two studies on tester numbers.
 - Any measured time, tap or player result. Every threshold marked as our judgment is a starting point.

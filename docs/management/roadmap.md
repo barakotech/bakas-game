@@ -40,7 +40,7 @@ Work in the first column cannot be **approved** until the items in the second co
 | Supernatural rules | Folklore research; setting and period | Traditions differ by region, and a rule set for one case binds later cases |
 | Protagonist and recurring characters | Setting and period | Time and place shape clothing, work, technology and language |
 | Case stories | Supernatural rules; protagonist; folklore research | Each case must follow the same rules and suit the person investigating |
-| Hidden-object rules and case length | Game research; target audience; target platforms; launch languages | Player age, screen size and touch input affect difficulty and object size, and language affects object names |
+| Hidden-object rules and number of levels | Game research; target audience; target platforms; launch languages | Player age, screen size and touch input affect difficulty and object size, and language affects object names |
 | Art direction | Setting and period; hidden-object visibility needs | Each option must show believable places and readable objects |
 | Cutscene format | Art direction; production-cost comparison | The format sets how many illustrations each case needs |
 | Art Bible | Art direction | The master prompt bars an official style without Joff's approval |
@@ -106,19 +106,19 @@ Stage 5 should bring evidence and a recommendation for each one. The order is **
 We propose asking Joff for three smaller permissions earlier. **None is authorized yet.**
 
 - During Stage 4, and before the decisions below: a small set of test images with a spending limit. The forest study comes first, because it tests the condition Joff set. He has already been asked about its first two images ([Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)), so do not repeat that question. The section 17 road test and the comparison of art directions are separate requests.
-- During Stage 4 or 5: contact with people outside the team, in two parts he can answer separately ([Q-028](open-questions.md#q-028-may-the-team-contact-people-outside-it)). Local readers, starting with Bohol for the forest test picture, and readers with the experience some themes need, would check stories, names and pictures before anything becomes canon. Bohol is not an approved setting. Eight adults would try a paper version of the search. Agents cannot stand in for either group, and nobody has been contacted.
+- During Stage 4 or 5: contact with people outside the team, in three parts he can answer separately ([Q-028](open-questions.md#q-028-may-the-team-contact-people-outside-it)). Local readers, starting with Bohol for the forest test picture, and readers with the experience some themes need, would check stories, names and pictures before anything becomes canon. Bohol is not an approved setting. Eight adults would try a paper version of the search. The third part asks whether a community's refusal about its own sacred or restricted tradition is final. Agents cannot stand in for either group of people, and nobody has been contacted.
 - Before the detailed slice plan: a small throwaway gameplay test with simple art, to judge hints, object size and evidence finding. It is a prototype under section 9.11, not the start of implementation: its code is not reused, and it does not choose an engine. Run it before decision 3 where possible; otherwise its results can reopen that decision.
 
-**The art evidence comes first, but the choice of style stays fourth.** A style has to show a believable place and readable objects, so it depends on decision 1 and on the object-visibility part of decision 3. The test images can come earlier because they choose nothing. The Stage 5 proposal may recommend moving the style choice up to second, because it does not depend on hint rules or case length.
+**The art evidence comes first, but the choice of style stays fourth.** A style has to show a believable place and readable objects, so it depends on decision 1 and on the object-visibility part of decision 3. The test images can come earlier because they choose nothing. The Stage 5 proposal may recommend moving the style choice up to second, because it does not depend on hint rules or the number of levels.
 
 The main decisions follow in this order:
 
 1. Setting and time period, target audience, age rating, target platforms, smallest supported phone, screen direction and launch languages.
 2. Supernatural rules and protagonist.
-3. Hidden-object rules and case length.
+3. Hidden-object rules and the number of levels in a case. The length of a case in minutes cannot be settled here. Planning it needs experienced hidden-object players and newcomers timed in a finished level on a phone. No finished level can exist before the slice is built, and both the build and the timing need Joff's permission. Only a whole case, played through, shows its real length.
 4. Art direction, then cutscene format.
 5. Interface direction, audio direction, engine and architecture.
-6. The slice's case, vertical-slice and MVP scope, budget and production schedule, then monetization and distribution.
+6. The slice's case, vertical-slice and MVP scope, budget and production schedule, then monetization and distribution. Do not set any MVP scope, budget or price from a case length in minutes until that timing is done.
 
 ## Keeping this current
 
