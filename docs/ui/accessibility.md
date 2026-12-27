@@ -253,7 +253,7 @@ AX-26 is stricter than the automatic tools, so it needs exact definitions and a 
 
 **Check 2, by hand.** List everything that changes brightness: lamps, lightning, headlights, screens, fades and hint marks. Step through each recording frame by frame, sample the changing area itself and convert the colors to relative luminance. More than three flashes in the busiest second fails, and so does flicker longer than five seconds. For stripes, measure the striped area in stills of every scene and cutscene, at the starting zoom and at full zoom.
 
-IRIS does not certify anything. The free tool often named for this, PEAT, [forbids use on commercial games][peat] and points to the paid Harding test instead. The QA plan covers the price of that test.
+IRIS does not certify anything. The free tool often named for this, PEAT, [forbids use on commercial games][peat] and points to the paid Harding test instead. The QA plan covers that test.
 
 ## Check of the existing minimums
 

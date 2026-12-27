@@ -1,0 +1,166 @@
+# A clear view of the case
+
+**Owner:** UI/UX Designer · Pre-production, 27 Dec 2026 · Section 25, topic 16 · independent review passed; everything here is still PROPOSED
+
+## For the project owner
+
+**PROPOSED: use a mix.** Give players plain controls while they search. The trace is the key clue explained at the end of a level. Carry a distinctive mark from that reveal into the case file beside its explanation. This is meant to help players recognize the clue days later without adding distractions to the picture. You don’t need to choose an interface until there’s an art direction.
+
+| [Three options](../planning/pre-production-plan.md) | What players see | Tradeoff |
+|---|---|---|
+| Controls that look like objects in the case | A page edge holds the list and a labeled tab opens the record. | The controls feel part of the investigation, but players may mistake a tab for a find. |
+| Plain controls that stay out of the way | A solid search strip and a simple transcript. | Easy to enlarge and translate. A plain file may feel detached from the scenes, and your brief asks the interface to match the art. |
+| A mix (recommended) | Exactly the same search strip as the plain option. The reveal and file share details from the scene art. | The link between discovery and record makes the mix preferable. It takes extra art review to keep both treatments consistent. |
+
+**The main cost on a phone:** With one name visible, players leave the picture to see the rest. Stacking a second row below the small iPhone picture costs 42% of its area. On the longer Galaxy A07, two names fit beside the picture at standard size without shrinking it, before allowing for the camera cutout. Compare both arrangements before choosing. Screen size, languages and text accessibility remain open. Fall back to plain if decoration interferes with reading.
+
+## For the people building it
+
+**CONFIRMED:** Search, levels, cutscenes between levels and episodic cases ([D-003 to D-006](../management/decision-register.md)). **BRIEF:** Match the visual world of the art ([§19](../management/master-prompt.md)). **Everything below is PROPOSED**, using the [GDD](../design/game-design-document.md) and Gameplay's first-case drafts as working scenarios. Platforms, languages, gameplay, art and interface remain [OPEN](../management/open-questions.md) (Q-008, Q-009, Q-012, Q-014, Q-016). Filipino comes first in draft pairs. Players see one language at a time. Keep type, verbs and selection shapes consistent across the search and file. Defer materials and colors until art direction is chosen.
+
+### From first launch to the next location
+
+**Language check:** An AI review used dictionaries and published interfaces. Native Filipino speakers still need to check the wording in context, especially the trace question below. Never use “bakas” alone as an object name. Use “bakas ng paa” for footprints. A trace prompt always pairs the instruction with its actual question.
+
+Follow the current gameplay rules’ arrival, search, trace question, explanation and completion states. After the find that ends the search or the trace question, show feedback for one second. Stop both clocks and ignore all input during that second. Nothing counts as a miss. Never carry a press into the next state. There is no time limit.
+
+| Where and why | Main action (Filipino / English) | Destination and return |
+|---|---|---|
+| First launch: prepare before sound or motion | Wika / Language → Mga setting / Settings → Magsimula / Start | Show both language names in the picker. Offer comfort controls before the opening. Later launches show Magpatuloy / Resume with case, location and progress if a checkpoint exists. |
+| Home: choose where to return | Home (same in Filipino) | Show Start for a new game, Resume for an unfinished checkpoint, Case file for a started case and Settings including Language. If Start would replace progress, ask first. Only the MVP adds Cases and replay. |
+| Mga kaso / Cases: choose a story | Buksan ang kaso / Open case | A linear list shows Bago / New, Nasimulan na / In progress or Tapos na / Complete. Explain a lock in words. Open the selected summary, then Start or Resume. Back returns home. The proposed slice bypasses selection. |
+| Opening or interlude: learn why to search | Susunod / Next | Finish or confirm skip → short location and purpose → Maghanap / Search. Naglo-load… / Loading…: ignore repeated starts. On failure offer Subukang muli / Retry and Bumalik / Back to the last safe screen. |
+| Search: find any listed object | Listahan / List → choose an entry → Hanapin / Look for it | Return to the same picture with that entry selected. Tap or click the object, not its name, to count it. Show Nahanap: 3 sa 12 / Found: 3 of 12 in the strip or full list. |
+| Last listed find: understand what changed | Hanapin ang bakas. Ano ang naiwan dito? / Find the trace. What was left here? | Replace the list with the question and make Hint ready. List and the question field both open the full prompt with Hint and Back. Skip the question if the trace was found early. Save the level as complete when the close explanation opens. Magpatuloy / Continue adds the trace to the file once and starts the cutscene. |
+| Record: recall the story | Mga tala ng kaso / Case file → Basahin / Read | From pause, Home with a save, or a completed case, read earned traces and summaries in order. Wala pang tala / No entries yet is a valid empty file. An early discovery is saved privately in level progress. Opening the file before completion shows only earlier entries, with no placeholder or spoiler. Back restores the caller. |
+| Slice ending: see where the story would go | Susunod na lugar / Next location → Tapos na ang demo / End of demo | After the follow-up cutscene or its skip summary, the last location card ends the slice. Offer Home and Case file, never a button to an unbuilt level. Mark the slice finished without marking the whole case solved. |
+| Resolution: leave or revisit | Tapos na ang kaso / Case complete → Mga kaso / Cases | Offer the file and, in the MVP, Ulitin ang antas / Replay level. Label replay throughout. Start at arrival with the same objects and trace. Continue after the explanation or exit returns to the originating screen without a cutscene. An unfinished replay has its own save. Offer Magpatuloy / Resume or Simulang muli / Start again. Finishing it or starting another removes that save. Never change main progress, unlocks or the file. |
+
+### Give the picture its own rectangle
+
+After safe insets, compare bottom and side controls. Use whichever leaves the largest fitted picture while keeping [RB-03](object-size.md) targets, gaps and readable text. Never lay controls, names or captions over a live find. Keep the frame steady as labels change. Interrupt a hint ring where it would obscure a required shape. These are native-pixel examples for 9 mm targets, not supported device commitments.
+
+```text
+Phone   [ pan rail ][ picture 1088 × 612 ][ view controls ]
+        [ chosen name + count ][ List ][ Hint ][ Menu ]
+Tablet  [ full-width picture 2160 × 1215 ]
+        [ paged names and count ][ Hint, Zoom, Pause ]
+Desk    [ picture 4096 × 2304 ][ paged names, count, Hint, Zoom, Pause ]
+```
+
+**iPhone SE, 1334 × 750.** Keep RB-03's 1088 × 612 picture. These limits apply to the whole padded selection area, including opened contents, without cropping the art.
+
+| Edge | Keep 26 px clear |
+|---|---|
+| Bottom | In the 138 px strip put 22 px above the 116 px controls. Keep the bottom 4 px of the picture free of targets. |
+| Sides | Each 123 px margin holds a 116 px rail flush to the outer edge. Leave 19 px inside the picture clear (7 + 19 = 26). |
+| Panning | Allow enough travel past the edges to bring every target fully clear of the controls. Check actual placement at every zoom. |
+
+| Phone strip, unchanged while zoomed | Widths in px, left to right | Total including 26 px gaps |
+|---|---|---:|
+| Standard | Name and count 720, List 178, Hint 196, Menu 140 | 1312 |
+| Enlarged or overflow | Name opens List 860, Hint / Show me / Show again 434, Menu on right rail | 1320 |
+
+**Text size is OPEN.** The layout trials use [17 pt on iOS](https://developer.apple.com/design/human-interface-guidelines/accessibility), here 34 px, then 68 px. Pango widths below use FreeSans and DejaVu Sans regular. The review measured actual letter height from “b” to “g” at 32–33 and 65–66 px respectively. AX-08 asks for 4.6 mm letters by default on phone and tablet reading pages (about 59 px on the SE) and enlargement to 200%. The search strip default stays open if a setting reaches 4.6 mm, which the enlarged strip does. **No reading page here has been laid out at 200%.** Offer a separate strip-size choice at first launch. Larger type needs reflow and new measurements before acceptance.
+
+| Test copy, not story canon | 34 px | 68 px |
+|---|---:|---:|
+| Punit na sobre ng liham | 345–406 | 684–808 |
+| Torn letter envelope | 290–341 | 579–684 |
+| Basag na side mirror | 303–354 | 607–707 |
+| Broken side mirror | 268–313 | 537–628 |
+| Ano ang naiwan dito? | 315–370 | 628–738 |
+| What was left here? | 293–339 | 581–678 |
+
+| SE field | Text and action |
+|---|---|
+| Standard | With 16 px padding each side, 688 px remain. Put count below name (82 px combined height). Tap the name for its description. List opens all entries. During the trace, use one line each for instruction and question. |
+| Enlarged | 828 px remain for a single line up to 81 px tall. Tap the name to open List with the current row focused and the count visible. Present the paired trace prompt on a reading page first (up to 655 and 738 px on separate lines), then keep the question in the strip. Tapping it reopens the pair. Keep Hint one press away. Never show the instruction alone. |
+
+Teach compact symbols before first use and give them accessible names. Menu opens Pause, including Settings. At 34 px, Listahan and Pahiwatig need up to 145 and 164 px. Use **Ipakita / Show me** for the outline and **Ipakita muli / Show again** to revisit it. On both standard phones put the repeat label on two lines (up to 82 px high on the SE and 76 on the A07). At 68 px, Show me needs up to 314 px and the repeat label up to 401 px, so reserve 402 text px throughout. Use digits for remaining seconds and keep full sentences on the list and in read-aloud feedback. If final copy overflows, reflow on a reading page with Hint still present. Aim for 4.5:1 text on solid fields and 3:1 meaningful boundaries. Pair shape with words for focus, selection and availability.
+
+**SE stacked alternative only:** A second 116 px name row and 26 px gap leave 470 px high. A fitted 832 × 468 picture loses 42% of its area. The 5 mm trial needs 297 instead of 227 source pixels on a 3840 px source. Mark the choice by shape and words. Compare list visits, wrong hints and missed details with one and two names on each phone.
+
+**Galaxy A07, 1600 × 720.** Assume 2 px/dp, 96 px controls (48 dp exceeds the 93 px physical trial) and 21 px gaps. Compare before safe insets, then refit. A 64 px loss of usable width alone removes the side layout’s advantage: 1600 − 64 − 464 = 1072.
+
+| A07 layout | Space and controls |
+|---|---|
+| Standard, 32 px | A 464 px side column leaves **1136 × 639**, 12% more picture than bottom controls. After the gap and two 16 px margins, 411 px remain. The envelope needs up to 379 px, mirror 333 px and question 346 px. |
+| Side rows | One 96 px name row, then Listahan / List (137 text px in 170 px) and Pahiwatig / Hint (188 px), 379 px including the gap. Below, three 96 px rows: Menu and a reserved return slot; Zoom in, Up, Full view; Left, Down, Right. Five rows and four gaps take 564 px. A second name brings it to 681 of 720 px with **no picture loss**. |
+| Enlarged, 64 px | A 117 px bottom strip leaves **1072 × 603**. Name 800, List 220, Hint / Show me / Show again 410 and two gaps total 1472 px, which still fits after a 64 px cutout (1536 px). List shows the count: 12/12 measures 162–186 px, so with padding it needs up to 218 px. Show me needs up to 294 text px and the repeat label 377 of 378. Use a compact symbol for Menu only. Pahiwatig / Hint fits in words. The envelope needs up to 759 of 768 text px and the question 692. Use the paired prompt page. In the side margins stack four arrows on the left, and Zoom in, Full view, return and Menu on the right, each 96 px wide with 21 px gaps (447 px tall). |
+
+**Full-list capacity before insets.** Reserve a header for the chosen entry and Hint, and a footer for Back, the count and paging. Put the introduction on its own first-use screen. Try two columns at standard size and one at enlarged size. The SE fits five 116 px rows with four gaps (684 px), leaving three rows of names: **6 standard or 3 enlarged**. The A07 fits six 96 px rows with five gaps (681 px), leaving four: **8 standard or 4 enlarged**. The standard counts use the 34 and 32 px trials. At AX-08’s 4.6 mm default, the envelope exceeds the SE’s 590 px column, so use one column: **3 names per page on the SE, still 8 on the A07**. Reduce capacity if copy wraps. Keep the chosen entry across pages.
+
+**Tablet, 2160 × 1620.** Prefer bottom controls. A 2160 × 1215 picture has about 45% more area than RB-03's 1792 × 1008 side-column comparison. The 405 px below fit a gap and three rows of 94 px with 21 px gaps (345 px including the top gap). Use two rows for names and the third for actions. The low 6 mm trial needs 111 source pixels at full width. A description replaces the names, keeping actions available.
+
+**Desk, 5120 × 2880.** Reserve a 1024 px column beside the centered 4096 × 2304 picture. Show several names with paging and the chosen item marked. Replace the name list in that column with its description, full name, silhouette and Back. Keep Hint beside the selected target. Both wide layouts return to the same list page and focus. On phone, List and detail replace the picture and suspend scene input.
+
+### Search with one finger or one mouse button
+
+Use one finger or the main mouse button. A control accepts a press that starts and ends on it, regardless of movement in between. In the picture, use the **press start point** if movement stays below the limit (3 or 4.5 mm, OPEN). At or above the limit, treat it as a drag, never a miss. A second finger cancels either press without a miss. Controls take priority over the scene. A hold never repeats. Each press of Back or Escape takes the first applicable action: close a detail, close a list covering the picture, dismiss the visible offer of help, return to 1× if zoomed in, then pause search. Closing a page never changes the zoom beneath it. Provide visible equivalents. Never require hover, dragging, pinch or a timed double tap.
+
+**Repeat guard.** For 0.5 seconds from a reaction, ignore taps on that item or control and anything replacing it in the same spot. Ignored taps never restart the interval. Pan arrows, list paging and volume steps are exempt only when the larger tap setting is off. With it on, the same guard covers all three (AX-19). No pause after rapid taps.
+
+**One target everywhere.** Start on the first entry in the fixed phone list of 10–12 objects, with one separate trace. Teach “Pumili ng pangalan para makita ang paglalarawan. Para sa napili mo ang pahiwatig. / Choose a name to see its description. Hint follows your choice.” Opening B selects it. Back keeps B selected. Finding B selects the first remaining entry. Finding A leaves B selected. While a hint is active, lock its target and label it beside Hint even while previewing other entries. Never hint at the trace before the question.
+
+**Two clocks on every device.** Recharge and the five-second wait run through the full list, descriptions and trace-question page. On phones, those pages suspend scene input. The 90-second offer counts only time when the picture accepts taps, including while reading beside a live picture on wider screens. Suspending scene input freezes that count without resetting it. Pause, settings, the file, explanation, cutscenes and backgrounding freeze both clocks.
+
+| Control or state | What the player sees and can do |
+|---|---|
+| List | Page with Nakaraan / Previous and Susunod / Next. Mark found rows with a check and Nahanap / Found. Reading a found row never retargets Hint. Show the full name, silhouette and description free. Mark a contained entry Nasa loob / Inside. |
+| Silhouette | Show the outline until opened, including in the strip. Tingnan ang pangalan / Reveal name is free. Keep the revealed name for the level. Read-aloud always gives the name. |
+| Pahiwatig / Hint | Close any reading page, lock the chosen entry and show its circle. Start one 30-second recharge and a five-second wait. |
+| During the wait | Maipapakita pagkatapos ng 5 s / Show in 5 s. Press the countdown to return to the circle. Never queue a reveal, spend another hint or restart the wait. |
+| Ipakita / Show me | After the wait, a fresh press outlines the target using the step-two view rule under Hint framing. |
+| Ipakita muli / Show again | Press again to return to the outlined target after looking elsewhere, using the same step-two rule. Never collect by default. Finding the target ends the hint but not its recharge. |
+| Recharging without a target | Handa pagkatapos ng 12 s / Ready in 12 s. Ignore presses without queuing them. At zero show Handa na / Ready. An active hint always takes priority. Walang paghihintay / No wait removes both waits but keeps the separate presses. Returning to Karaniwan / Standard leaves the next hint ready. |
+| Offer of help | At 90 seconds wait for an available hint step and live picture. Change the Hint shape once. Show Kailangan ng tulong? / Need a hand? in the count line. Keep the count beside it on wide screens. On phones, show the count as 3/12 in the list footer, one press away via List or the enlarged SE name field. Where there is no count line, keep a distinct outline on Hint with the offer as its accessible prompt. It stays until the player presses Back or its on-screen equivalent, makes a find, opens a container or presses Hint. While an offer is waiting, Pause also shows Hindi muna / Not now (Filipino pending language review). This is the on-screen equivalent and needs no space in the strip. Wrong taps, moving or zooming the view, and reading or choosing entries do not dismiss it. It is hidden while the list or a description covers the picture, and returns afterwards. Closing a description, even with Back, turning its pages, and stopping or repeating its speech do not dismiss the offer; with reading aloud on, the offer waits for the current text to finish and is then spoken. Never cover the picture, take focus or spend a hint. Offer once until a find, container opening or accepted hint press resets the interval. Paging and choosing an entry never reset it. |
+| Buksan / Open | Open in place and stay open. Contents become live 0.5 seconds later. Check both at 1×. Hint marks the closed container first. Keep the circle at step one, transfer the outline to the contents at step two. For a main-scene hint leave the container open and use the same view rules. Opening is neither a find nor a miss. Spent items do nothing. |
+
+**Hint framing.** Step one keeps the current zoom. If the part of the circle inside the picture is not fully visible, center on it and zoom out only enough to show it. After a hint zooms out, one press of a separate return arrow restores the place and zoom the player last chose, never a view that a hint set, without ending the hint. The arrow lasts until the player uses it, moves or zooms the view, or presses Show me. Step two uses the zoom the player last chose, never one a hint set. If the whole outline is already in view at that zoom, nothing moves. Otherwise center on it and zoom out only if it does not fit, with the same return arrow. Never move because a timer ends. With reduced motion, cut instead of sliding.
+
+**Zoom controls.** Keep Hint in place. Always reserve the return arrow’s space so no control moves when it appears. On the SE stack four 116 px square arrows with 26 px gaps (542 px tall, **centered on the picture**) on the left. On the right stack Palakihin / Zoom in (+), Buong larawan / Full view (1×) and the return arrow at the same size and spacing. With enlarged text add Menu (☰) as a fourth control. On the stacked two-name SE alternative put three controls per side and reserve space beside the second name for return and, at enlarged size, Menu. On the standard A07 reserve 96 px for return and a 21 px gap, leaving Menu the other 294 px of its row. At enlarged size use the right zoom rail for return and Menu. Larger screens use the action area.
+
+At any intermediate scale, + goes to the trial maximum around the current center, 1× fits the whole picture, and arrows pan half the current viewport without changing scale. Clamp the last step and disable controls at limits. Drag, pinch and wheel are optional. No find requires zoom.
+
+**OPEN:** Compare 2× and 3× maximum zoom. The 14 mm larger tap trial needs another layout: 180 px SE controls exceed the 116 px rails and the A07 grid needs 477 px where only 443 fit. Collecting by button needs owner approval. If enabled, replace Show again with worded **Buksan / Open** for a closed container, then **Kunin / Collect** for its contents, or **Kunin / Collect** directly for an outlined object or trace. Ignore the button for one second after the outline appears or moves to the contents. Each action requires its own press. If offscreen, the first press only returns to the mark. Keep the trace explanation. Make room for full action words rather than hiding them behind an icon.
+
+### Feedback still works with sound off
+
+| Event | Persistent or repeatable visual information | Optional sound direction |
+|---|---|---|
+| Correct | Show the found name and a check in the name field for one second, then restore the current hint target or advance state. If the check does not fit beside the name, show the name alone. Outline the object, leave a small check inside it and cross off its list row with a check. The temporary label never retargets Hint. | Short, clear tick |
+| Miss | A small ring at the tap fades within 0.5 seconds. No message, counter, penalty or pause. | Soft, dull tap |
+| Help | Broken circle for the area, then an outline of one light and one dark line, each at least 1 mm wide, for the object. Keep the selected entry in the strip. | Two light taps |
+| Trace | If early, show a distinct mark and “May napansin ka. / You noticed something.” (Filipino pending language review). Save it without explaining it. Use Naitala na ang bakas / Trace recorded only when added to the file after the explanation. | Paper turn |
+| Completion | Tapos na ang antas / Level complete with Continue after the explanation. Record once even if pressed twice. | Brief closing stamp |
+
+### Pause, read and recover
+
+**Cutscenes.** Keep I-pause / Pause, Susunod / Next and Laktawan / Skip outside the picture. Reserve a solid caption band with speaker name and meaningful sound descriptions, subtitles on by default. Let players advance text themselves. Split long lines into pages at phrase breaks, never time out enlarged text. Pause freezes picture, sound and line. “Laktawan ang tagpong ito? / Skip this scene?” defaults to Bumalik / Back. Confirm once to save a summary in the file and go to the same destination as normal completion, including the ending.
+
+**Settings (PROPOSED, including RB-10 options).** Offer before the first sound or moving image, from Home and from Pause. Use a separate reading screen with four sections. Apply and remember changes immediately. Return to the same paused line or scene without losing progress when changing language.
+
+| Section | Controls and effect |
+|---|---|
+| Reading | Wika / Language, Laki ng teksto / Text size, Laki ng teksto sa paghahanap / Search-strip text size, Mataas na kontrast / High contrast, Mga subtitle / Subtitles and Pagbasa nang malakas / Read aloud. Put the last switch on first launch too. Read focused labels and states, instructions, names and descriptions, feedback, hints, questions, dialogue and case notes in the selected language. Offer repeat and stop. Avoid reading countdowns every second. This does not make visual search playable without sight. |
+| Help | Bilis ng pahiwatig / Hint speed and Mga alok ng tulong / Help offers. Turning off offers clears any invitation and suppresses later ones without disabling manual Hint. |
+| Comfort | Pag-flash ng screen / Screen flashes can soften or remove already safe effects. **Exclude unsafe flashing in every setting**, including the default. Separately control Pag-alog ng screen / Screen shake, Biglang malakas na tunog / Sudden loud sounds and Bawasan ang paggalaw / Reduce motion. Use cuts instead of camera travel with reduced motion. |
+| Sound | Separate minus, value and plus controls for Musika / Music, Mga sound effect / Sound effects, Tunog ng paligid / Ambience, Boses / Voice if present, and Pagbasa nang malakas / Read aloud. Mono sends the combined sound to both ears. |
+
+**Reading-page fit at the trial sizes.** Put the label above its control. Reserve 32 px per side before insets. Wrap the first list instruction at words and move the next sentence to another page if necessary.
+
+| Example | Available width | Hint waits | Sudden sounds | First instruction |
+|---|---:|---:|---:|---:|
+| SE, 68 px | 1270 px | 1066 and 913 px | 889 px | 1720 px |
+| A07, 64 px | 1536 px | 1000 and 858 px | 835 px | 1613 px |
+
+At enlarged text show one setting at a time: two label lines, one control row and one Back/Previous/Next row. On the SE, 162 + 116 + 116 + two 26 px gaps = 446 px of 750. Keep focus on the setting after a value change. On wider screens stack as many complete rows as fit.
+
+**Save and exit.** Pause or backgrounding suspends input and clocks. Checkpoint each find, opened container, hint step, story or level state change, pause, exit and move to the background. On pause offer Magpatuloy / Resume, the file, settings and I-save at lumabas / Save and exit to home. Show Sine-save / Saving, then Na-save na / Saved only on success. On Hindi na-save / Not saved, retain the previous good checkpoint and current session. Offer Retry or return to play. Require explicit confirmation to leave without saving.
+
+**Unreadable save.** Offer Retry and Home. Check the previous checkpoint before offering a restart. If readable, show its progress and offer Resume without silently rolling back. For Simulang muli ang kasong ito / Start this case again, name the affected case and warn that restarting replaces its progress. Default to Bumalik / Back to cancel. Only explicit confirmation starts that case over. Keep the old checkpoint until a new save succeeds. Leave other cases and settings alone.
+
+**Returning after a week.** Show the last earned summary, current objective and Resume. On checkpoint load restore level state, location, spent items, list checks, chosen entry, revealed names, early trace, open containers, active hint target, step, time toward the help offer, whether it was dismissed, and both remaining waits. Open at 1× with descriptions closed and count 1× as the zoom the player last chose. A paused session still in memory keeps its framing. Resume cutscenes paused at the current line and return an interrupted explanation to that explanation. Never grant a duplicate find or skip a reveal on reload. Abrupt termination can restore only the last successful checkpoint.
+
+**Review still needed:** Compare one and two names for memory load. Walk the last find with an early trace, muted skip, interrupted save and enlarged Filipino labels on the smallest proposed screen. Reconcile with RB-10, Gameplay and Art before choosing a direction. Only text metrics in substitute fonts and layout arithmetic have been checked. Final type, translation, reach, recognition, read-aloud support and actual save behavior remain unverified. At enlarged size, and during the trace question, the offer of help shows no words on screen. Test whether players notice it, or find a short label that fits. Not yet designed here: clear object pictures instead of silhouettes (AX-04), a separate switch for sound captions (AX-14), the larger tap setting (AX-18), cutscene replay and text versions (AX-23), a repeatable lesson (AX-24), switches for scene movement and vibration (AX-25, AX-28), health and content notices (AX-29) and turning on speech without reading (AX-30).
