@@ -8,7 +8,7 @@ Each source used in BAKAS research has one permanent `SRC-` number. We opened ev
 
 "Undated" means the page shows no date. Unless a row says otherwise, we opened it on 27 Dec 2026.
 
-Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-170.
+Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-185.
 
 ## Players, platforms and money (RB-01)
 
@@ -191,3 +191,21 @@ Photos are references to look at, not assets. "Rights" gives what the page or re
 | SRC-120 | Gypsy Journal, part 2, on [Peace Corps Online](https://peacecorpsonline.org/messages/messages/467/1011989.html) | July 2001, posted 17 Feb 2003, Antique | Raincoat | B: a foreign visitor's own raincoat |
 | SRC-121 | Isa Munang Patalastas, [Glad Rainwear and Novus Rainmates](https://isamunangpatalastas.blogspot.com/2016/08/74-glad-rainwear-and-novus-rainmates.html) | 31 Aug 2016, on Philippine ads of 1963–1971 | Plastic raincoats | B: collector's blog showing old ads, 30 years before 2002 |
 | SRC-122 | JT Lim, Wikimedia Commons, [Bilar Forest](https://commons.wikimedia.org/wiki/File:Bilar_Forest.JPG); Samuel Peralta De Leon, [Bohol Rainforest](http://imagesphilippines.com/viewimage.php?id=1379) | 2007, Bilar; 2000, Bohol | Planted forest, what to avoid | B: the second gives no exact place. Rights: CC BY-SA 3.0; not stated |
+
+## Music, sound and voice (requested for RB-09)
+
+These rows record what each page says. They are not legal advice and do not clear any recording, voice or model for use.
+
+| ID | Source | Date and region | Used for | Reliability |
+|---|---|---|---|---|
+| SRC-170 | maiabird, [Bohol Birding Marathon](https://maiabird.blogspot.com/2011/11/bohol-birding-marathon.html), site 3 | Visit of 20 Nov 2011, posted 23 Nov 2011, Bilar, Bohol | Forest sound by time of day: birds active in the morning, a quiet afternoon before heavy rain, two kinds of owl calling around dusk | A for one visit: birdwatchers' first-hand account; it shows no pattern |
+| SRC-171 | Republic Act No. 8293, [Intellectual Property Code](https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html), sections 178.4 and 203–208 | 1997, Philippines | Copyright in commissioned work; rights of performers and sound producers | A: legal text on a law library site; read with SRC-172, which amends sections 203, 204.1 and 208 |
+| SRC-172 | Republic Act No. 10372, [amendments to the Code](https://lawphil.net/statutes/repacts/ra2013/ra_10372_2013.html), sections 18–20 | 2013, Philippines | Performers' rights in sound recordings and audiovisual works, credit, producers' rights | A: legal text on a law library site |
+| SRC-173 | Freesound, [FAQ](https://freesound.org/help/faq/), sections on licenses and AI | Undated; mentions July 2026 | Licenses that uploaders choose; AI training preferences | A for the site's policy; each sound has its own license |
+| SRC-174 | Creative Commons, [Attribution 4.0 deed](https://creativecommons.org/licenses/by/4.0/) | Undated, worldwide | Reuse with credit | A: the publisher's summary, not the full license |
+| SRC-175 | Creative Commons, [CC0 1.0 deed](https://creativecommons.org/publicdomain/zero/1.0/) | Undated, worldwide | Reuse without asking permission, and its limits | A: the publisher's summary, not the full legal text |
+| SRC-176 | ElevenLabs, [Can I publish the content I generate on the platform?](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) | Undated | Commercial use by plan | A for the company's stated policy. It says that the free plan has no commercial license, which conflicts with SRC-177 |
+| SRC-177 | ElevenLabs, [Music Terms](https://elevenlabs.io/music-terms), sections 4.2, 4.7 and 4.8 and Exhibit A | Updated 9 Oct 2026 | Music in games, by plan | A: contract terms. Exhibit A lists commercial use for the free plan, which conflicts with SRC-176 |
+| SRC-178 | O. P. Asis, QnSub, [QnVoice Filipino VoxCPM2 GGUF](https://huggingface.co/CholoAsis/qnvoice-filipino-voxcpm2-gguf/raw/main/README.md) | Undated; cites a 2026 paper | Filipino voice model: files, terms, origin | A for its stated terms; C for the maker's test claims |
+| SRC-179 | Meta, [MMS Tagalog text-to-speech](https://huggingface.co/facebook/mms-tts-tgl/raw/main/README.md) | Undated | Tagalog voice model license | A for the license: CC BY-NC 4.0, which does not allow commercial use |
+| SRC-180 | A Sound Effect, [End-User License Agreement](https://www.asoundeffect.com/license-agreement/), sections 1–4 and 8 | Undated; page metadata modified 17 Oct 2026 | Sound effects in games; limits on products that are mainly sound effects, on changing sounds, on sharing and on AI training | A: the shop's default license; a library can state its own terms |
