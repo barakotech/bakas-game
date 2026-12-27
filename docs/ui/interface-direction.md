@@ -1,18 +1,24 @@
 # A clear view of the case
 
-**Owner:** UI/UX Designer · Pre-production, 27 Dec 2026 · Section 25, topic 16 · Desktop revision PROPOSED. Independent reviews asked for changes, their fixes are applied, and the Project Manager checked the diff. Nothing here has been tested on a real screen, browser or player. A last joint check of the six desktop pages then made small edits. An independent reviewer then asked for changes to the text on saving and the keyboard grid, which are included.
+**Owner:** UI/UX Designer · Pre-production, 27 Dec 2026 · Section 25, topic 16 · PROPOSED. The desktop specification includes the independent review fixes for saving and the keyboard grid. The search treatment below passed review by the Project Manager. A browser check of the rough prototype does not validate this specification on devices or with players.
 
 ## For the project owner
 
-**PROPOSED: use a mix.** Give players plain controls while they search. The trace is the key clue explained at the end of a level. Carry a distinctive mark from that reveal into the case file beside its explanation. This is meant to help players recognize the clue days later without adding distractions to the picture. You don’t need to choose an interface until there’s an art direction.
+**PROPOSED: keep the mix, but let the search strip carry the case’s mood.** Players spend much of the level looking back and forth between the picture and the list. In a room lit by a lamp at nightfall, let a little of that warm light catch the edge of the list. Keep the names steady and easy to read on a solid dark field. The room should feel unsafe. The player should feel sure which button they’re pressing.
+
+**APPROVED ([D-039](../management/decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)):** BAKAS must feel scary. Joff named *Mystery Case Files: Ravenhearst* as the example. Study how the search and controls sustain the same mood. Copy no layout, ornament or artwork.
+
+**APPROVED ([D-040](../management/decision-register.md#d-040-accept-the-prototypes-darker-pictures-and-keep-them-consistent)):** Joff accepted the darker prototype pictures he saw and asked for consistency. The rough 3D views show nightfall, rain and mist outside, and lamp light inside. The final art style and interface remain OPEN (Q-014, Q-016).
+
+**PROPOSED check:** Use the [forest concept](../management/decision-register.md#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds) as the benchmark for detail and dread. Compare recurring places and objects with their previous appearance, including proportions, markings and position. A change of viewpoint should never make a familiar object look like a new clue.
 
 | [Three options](../planning/pre-production-plan.md) | What players see | Tradeoff |
 |---|---|---|
 | Controls that look like objects in the case | A page edge holds the list and a labeled tab opens the record. | The controls feel part of the investigation, but players may mistake a tab for a find. |
-| Plain controls that stay out of the way | A solid search strip and a simple transcript. | Easy to enlarge and translate. A plain file may feel detached from the scenes, and your brief asks the interface to match the art. |
-| A mix (recommended) | Exactly the same search strip as the plain option. The reveal and file share details from the scene art. | The link between discovery and record makes the mix preferable. It takes extra art review to keep both treatments consistent. |
+| Plain controls that stay out of the way | A solid search strip and a simple transcript. | Easiest to enlarge and translate. A useful fallback for readability, but the list may feel detached from the scene. |
+| A mix (recommended) | The strip shares the scene’s light and materials. The buttons have clear labels. When the level explains its key clue (the trace), carry a distinctive mark from that reveal into the case file. | The search and record feel connected without turning buttons into possible finds. Each lighting change needs a check that the frame stays quieter than the picture. |
 
-**APPROVED (D-037): desktop, then web, then mobile.** This leaves release order, operating systems, stores, budget, dates, browser content and supported devices OPEN. Art stays first (D-035). Fall back to plain controls if decoration interferes with reading.
+**APPROVED (D-037): desktop, then web, then mobile.** This leaves release order, operating systems, stores, budget, dates, browser content and supported devices OPEN. The rough prototype comes before further art tests (D-038).
 
 **PROPOSED, for Joff to choose before any scene is framed (Q-008).** Nobody has tested either option.
 
@@ -23,7 +29,15 @@ Choose the alternative if an art comparison shows that it keeps the same sense o
 
 ## For the people building it
 
-**CONFIRMED:** Search, levels, cutscenes between levels and episodic cases ([D-003 to D-006](../management/decision-register.md)). **BRIEF:** Match the visual world of the art ([§19](../management/master-prompt.md)). **Everything below is PROPOSED**, using the [GDD](../design/game-design-document.md) and Gameplay's first-case drafts as working scenarios. Device support, languages, gameplay rules, art and interface remain [OPEN](../management/open-questions.md) (Q-008, Q-009, Q-012, Q-014, Q-016). Filipino comes first in draft pairs. Players see one language at a time. Keep type, verbs and selection shapes consistent across the search and file. Defer materials and colors until art direction is chosen. Counts in sample labels are examples only.
+**CONFIRMED:** Search, levels, cutscenes between levels and episodic cases ([D-003 to D-006](../management/decision-register.md)). **BRIEF:** Match the visual world of the art ([§19](../management/master-prompt.md)). **Everything below is PROPOSED**, using the [GDD](../design/game-design-document.md) and Gameplay's first-case drafts as working scenarios. Device support, languages, gameplay rules, art and interface remain [OPEN](../management/open-questions.md) (Q-008, Q-009, Q-012, Q-014, Q-016). Filipino comes first in draft pairs. Players see one language at a time. Keep type, verbs and selection shapes consistent across the search and file. Counts in sample labels are examples only.
+
+### The frame carries the mood, the labels carry the action
+
+Use one restrained edge around the list, with the brightest accent on the current choice. Carry that edge into dialogue and the case file. Keep ornament outside text, focus outlines and the searchable picture. Use display lettering for titles. Offer plain type for all text. Keep rain, mist, flicker and changes in lamp brightness off the reading surface. Never echo a hidden object in a border or introduce the trace mark before its reveal.
+
+Give keyboard focus its own light and dark outline, separate from the selection marker. Keep the chosen name beside Hint and mark found names with a check and words. Remove ornament first if space runs short. Never take space from the [click areas and gaps](object-size.md), shrink type, hide a required object or change the keyboard grid to fit the frame.
+
+**Review check:** Compare the same picture with the framed and plain strips at normal and enlarged text, in both languages. With sound off, ask players to identify the selected name, keyboard focus and next hint action. Check [AX-08 and AX-09](accessibility.md) on the darkest and lightest backgrounds. If the frame looks searchable, competes with a clue or makes a label harder to read, simplify it before changing the scene.
 
 ### From first launch to the next location
 

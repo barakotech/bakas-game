@@ -1,16 +1,18 @@
 # What should players hear while they search?
 
-Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · `PROPOSED`. The 10-object and container view examples passed independent review after minor fixes. The desktop revision passed independent review with minor fixes, now applied. Joff has not chosen an audio direction.
+Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · `PROPOSED`. The 10-object, container view and desktop revisions passed independent review after minor fixes. The D-039 audio revision passed review by the Project Manager. Joff has not chosen an audio direction.
 
-**PROPOSED for Stage 5: let players hear the place during search. Save original music for the cutscenes. The first playable level has two.** Give the trace, the discovery that changes what the player knows, its own quiet sound. A player should be able to finish with sound off.
+**APPROVED ([D-039](../management/decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)): BAKAS must feel scary.** Mystery Case Files is the reference for that feeling. The sounds, music and timing must be original.
 
-**In play (PROPOSED):** you hear the room and life outside it. A find makes a pencil tick; a wrong tap makes a dull touch. When the trace is explained, one familiar sound fades out while you read. Music begins only in the cutscene. This is direction A, which we recommend. In the alternative, direction B, short pieces of that music also appear while you search.
+**PROPOSED for Stage 5: keep A, but make the place itself frightening.** For example, after dark, rain ticks overhead. A timber creaks with each gust. The wind dies away. After a pause the timber creaks again. The player has a reason to wonder who else is there, even when nothing moves. Leave room for the next gust to sound ordinary. Save original music for the two cutscenes.
+
+**In play (PROPOSED):** keep the search unsettling between discoveries. A find makes a pencil tick; a wrong tap makes a dull touch. Give the trace, the discovery that changes what the player knows, its own quiet sound. The pictures and text must carry the dread and the whole mystery with sound off.
 
 Acting means performed characters. A reader speaks the game's text for players who need it. We recommend a reader and no acting.
 
 The [confirmed direction](../management/decision-register.md) (D-001–007) puts hidden objects first and carries Philippine folklore and story across levels, cutscenes and episodes. **PROPOSED:** Keep feedback recognizable across cases; change the surroundings with the art.
 
-**APPROVED (D-037):** desktop first, web second, mobile third. **OPEN:** release order, operating systems, stores, dates, budget, web scope, supported phones, year and town (Q-005), languages (Q-009), audio and engine. Late-1990s rural Central Visayas, Filipino and English text and Godot 4.8 are comparison assumptions. No audio was made, obtained or heard. No rights, devices, voices, loops or mixes have been tested or cleared.
+**APPROVED (D-037):** desktop first, web second, mobile third. **OPEN:** release order, operating systems, stores, dates, budget, web scope, supported phones, year and town (Q-005), languages (Q-009), audio and engine. Late-1990s rural Central Visayas, Filipino and English text and Godot 4.8 are comparison assumptions. The original research used no audio samples. A later browser check measured prototype output only. No rights are cleared and no listening test with players has established the effect.
 
 **PROPOSED:** share the picture and sound between desktop and web. Keep separate recordings of each layer for closer mobile views or shorter lists later. This may mean new hints, counts and sound perspectives. Fitting phones first would save revisions but constrain desktop art. Delaying mobile risks reaching fewer Filipino players: [RB-01](../research/players-and-platforms.md) reports 95% for phones versus 28–49% for PC in two surveys, not a forecast for this game.
 
@@ -18,12 +20,12 @@ The [confirmed direction](../management/decision-register.md) (D-001–007) puts
 
 | PROPOSED direction | Search and silence | Cutscenes and tradeoff |
 |---|---|---|
-| A. Listen to the place (recommended) | Steady background layers, near details and occasional distant activity. No music. Let one expected layer fade out when the trace is explained, never at an ordinary find or an early trace tap. Keep a faint background so playback never seems broken. Then let the layer return slowly. Caption the change if it matters to the story or mood. | A short original acoustic phrase that starts gently returns in a changed form after search. Let the surroundings carry across the cut. A repeated background or weak local detail will stand out. **OPEN:** what makes the music recognizably BAKAS. Propose instruments only after a cultural check. |
-| B. Follow a musical thread | Keep the same place sounds. Bring in short, widely spaced variations on the cutscene music during search, with longer gaps than passages of music. Rest the music entirely for hints and the trace explanation. | The returning sound ties episodes together even in a very quiet location. It needs more variations and can compete with speech, tire a slow searcher or imply danger where none exists. |
+| A. Listen to the place (revised, recommended) | Establish a familiar pattern, break it once, then let the player listen for its return. Vary the gaps. No search music. Let one expected layer fade out at the trace explanation, never at an ordinary find or early trace tap. Keep a faint background and bring the layer back slowly. | Carry the surroundings across the cut. A short original acoustic phrase returns changed after search. A predictable loop can turn dread into waiting for the next effect. **OPEN:** what makes the music recognizably BAKAS. Propose instruments only after a cultural check. |
+| B. Follow a musical thread | Keep the same place sounds. Bring in short, widely spaced variations on the cutscene music during search, with longer gaps than passages of music. Rest the music entirely for hints and the trace explanation. | Music can sustain unease through a quiet stretch and connect episodes. It needs more variations and can mask a voice or teach players to expect a scare every time it starts. |
 
-**Why A:** it leaves the most room for reading and speech, and is least likely to suggest danger. This is design reasoning, not evidence. B is the strongest alternative. By [untested estimates](../design/gameplay/level-progression.md), one level takes experienced players about 3.5 to 5 minutes and newcomers 8 to 12, so either direction must stay comfortable for at least 12 minutes.
+**Why A:** the same creak can sound harmless in the wind and frightening in still air. That uncertainty belongs to the place, leaves the cause open and gives speech room. On a return visit, keep the same room sound and the same material sounds for recurring objects. Change distance, weather or muffling only when the picture or story accounts for it. By [untested estimates](../design/gameplay/level-progression.md), one level takes experienced players about 3.5 to 5 minutes and newcomers 8 to 12, so either direction must stay comfortable for at least 12 minutes.
 
-**PROPOSED test, only if later authorized:** compare the same long search both ways, including a revisit. Ask what felt repetitive, where players expected danger and whether they missed a spoken name. Prefer B if A repeatedly feels stalled and B improves continuity without masking words or suggesting answers. Neither direction treats a region, a belief or ordinary rural life as a warning sound.
+**PROPOSED test, only if later authorized:** compare A and B at matched speech levels over the same long search and a revisit. Ask when players felt afraid between events, what they thought a sound meant and whether it made them search a particular spot. Check for missed words, fatigue and predictable repeats. Repeat muted. Prefer B if A repeatedly loses tension between events and B sustains it without masking speech or suggesting answers. If both fail, revise the scene. Neither direction treats a region, a belief or ordinary rural life as a warning sound.
 
 ## Decisions reserved for Joff
 
@@ -66,7 +68,9 @@ Do not use an infant's cry without the content note and the off or replace setti
 
 Here a tap also means a mouse click or keyboard activation. Moving focus or hovering never counts as a search attempt. No cue requires hover, a right click or stereo hearing.
 
-Keep place sounds clearly different from this family. No place sound may come from, point to or change near an unfound object, container or trace. Everyday activity should sound ordinary and unhurried. Avoid unexplained creaks, footsteps or movement that suggest someone is hiding nearby, unless the story needs them.
+Keep place sounds clearly different from this family. No place sound may come from, point to or change near an unfound object, container or trace. Never vary a scare with pointer position, focus, zoom, hints or distance to a target. A creak, knock or footstep may have an unseen source. Keep its cause ambiguous unless the story establishes it. A clear sequence of approaching footsteps can amount to testimony that someone arrived.
+
+**PROPOSED:** build fear with timing rather than a jump in volume. Leave quiet intervals and keep scares clear of spoken lines, hints and find feedback. Caption meaningful sounds and absences without explaining them, for example “The wind stops. Wood creaks again.” If the event changes what the player knows, show it in the picture or text even with captions off.
 
 | Event | Sound | With sound off |
 |---|---|---|

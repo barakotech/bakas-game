@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.19, 27 Dec 2026. **Review:** version 0.17 put desktop first, as Joff decided. It passed independent review with minor fixes, which version 0.18 applied. Version 0.19 adds a limit on the object count and clarifies the save promise. Those changes passed independent review with minor fixes, which are included. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.20, 27 Dec 2026. **Review:** version 0.17 put desktop first, as Joff decided. It passed independent review with minor fixes, which version 0.18 applied. Version 0.19 adds a limit on the object count and clarifies the save promise. Those changes passed independent review with minor fixes, which are included. Version 0.20 corrects one line, because rough prototype pictures now exist. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -153,7 +153,7 @@ This makes 60 listed objects and 6 traces, or **66 authored finds in a case**. K
 
 **Difficulty rises through how objects are hidden,** not through longer lists. Level 5 is the hardest, so players learn containers in level 4 before the hardest search. Level 6 is easier on purpose so that a hard search does not stall the ending. The strongest alternative keeps the peak in level 4, which gives a longer rest before the ending. The [level map](gameplay/level-progression.md#level-map) counts the easy, medium and hard finds in each level.
 
-We propose a small, lit indoor place for the first level. The [comparison with an outdoor scene](gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level) used written layouts only, and no picture exists.
+We propose a small, lit indoor place for the first level. The [comparison with an outdoor scene](gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level) used written layouts only, and no finished picture exists.
 
 ## Cutscenes
 
