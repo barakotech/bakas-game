@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.1, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.2, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -72,13 +72,29 @@ The proposal is to keep the Filipino name when it is the natural one. The player
 |---|---|---|
 | Time limit | None | Optional timed replay after launch |
 | Wrong tap | Small, quiet feedback and no penalty | Short pause after many rapid taps; score loss |
-| Hint supply | Unlimited, with a recharge of about 45 seconds | Fixed number per level; hints earned by finding objects |
-| Hint effect | First highlights an area; a second use shows the object | Show the object at once |
+| Hint supply | Unlimited. One is ready when the level starts, then each new hint needs a recharge of about 45 seconds | Fixed number per level; hints earned by finding objects |
+| Hint effect | Two steps for one recharge: the first highlights an area, and the second shows the object | A separate recharge for the second step; show the object at once |
 | Stuck player | The game offers a hint after a long time with no find | Wait for the player to ask |
 | Score | None in the MVP | Optional stars or a completion record |
 | Replay | Completed levels can be replayed | Replays with a different object list |
 
 Unlimited hints mean nobody gets stuck, so a level can require every listed object. The recharge still gives players a reason to look first. The main risk is random tapping to clear a level. If playtests show it, a short pause after rapid wrong taps is the first fix to try, with an accessibility setting to turn it off.
+
+### How the two hint steps share a recharge
+
+This rule is **PROPOSED**. The recharge starts when the area is highlighted. The second step is available right away and never needs its own recharge, even if the player waits before using it. If the player finds the object from the highlight alone, the hint is finished and the recharge keeps running.
+
+The reason is waiting time. This table shows the total wait for a player who finds everything with hints and uses both steps each time:
+
+| Finds in the level, with the trace | One recharge for both steps (proposed) | A recharge for each step |
+|---|---|---|
+| 11 (levels 1 and 6) | 10 × 45 seconds = 7.5 minutes | 21 × 45 seconds = 15.75 minutes |
+| 13 (levels 2, 3 and 5) | 12 × 45 seconds = 9 minutes | 25 × 45 seconds = 18.75 minutes |
+| 15 (level 4) | 14 × 45 seconds = 10.5 minutes | 29 × 45 seconds = 21.75 minutes |
+
+A level should take 6 to 9 minutes. With a separate recharge, waiting alone would take about 16 to 22 minutes for the players who need the most help. The proposed rule is closer, but **relying only on hints can still exceed the target**, so 45 seconds may be too long.
+
+The strongest argument against sharing one recharge is that players may use both steps at once and ignore the highlight. If tests show that, try a short pause before the second step, not a second full recharge.
 
 ## Difficulty across a case
 
@@ -172,3 +188,4 @@ The Audio and Sound Designer owns the direction. The design needs ambience for e
 3. Is returning to a changed place satisfying, or does it feel reused?
 4. Do name descriptions help players without making the search too easy?
 5. Do players remember the case after a break of several days?
+6. Do players search the highlighted area before using the second hint step, and does a 45-second recharge feel fair to those who rely on hints? Compare it with 30 seconds. This needs timed play, so a paper test alone cannot answer it.
