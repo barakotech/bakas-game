@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.18, 27 Dec 2026. **Review:** version 0.17 put desktop first, as Joff decided. It passed independent review with minor fixes, which version 0.18 applies. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.19, 27 Dec 2026. **Review:** version 0.17 put desktop first, as Joff decided. It passed independent review with minor fixes, which version 0.18 applied. Version 0.19 adds a limit on the object count and clarifies the save promise. Those changes passed independent review with minor fixes, which are included. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -17,7 +17,7 @@ These points are **PROPOSED**:
 - Touch still works, for touch laptops, browsers and later phones. Nothing in the picture reacts to the pointer before a click, and nothing depends on a right-click.
 - "Web" means a version that runs in a browser. We recommend starting with one free opening level there, which leads to the desktop game. It uses the same pictures and content as desktop.
 - We recommend framing scenes for desktop now and keeping the original art in layers. Mobile would come later, with closer views or shorter lists. The alternative is to make every scene fit a phone from the start. Joff decides this, and whether the web version is a free opening level or the whole game.
-- Closing the game or the browser tab never loses anything the player has seen confirmed, unless storage is blocked, full or unavailable. No real build has proven this yet.
+- Closing the game or the browser tab never loses anything the player has seen confirmed. The only exception is storage that is blocked, full or unavailable, and only if the game has said so. No real build has proven this yet.
 
 In this document, "tap" means a click, a touch, or a press of Enter or Space.
 
@@ -44,7 +44,7 @@ The original target was 6 to 9 minutes on a first play. Untested estimates are a
 4. **Understand.** A close view shows the trace and what it means.
 5. **Continue.** The trace joins the case file, and the next cutscene begins.
 
-**We plan on 10 listed objects in every level, and the number is provisional.** An independent check of the team's box model, which uses guessed sizes, found that 10 can fit, even with every object 10% larger. Twelve can also fit, but more tightly, and no layout was found with objects 10% larger. We choose 10 for that margin, not because 12 is impossible. No scene has been drawn. The alternative for a first level is 8, if newcomers tire or a drawn scene looks crowded. Each scene needs a measured layout before its count is final.
+**We plan on 10 listed objects in every level, and the number is provisional.** An independent check of the team's box model, which uses guessed sizes, found that 10 can fit, even with every object 10% larger. It did not test our [Spread rule](gameplay/hidden-object-rules.md#requirements-for-every-scene). The first-level layouts we checked for that rule, with 10 objects and with 8, all had nothing to find on one side of the picture. None of them passes, so the room in the model must be rearranged and tested again. Twelve can also fit, but more tightly, and no layout was found with objects 10% larger. We choose 10 for that margin, not because 12 is impossible. No scene has been drawn. The alternative for a first level is 8, if newcomers tire or a drawn scene looks crowded. Each scene needs a measured layout before its count is final.
 
 **The phone results stay as evidence for the mobile version.** On a Galaxy A07, there is room for up to 14 simple test shapes in most scenes. If every tap area had to be 14 mm, a level would hold only about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07. The rules page shows [how many fit](gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone). Ordinary objects at real sizes can need more room than those shapes.
 
@@ -252,7 +252,7 @@ The reviewed [audio research](../audio/audio-research.md) recommends the followi
 | Situation | Proposed behavior |
 |---|---|
 | The player leaves in the middle of a level | The game saves every find and opened container, the chosen entry, any name the player has revealed, whether they dismissed the offer of help, the recharge and pause time left, and any hint in use. The level resumes in the scene, at the starting zoom and with any container view closed. **PROPOSED** exception: if an update changes a level's items or trace, an unfinished search in that level [starts again](gameplay/hidden-object-rules.md#11-leaving-and-replaying) |
-| The player closes the game or the browser tab | Everything the player has seen confirmed is kept, unless the device's storage is blocked, full or unavailable. Safari can delete a site's saves after seven days of browser use in which the player does not use that site, so the web version warns players. If Joff agrees, it also offers a save file to download |
+| The player closes the game or the browser tab | Everything the player has seen confirmed is kept. The only exception is storage that is blocked, full or unavailable, and only if the game has said so. Safari can delete a site's saves after seven days of browser use in which the player does not use that site, so the web version warns players. If Joff agrees, it also offers a save file to download |
 | A save is slow | The game shows a result only after its save has finished. After one second, a small "Saving…" sign appears. The player can still zoom, move the view, use the list and pause |
 | A save fails, or gives no answer within five seconds | The game carries on as it does when storage is unavailable. A fault in the game itself never counts as unavailable storage. The result shows with a steady "Not saved" sign, which stays until the latest progress is saved. Neither sign excuses losing progress. Only storage that is blocked, full or unavailable does, and only if the game has said so |
 | The player taps an object already found | Nothing happens, and it does not count as a mistake |
