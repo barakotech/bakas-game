@@ -2,11 +2,15 @@
 
 BAKAS is an original, story-driven hidden-object adventure game rooted in Philippine mythology and folklore. Players solve episodic mystery cases by finding objects in illustrated scenes, and cutscenes between levels carry the story.
 
-The project is in **pre-production**. There is no game code, engine, art style or story canon yet. **Production is not approved.**
+The project is in **pre-production**. This repository has no game code, and there is no engine, art style or story canon yet. **Production is not approved.**
 
 Joff is the project owner. Only he approves major creative, narrative, gameplay, architecture and scope decisions. To mention him in a thread, get his user ID from `list_workspace_members`, which `tool_search` finds.
 
 **Art comes first.** Joff's standing priority is "Design of assets and all images and art is our top most priority" (D-035). The Space reads this as putting visual quality and consistency first while other pre-production work continues in parallel. It does not approve a style, making or publishing assets, spending or production.
+
+**For now, make a rough playable version first.** Joff's words are "Make it exist first, let's make it better later after I see the playable results and story" (D-038). By the Space's instruction, this allows one rough prototype, built and tested locally with pictures the team makes itself. Separate art tests stay on hold until the Space says otherwise. It does not allow paid assets, pushing the prototype to this public repository, deployment or production. Nothing in the prototype is canon.
+
+**Make it scary.** Joff rejected the look of the first prototype and wrote, "the requirement of horror and mystery case files was pretty clear" (D-039). By the Space's reading, *Ravenhearst* is a reference for how the search and interface are presented, and the forest concept (D-034) is the benchmark for detail and dread. This sets a feel, not an art style. Copy nothing from another game.
 
 **Desktop comes first, then web, then mobile.** Joff's words are "Ok primary platform is desktop, web, then mobile" (D-037). He has not chosen an operating system, store or release date. By the Space's instruction, phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. If a page disagrees with this order, follow D-037 and tell the Steward.
 
@@ -34,9 +38,9 @@ Joff is the project owner. Only he approves major creative, narrative, gameplay,
 
 Get his explicit approval before you:
 
-- start game code, a prototype, production assets or full production;
-- make concept images for BAKAS (a team safeguard until Joff settles Q-003);
-- build a throwaway gameplay test (Q-004);
+- start game code or a prototype, except the one rough local prototype in D-038, or start production assets or full production;
+- make concept images for BAKAS (a team safeguard until Joff settles Q-003), except the prototype's own pictures, made locally without paid image generation (D-038);
+- build any other gameplay test (Q-004);
 - choose an engine, operating system, store, art style, setting, protagonist, supernatural rule or major gameplay rule, or change the platform order;
 - add a feature that moves the game toward an RPG, open world, combat game or complex detective simulator;
 - turn a folklore adaptation or story idea into canon.

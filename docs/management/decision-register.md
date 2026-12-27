@@ -4,7 +4,7 @@
 
 This register is the authority on what is approved. A statement with no `APPROVED` entry here is not project canon, even when it appears in a document on `main`. If Joff has approved something that is missing here, send his words, the date and a link to the Steward.
 
-Joff has given the core direction and working instructions in his master prompt, and he has made nine choices about how the team works. One sets a standing priority: [art and asset design come first](#d-035-put-art-and-asset-design-first). He has also set the platform order: [desktop, then web, then mobile](#d-037-put-desktop-first-then-web-then-mobile). **He has not approved a setting, protagonist, art style, operating system, store, engine, case or production.** Those are proposals below or [open questions](open-questions.md). He is OK with one forest image on a condition that nobody has met yet ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)).
+Joff has given the core direction and working instructions in his master prompt, and he has made ten choices about how the team works. One sets a standing priority: [art and asset design come first](#d-035-put-art-and-asset-design-first). Another puts [a rough playable version](#d-038-make-a-rough-playable-version-first) first. He rejected the look of the first one and said that [horror and the feel of *Mystery Case Files*](#d-039-make-it-feel-scary-like-mystery-case-files) are requirements. He has also set the platform order: [desktop, then web, then mobile](#d-037-put-desktop-first-then-web-then-mobile). **He has not approved a setting, protagonist, art style, operating system, store, engine, case or production.** Those are proposals below or [open questions](open-questions.md). He is OK with one forest image on a condition that nobody has met yet ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)).
 
 ## Sources
 
@@ -112,10 +112,11 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **His words:** "Can you ahve the threads work on their own for now"
 - **How the team applies it:** the threads carry on through pre-production without routine check-ins, and stop when the independently reviewed Stage 5 proposal is ready for Joff. This is the Space's reading. Joff did not name a stage or an end point. The Space told him this reading in the same minute.
 - **His follow-up, 05:39:** "Ok I'll step out for now, have project manager work and the threads, and send updates accordingly, I haven't seen any dev work yet so let me know as well later". This repeats the instruction and asks for updates, including on development. It names no end point, answers no open question and does not approve development.
+- **His later words, 15:20 to 15:21:** "I thought I told you guys to work on your own", "There's a reason there's a project manager" and "You have the green light to decide, and work". By the Space's reading, the Project Manager makes the routine pre-production decisions, and Joff gets only those that need his approval. He named no specific decision, so these words approve none by themselves.
 - **Rationale:** he gave none.
 - **Alternative considered:** checking in with him after each stage. The [Stage 1 thread](https://ampcode.com/threads/T-01a2b53d-8e49-776b-93a2-334ac128904d) had offered him both choices at 03:27 (Q-001).
-- **Discipline:** project management. **Affects:** Open Questions, roadmap. **Related:** D-010, D-011, D-012, D-013, D-022.
-- **Limits:** "for now" means he can change this at any time. It removes routine check-ins only. Independent reviews continue, and Joff still makes every major decision. It does not authorize concept images (Q-003), a gameplay test or other prototype (Q-004), changes to settings, model substitutions, implementation or production. It does not answer [Q-026](open-questions.md#q-026-should-the-guide-recognize-joffs-direct-approval-of-an-agent-thread). Unsettled choices stay `PROPOSED` or `OPEN`, and a blocker that only Joff can clear still goes to him.
+- **Discipline:** project management. **Affects:** Open Questions, roadmap. **Related:** D-010, D-011, D-012, D-013, D-022, D-038.
+- **Limits:** "for now" means he can change this at any time. It removes routine check-ins only. Independent reviews continue, and Joff still makes every major decision. It does not authorize concept images (Q-003), a gameplay test or other prototype (Q-004; [D-038](#d-038-make-a-rough-playable-version-first) later allowed one), changes to settings, model substitutions, implementation or production. It does not answer [Q-026](open-questions.md#q-026-should-the-guide-recognize-joffs-direct-approval-of-an-agent-thread). Unsettled choices stay `PROPOSED` or `OPEN`, and a blocker that only Joff can clear still goes to him.
 
 ### D-033: Make the repository public
 
@@ -132,6 +133,7 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Status:** `APPROVED` by Joff, 27 Dec 2026, 05:52, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
 - **His words:** "Design of assets and all images and art is our top most priority"
 - **How the team applies it:** visual quality and consistency come first across the team, the roadmap and the proposal, and other pre-production work continues in parallel. This is the Space's reading. Joff did not say what should wait for art, or for how long.
+- **Order for now:** the rough playable version comes before separate art tests ([D-038](#d-038-make-a-rough-playable-version-first)). After Joff rejected the look of the first version, the Space asked the team to improve the prototype's own pictures ([D-039](#d-039-make-it-feel-scary-like-mystery-case-files)). This priority still stands.
 - **Rationale and alternatives:** none recorded.
 - **Discipline:** project management, art. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md), [Roadmap](roadmap.md). **Related:** D-007, D-008, D-010, D-032, D-034.
 - **Limits:** this sets a priority. It does not approve a style or image, or authorize making or publishing assets, spending or production. It does not answer [Q-002](open-questions.md#for-joff-before-specific-work-starts), [Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images), [Q-014](open-questions.md#for-joff-after-stage-4-research) or [Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work), and [D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds) stays `PROPOSED`. Reviews and cultural checks still apply. Joff did not say that art outranks the search when the two conflict, and finding hidden objects is still the primary mechanic (D-003).
@@ -148,6 +150,24 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Discipline:** project management, research. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md). **Related:** D-021.
 - **Limits:** he did not define "important". This covers web search and page reading only. It does not authorize images or other spending, and it does not answer [Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images).
 
+### D-038: Make a rough playable version first
+
+- **Status:** `APPROVED` by Joff, 27 Dec 2026, 15:21, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
+- **His words:** "Make it exist first, let's make it better later after I see the playable results and story"
+- **What he was answering:** no direct question. At 15:20 he had written "Ok go" after the Space offered to put one art test first and bring him its cost terms for approval. He then wrote "You have the green light to decide, and work", and these words followed within a minute.
+- **What it means:** something he can play, with a story he can see, comes first. Making it better comes after he has seen it.
+- **How the team applies it:** the Space asked for a rough desktop prototype with one searchable room, a short opening story and simple placeholder art, made in the fastest way that is easy to undo. It authorized local prototype code and testing for this. The two-view art test, the art comparison and planning that is not essential wait until the Space lifts the hold. This is the Space's reading, not Joff's words. The Project Manager gave him the prototype on 27 Dec 2026 as a private page that his workspace can open. It is not public or deployed.
+- **His reaction to the first version, 15:40 to 15:43 UTC:** he rejected its look: "This is not ok it’s not even scary." [D-039](#d-039-make-it-feel-scary-like-mystery-case-files) records what he said about horror and the reference game. He also gave two instructions:
+  - **On the search:** "I sure the play feel is basic so you can skip my confirmation with that. This game mechanics is pretty known already". The Space reads this as no sign-off needed for the familiar search mechanics. He named no rule, so [Q-012](open-questions.md#for-joff-after-stage-4-research) lists what stays open.
+  - **On the interface:** "Also use game ui libraries if there any open source one we can use". The Space's terms are that a library must fit the prototype, save work and have a license that allows reuse in the game, with any required notices kept. This chooses no engine.
+- **Second version:** the Project Manager gave it to him on the same private page at about 16:30 UTC, with new pictures made locally in 3D software and no paid image generation. He had not reacted to it when the Steward checked at about 16:30 UTC.
+- **Rationale:** he gave none. About 20 minutes earlier he had written, "I feel like the development is slow".
+- **Alternative considered:** the two-view art test first.
+- **Effect on [D-035](#d-035-put-art-and-asset-design-first):** it stays `APPROVED`. Joff's message did not mention art or withdraw that priority, and his reaction to the first version was mostly about its look. By the Space's reading, the rough version comes before separate art tests. The Space has not lifted that hold since he reacted.
+- **Effect on [Q-004](open-questions.md#for-joff-before-specific-work-starts):** the team may build and test this one prototype itself. The rest of Q-004 stays open.
+- **Discipline:** project management, with effects on art, gameplay, narrative and engineering. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md), [Open Questions](open-questions.md), [Roadmap](roadmap.md), pre-production plan. **Related:** D-010, D-011, D-013, D-032, D-035, D-037, D-039.
+- **Limits:** the Space did not authorize paid asset generation, pushing the prototype to the public repository, deployment or production. Joff did not name an engine, case, art style or budget, or say whether the prototype's code may be reused. This chooses none of them, and nothing in the prototype is canon. The Space read neither "Ok go" nor the green light as permission to spend or start production. This entry does not permit image generation ([Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)) or contact with people outside the team ([Q-028](open-questions.md#q-028-may-the-team-contact-people-outside-it)).
+
 ## Approved: Joff's product decisions after the master prompt
 
 ### D-037: Put desktop first, then web, then mobile
@@ -163,6 +183,21 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Discipline:** planning, with effects on art, interface, gameplay, architecture, audio and testing. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md), [Open Questions](open-questions.md), and the pages named below. **Related:** D-010, D-035.
 - **Pages revised:** when this entry was first published, many pages still put phones first. The planning, design, research, interface, architecture, audio, cutscene and testing pages now put desktop first. The phone figures they keep are evidence for the mobile version. Their recommendations are still `PROPOSED`. Where a page disagrees with this order, this entry wins.
 - **Limits:** he did not name an operating system, store, release date or budget. He did not say whether this is also the release order, whether the web version is the full game, or which phones come later. Those stay open in [Q-008](open-questions.md#for-joff-after-stage-4-research), [Q-019](open-questions.md#for-joff-after-stage-4-research) and [Q-020](open-questions.md#for-joff-after-stage-4-research). This does not choose an engine (Q-018) or authorize images, a prototype, code, production, spending or outside contact. Art and asset design still come first (D-035).
+
+### D-039: Make it feel scary, like Mystery Case Files
+
+- **Status:** `APPROVED` by Joff, 27 Dec 2026, 15:40 to 15:43 UTC, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
+- **His words, in order:**
+  - "Wait no this design is not giving the same feel as mystery case files. Have you seen the sample screens from the game? Say the ravenherst version? This is not ok it’s not even scary."
+  - "Yeah but I guess the requirement of horror and mystery case files was pretty clear"
+  - "We were on track with the first image you showed me earloer. Thay level of detail and spookyness"
+- **What he was answering:** the first version of the rough prototype ([D-038](#d-038-make-a-rough-playable-version-first)), which had flat placeholder drawings. The second message followed the Space's reply that *Ravenhearst* was not among the reference screens it had shared.
+- **What it means:** BAKAS must feel scary, and *Mystery Case Files* is the reference for that feel. He named *Ravenhearst* as the example.
+- **How the team applies it:** *Ravenhearst* is a reference for how the search and interface are presented. The forest concept in [D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds) is the benchmark for detail and dread. This is the Space's reading, not Joff's words. He did not name the forest image, but it is the only BAKAS concept picture the Space had shown him.
+- **Rationale:** he considered the requirement already clear. The master prompt names *Mystery Case Files* as a game to study and calls for supernatural encounters.
+- **Alternatives considered:** none recorded.
+- **Discipline:** creative quality, with effects on art, interface, audio, narrative and age rating. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md), [Open Questions](open-questions.md); the vision, creative pillars, interface direction and art documents need a check by their owners. **Related:** D-007, D-008, D-015, D-034, D-035, D-038.
+- **Limits:** this sets a feel, not an art style ([Q-014](open-questions.md#for-joff-after-stage-4-research)), an interface ([Q-016](open-questions.md#for-joff-after-stage-4-research)) or an age rating ([Q-007](open-questions.md#for-joff-after-stage-4-research)). BAKAS still has its own identity and copies no other game's stories, characters, assets or interface (D-015). Not every case is supernatural, and scares cannot carry the game alone (D-008). It does not authorize the forest test images or paid image generation ([Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)), a public push or production, and it answers none of the pre-production proposal's other questions.
 
 ## Proposed: not approved
 
@@ -183,13 +218,14 @@ Do not build on these as if they were settled. For each one, the status is `PROP
 
 - **Status:** `PROPOSED`. Joff gave conditional support on 27 Dec 2026, 05:38, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4). It becomes a decision only when the condition is shown to be met and he confirms it.
 - **His words:** "If we can keep the consistency of the world and the assets with this image Im ok with it"
+- **His later words, 15:43 UTC the same day:** "We were on track with the first image you showed me earloer. Thay level of detail and spookyness". The Space reads this as the forest image and uses it as the benchmark for detail and dread ([D-039](#d-039-make-it-feel-scary-like-mystery-case-files)). That strengthens his support, but he did not mention consistency, so the condition still stands and is still unproven.
 - **The image:** a trail of glowing footprints through a tropical forest at dusk. The [Assets Generator](https://ampcode.com/threads/T-01a29cad-af64-748e-9d22-fb9e0b27360b) thread made it with Painter on 22 Dec 2026, and Painter did not report which image model it used. View it in that thread. The attachment is private, so do not copy or link it here.
 - **What he was shown:** about two minutes earlier, the Space had posted the image, called it not approved, and said a reviewer had found extra toes in two footprints.
 - **Condition:** the team must demonstrate that the world and the assets stay consistent with this image. Joff did not say how. The Space's reading is a side-by-side test of the same place and props across camera angles, lighting and cutscenes, with hidden objects still easy to see.
 - **Known defect:** the [visual review](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) returned `REVISE`, because two footprints in the middle of the trail show six toe marks, while the other readable ones show five. New work should correct this and not copy it.
 - **Rationale:** he gave none.
 - **Alternatives:** the Art Director is comparing two written directions, painted light, and ink with flat tone. That draft is not on `main` yet.
-- **Discipline:** art. **Affects:** the [consistency strategy](../art/consistency-strategy.md); later art documents. **Related:** D-007, D-023, D-030.
+- **Discipline:** art. **Affects:** the [consistency strategy](../art/consistency-strategy.md); later art documents. **Related:** D-007, D-023, D-030, D-039.
 - **Limits:** this does not approve the image for production, choose the art style ([Q-014](open-questions.md#for-joff-after-stage-4-research)) or authorize image generation ([Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)). It makes nothing in the picture story canon, including the forest, the footprints and their glow.
 
 ## Rejected and superseded

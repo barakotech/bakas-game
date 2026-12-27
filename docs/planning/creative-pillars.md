@@ -1,6 +1,6 @@
 # BAKAS Creative Pillars
 
-**Owner:** Game Planning Lead. **Version:** 0.1, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.2, 27 Dec 2026. **Review:** version 0.2 adds Joff's requirement that the game feel scary, and that edit passed independent review. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Use these eight pillars to accept, change or reject an idea. The pillar names and the narrative principles are **BRIEF**: section 3 of the master prompt says all creative and technical decisions must support them. The review questions, the examples and the tie-break rule are **PROPOSED**.
 
@@ -28,6 +28,8 @@ These are **BRIEF**:
 - Not every human is innocent.
 - Mysteries need meaningful and satisfying resolutions.
 - Supernatural encounters should not rely only on cheap scares.
+
+Joff also requires the game to feel scary (**APPROVED**, [D-039](../management/decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)), and the limits above still apply.
 
 ## When pillars conflict
 

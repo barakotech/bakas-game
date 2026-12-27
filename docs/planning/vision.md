@@ -1,6 +1,6 @@
 # BAKAS Project Vision
 
-**Owner:** Game Planning Lead. **Version:** 0.2, 27 Dec 2026. **Phase:** pre-production. Production is not approved.
+**Owner:** Game Planning Lead. **Version:** 0.3, 27 Dec 2026. **Review:** version 0.2 passed independent review. Version 0.3 adds Joff's requirement that the game feel scary, and that edit passed independent review. **Phase:** pre-production. Production is not approved.
 
 BAKAS is a story-driven hidden-object game about mysteries across the Philippines. Players search illustrated places, find what was left behind, and learn through cutscenes what happened there.
 
@@ -45,6 +45,8 @@ These points are **BRIEF**:
 ## What Joff has decided since
 
 **APPROVED ([D-037](../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)), the platform order:** "Ok primary platform is desktop, web, then mobile" (Joff, 27 December 2026). We take "web" to mean a version that runs in a browser, as a working interpretation. The release order, operating system, store and release date are still **OPEN**.
+
+**APPROVED ([D-039](../management/decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)), the feel:** Joff requires the game to feel scary, but scares cannot carry it alone, and not every case is supernatural (both limits are **BRIEF**).
 
 ## Proposed vision
 
