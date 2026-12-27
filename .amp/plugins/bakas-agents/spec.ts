@@ -49,14 +49,19 @@ export interface AgentSpec {
 /** Plugin tool that starts a BAKAS agent in its own thread. No BAKAS agent may use it. */
 export const START_AGENT_TOOL = 'start_bakas_agent'
 
+/** The Project Manager thread, the only one that may start agents. Change it if that role moves to a new thread. */
+export const LAUNCHER_THREAD = 'T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c'
+
 const EDITING_TOOLS = ['apply_patch', 'create_file', 'edit_file']
 
 /**
  * Tools removed from an agent; it keeps the rest of its model's normal tools.
  *
  * - `painter`: Joff has not approved BAKAS concept images (Q-003) or production assets.
- * - `create_thread` and `start_bakas_agent`: the Space decides when threads start.
+ * - `create_thread` and `start_bakas_agent`: the Space or Joff decides when threads start.
  * - `manage_amp`: no BAKAS role changes Amp accounts or settings.
+ *
+ * `start_bakas_agent` also refuses every thread except `LAUNCHER_THREAD`, whatever its tools are.
  *
  * This removes tools, not every route. Agents keep the shell and `code_exec`, which they need to
  * inspect and test work, and those can still reach the `amp` command, schedules and files. The

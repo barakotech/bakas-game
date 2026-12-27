@@ -22,25 +22,26 @@ The definitions are in [`.amp/plugins/bakas-agents/`](../../.amp/plugins/bakas-a
 | You need | Do this |
 |---|---|
 | A role that has a thread | Send the brief to that thread. |
-| A role or reviewer without a thread | Send the brief to the Project Manager, who asks [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4) to approve the thread, then starts the agent as described below. |
+| A role or reviewer without a thread | Send the brief to the Project Manager, who asks [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4) to approve the thread, then starts the agent as described below. Joff's own approval of that thread counts too. Approving a thread does not approve the work in it. |
 | A small check inside your own task | Use a `Task` subagent. It cannot run a BAKAS agent, so name the model, effort and skill, and give it the limits that apply. Reviewer agents do not have this tool. |
 
-**Start agents with `start_bakas_agent`, a tool in the project plugin.** Amp's model list does not show the BAKAS agents, so `create_thread` cannot be relied on to select one. Once the Space has approved the thread, the Project Manager updates to `main`, reloads the configuration and calls the tool through `code_exec`. The agent gets its definition from the caller's copy of the plugin, so an old or unreviewed copy would set the wrong limits.
-
-```js
-import { start_bakas_agent } from "plugins"
-text(await start_bakas_agent({ agent: "bakas-design-review", brief: `...` }))
-```
+**Start agents with `start_bakas_agent`, a tool in the project plugin.** Amp's model list does not show the BAKAS agents, so `create_thread` cannot be relied on to select one. Once the Space or Joff has approved the thread, the Project Manager updates to `main`, reloads the configuration and calls the tool directly with the agent's ID and the task brief. It is not available through `tool_search` or `code_exec`. The agent gets its definition from the caller's copy of the plugin, so an old or unreviewed copy would set the wrong limits.
 
 It starts the agent in its own Orb, sends the brief and returns the thread ID without waiting. If the call fails or is cancelled, search with `find_thread` for `parent:<your thread ID>` before you try again, because the thread may already exist. If an agent cannot be started, report it to the Space. Do not run its task on a plain model, which would keep every tool.
 
-One agent has been started this way: on 27 Dec 2026, `bakas-design-review` ran a [read-only review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189). Amp recorded its assigned model and effort. Six of the eight tools its definition removes were missing from the tool list it reported, although a thread on the same model without a definition has them. The other two removals are unproven: that model did not have `apply_patch` in either thread, and the test Orb ran a version of `main` without `start_bakas_agent`, which no BAKAS agent may use. The other 29 agents have not been started. The [Agent Registry](agent-registry.md#reusable-agents) has the details.
+Two agents have been started this way, both on 27 Dec 2026: `bakas-design-review` for a [design review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189) and `bakas-visual-review` for an [image review](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5). Amp recorded the assigned model and effort for each. The other 28 have not been started. The [Agent Registry](agent-registry.md#reusable-agents) has the details.
+
+**Only the Project Manager thread may use `start_bakas_agent`.** Code and written rules cover different parts of this:
+
+- **In code:** the tool refuses every other thread, whether it runs a BAKAS agent or a plain model. This has passed only a mock test; a test in a running agent is next.
+- **In BAKAS definitions:** the tool is also removed. In an earlier version, `bakas-visual-review` could still find it with `tool_search` and import it in `code_exec`, though it did not call it. The tool has since been changed so that the removal should apply, which is also untested.
+- **Written rules only:** the tool cannot check that the Space or Joff approved the thread. Threads on a plain model also keep `create_thread`, so only instructions stop them from starting other threads. The Project Manager's own `Task` subagents share its thread ID and pass the check, so their briefs must forbid the tool.
 
 An agent's definition sets its model, effort and removed tools. **The other rules in a definition are instructions that Amp does not enforce**, so check the result against them. Removing a tool does not close every route: an agent could still start a thread or change files through the shell, the `amp` command, `code_exec` or a schedule. The definitions forbid this.
 
 Image generation is off in every agent definition. When Joff approves it, the Project Manager restores the tool for the approved role only.
 
-**Threads started before these definitions do not run them and keep all their tools.** They are the Project Manager, Game Planning Lead, Canon and Documentation Steward and Assets Generator threads. The same limits apply to them as instructions, with one exception: the existing Project Manager thread may call `start_bakas_agent` for a thread the Space has approved. A thread running the `bakas-project-manager` agent cannot. Name the matching definition in the brief, and tell the thread to read and follow it. Assets Generator has no matching definition until [Q-002](open-questions.md#for-joff-before-specific-work-starts) is answered, so state the limits in its brief instead.
+**Threads started before these definitions do not run them and keep all their tools.** They are the Project Manager, Game Planning Lead, Canon and Documentation Steward and Assets Generator threads. The same limits apply to them as instructions, with one exception: the existing Project Manager thread may call `start_bakas_agent` for a thread the Space or Joff has approved. A thread running the `bakas-project-manager` agent cannot. Name the matching definition in the brief, and tell the thread to read and follow it. Assets Generator has no matching definition until [Q-002](open-questions.md#for-joff-before-specific-work-starts) is answered, so state the limits in its brief instead.
 
 A new thread gets its own Orb, which starts from the pushed repository. For unpushed work, name the source thread and exact file paths in the brief, so the agent can copy them with `download_thread_file`.
 

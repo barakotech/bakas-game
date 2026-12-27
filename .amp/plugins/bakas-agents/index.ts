@@ -36,7 +36,7 @@ import { creative } from './creative'
 import { engineering } from './engineering'
 import { management } from './management'
 import { research } from './research'
-import { excludedTools, instructionsFor, START_AGENT_TOOL } from './spec'
+import { excludedTools, instructionsFor, LAUNCHER_THREAD, START_AGENT_TOOL } from './spec'
 import { visualAndAudio } from './visual-audio'
 
 export const description = 'Adds the 30 BAKAS project agents, each with its assigned model, effort, skills and limits.'
@@ -56,11 +56,40 @@ export default function (amp: PluginAPI) {
 		agents.set(agent.id, handle)
 	}
 
+	const requireLauncherThread = (threadID: string) => {
+		if (threadID !== LAUNCHER_THREAD) {
+			throw new Error('Only the Project Manager thread may start BAKAS agents. Send it your task brief.')
+		}
+	}
+
+	// Temporary: tests the launcher's permission check in a running agent. It cannot start a thread.
+	amp.registerTool({
+		name: 'check_bakas_launch_permission',
+		description: 'Report whether this thread may start BAKAS agents. It runs the permission check only and cannot start a thread.',
+		inputSchema: { type: 'object', properties: {} },
+		async execute(_input, ctx) {
+			const caller = (await ctx.thread.agent()).definition
+			let decision = 'allowed'
+			try {
+				requireLauncherThread(ctx.thread.id)
+			} catch (error) {
+				decision = `refused: ${(error as Error).message}`
+			}
+			return JSON.stringify({
+				thread: ctx.thread.id,
+				agent: caller.kind === 'agent-definition' ? caller.name : caller.mode,
+				decision,
+			})
+		},
+	})
+
 	// Amp's model list omits project agents, so threads are started from the agent handles here.
 	amp.registerTool({
 		name: START_AGENT_TOOL,
+		// A direct tool, because excluding a deferred one leaves it importable in `code_exec`.
+		defer: false,
 		description:
-			'Start one BAKAS project agent in its own Orb thread, with its assigned model, effort and tool limits, and send it a task brief. Use only when the Space or Joff has approved that thread. Returns the thread ID without waiting for the result.',
+			'Start one BAKAS project agent in its own Orb thread, with its assigned model, effort and tool limits, and send it a task brief. Only the Project Manager thread may use it, and only when the Space or Joff has approved that agent thread. Returns the thread ID without waiting for the result.',
 		inputSchema: {
 			type: 'object',
 			properties: {
@@ -70,13 +99,10 @@ export default function (amp: PluginAPI) {
 			required: ['agent', 'brief'],
 		},
 		async execute(input, ctx) {
+			requireLauncherThread(ctx.thread.id)
 			const handle = agents.get(String(input.agent))
 			const brief = typeof input.brief === 'string' ? input.brief.trim() : ''
 			if (!handle || !brief) throw new Error('Pass a BAKAS agent ID and a task brief.')
-			const caller = (await ctx.thread.agent()).definition
-			if (caller.kind === 'agent-definition' && caller.name?.startsWith('BAKAS ')) {
-				throw new Error('BAKAS agents may not start other agents. Ask the Project Manager.')
-			}
 			ctx.signal.throwIfAborted()
 			const thread = await handle.createThread({ parentThreadID: ctx.thread.id, executor: 'orb' })
 			try {
