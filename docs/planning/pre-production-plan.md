@@ -1,6 +1,6 @@
 # BAKAS Pre-production Plan
 
-**Owner:** Game Planning Lead. **Version:** 0.1, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.2, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Pre-production ends when Joff can decide, from evidence, whether to plan a first playable slice. This plan lists the choices he needs to make, the research behind them, and what is missing for the 25-topic proposal in section 25 of the master prompt.
 
@@ -36,7 +36,7 @@ None of these is needed to finish Stage 2. They are grouped in the order that av
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
 | Hidden-object rules | List and trace; list only; several equal modes | List and trace, with unlimited recharging hints | Test results showing the trace adds delay |
-| Case length | About 30 minutes; 45 to 65 minutes; 2 hours or more | 45 to 65 minutes in 6 levels | Player expectations at the chosen price and platform |
+| Case length | Fewer than six levels; six levels; more than six levels | 6 levels. The original target of 45 to 65 minutes is untested and under review. | Player expectations at the chosen price and platform |
 
 ### Fourth: how it looks and tells the story
 

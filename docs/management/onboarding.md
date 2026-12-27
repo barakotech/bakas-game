@@ -4,6 +4,8 @@
 
 BAKAS is still being planned. Your work now is to research, propose, review or document. **Nobody may start game code, prototypes or production assets until Joff approves it.**
 
+**Art and asset design are the top priority** ([D-035](decision-register.md#d-035-put-art-and-asset-design-first)). For now that means written plans and reviews, because nobody may make an image until Joff approves it (Q-003).
+
 This page is for an agent or person joining the project, or returning after a break. It covers what to read, how to tell a fact from a proposal, how to ask for a decision and what the tools can do.
 
 ## Read these first
@@ -43,6 +45,8 @@ The [Delegation Guide](delegation.md) is the only home for these formats:
 
 Put lasting findings in the repository document for your discipline. If none exists yet, create it with its first real content at the path your agent definition gives you, which the [Agent Registry](agent-registry.md#role-threads) also lists.
 
+**Send pictures with your report when you have them.** On 27 Dec 2026 at 05:36 UTC, Joff asked in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4): "Also have the project manager report screenshots of the games an assets here for our reference". Give them to the Project Manager as private Amp attachments with their source and review status, and keep them out of the repository. This does not permit making new images.
+
 ## Asking for a decision
 
 1. Check that the question is not already answered or open.
@@ -63,12 +67,14 @@ Stage 1 checked Amp on 27 Dec 2026, and later stages confirmed a few more items.
 | Copying one file between Orbs | Observed | `download_thread_file` copied five planning drafts between Orbs. |
 | Copying all of a thread's changes | Failed | The Project Manager tried `download_thread_changes` on two threads and got "This thread has no Changes capture." Send file paths instead. |
 | Model and effort for each role | Observed | The three Stage 2 threads run on their assigned model and effort. |
-| Project skills in a new thread | Observed | A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29, then chose and used `bakas-project-management` without being told its name. Five skills have been used in new threads so far; see the [Skill Registry](skill-registry.md). |
-| Custom agents in a new thread | Observed for three of 30 | `bakas-design-review` [reviewed a design](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189), `bakas-visual-review` [reviewed an image](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) and `bakas-code-reviewer` [reviewed code](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79), each on its assigned model and effort. Amp's model list shows none of the agents, so the Project Manager starts them with `start_bakas_agent`, which refuses every other thread. The other 27 have not run (Q-023). |
+| Project skills in a new thread | Observed | A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29, then chose and used `bakas-project-management` without being told its name. Twelve skills have been proven in new threads so far; see the [Skill Registry](skill-registry.md). |
+| Custom agents in a new thread | Observed for nine of 30 | Each ran on its assigned model and effort, and all nine have completed a task; see the [Agent Registry](agent-registry.md#what-the-agent-runs-show). Amp's model list shows none of the agents, so they start only through `start_bakas_agent`, which refuses every thread except the Project Manager's. It is paused for new threads because it cannot choose the Orb provider; see [how new work starts](agent-registry.md#how-new-work-starts). The other 21 have not run (Q-023). |
 | `AGENTS.md` loading by itself | Observed | The new thread in the skills row had read it before its first reply. |
 | Image creation | Observed | The Painter tool makes the image, whichever model the thread uses. It exposes no seed, so record the prompt, references and tool. The agent definitions remove this tool until Joff approves image work (Q-003). |
 | Image inspection by Astra at High | Observed in one small test | It found four planted changes in one image pair and reported none in a control pair. Each pair used one camera angle. Matching a character or place across angles and lighting is not tested (Q-022). |
 | Music and sound generation | None found | Treat audio as direction only for now (Q-017). |
+
+**The repository is public (D-033).** Anyone can read a file or commit message once it is pushed. Leave out private attachment links, personal details, credentials and tester names, and link the thread that holds a private image instead.
 
 Hand finished work over promptly, because an unpinned thread's Orb is deleted after 7 idle days, according to Amp's documentation. Orbs, Painter, web search and page reading bill to Amp even though Joff's own accounts pay for the models (D-021).
 

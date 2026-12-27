@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.4, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.5, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -21,7 +21,7 @@ The loop comes from section 4.1 of the master prompt (**BRIEF**):
 
 ## One level
 
-A level should take about 6 to 9 minutes on a first play.
+The original target is about 6 to 9 minutes for a level on a first play. **It is untested and under review.**
 
 1. **Arrive.** One or two lines say where we are and why we are looking.
 2. **Search.** The player finds 10 to 14 listed objects in any order.
@@ -96,7 +96,7 @@ Every rule and number here is **PROPOSED**.
 
 **The pause gives the highlight a purpose.** Without it, a player loses nothing by pressing twice and never looking. The recharge is already running, so the pause does not delay the next hint. The one exception is the last listed object: the trace hint needs no recharge, so the pause before finding that object does delay it.
 
-**We start at 30 seconds because 45 leaves too little time to play.** A level should take 6 to 9 minutes, and at 45 seconds the waiting alone can pass 9 in level 4. This table shows the total recharge time for a player who finds everything with hints. The first hint and the trace hint are free of waiting, so a level with 10 listed objects has 9 recharges.
+**We start at 30 seconds because 45 leaves too little time to play.** The original target is 6 to 9 minutes a level, and at 45 seconds the waiting alone can pass 9 in level 4. That target is untested and under review, so this reason may change. This table shows the total recharge time for a player who finds everything with hints. The first hint and the trace hint are free of waiting, so a level with 10 listed objects has 9 recharges.
 
 | Listed objects | 30 seconds (proposed) | 45 seconds (alternative) |
 |---|---|---|
@@ -144,7 +144,9 @@ Every cutscene can be paused and skipped, and it has subtitles. A skipped cutsce
 
 ## Case length
 
-| Part | Calculation | Time |
+**These are untested original targets, and they are under review.** Do not base scope, budget, schedule or price on 6 to 9 minutes a level or 45 to 65 minutes a case.
+
+| Part | Calculation | Original target, untested |
 |---|---|---|
 | Levels | 6 × 6 to 9 minutes | 36 to 54 minutes |
 | Cutscenes | 7 × 60 to 90 seconds | 7 to 10.5 minutes |

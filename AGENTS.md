@@ -4,7 +4,9 @@ BAKAS is an original, story-driven hidden-object adventure game rooted in Philip
 
 The project is in **pre-production**. There is no game code, engine, art style or story canon yet. **Production is not approved.**
 
-Joff (@user_01M6KFCC1A666HKTNTTDV1MMNF) is the project owner. Only he approves major creative, narrative, gameplay, architecture and scope decisions.
+Joff is the project owner. Only he approves major creative, narrative, gameplay, architecture and scope decisions. To mention him in a thread, get his user ID from `list_workspace_members`, which `tool_search` finds.
+
+**Art comes first.** Joff's standing priority is "Design of assets and all images and art is our top most priority" (D-035). The Space reads this as putting visual quality and consistency first while other pre-production work continues in parallel. It does not approve a style, making or publishing assets, spending or production.
 
 ## Before you start work
 
@@ -31,7 +33,7 @@ Joff (@user_01M6KFCC1A666HKTNTTDV1MMNF) is the project owner. Only he approves m
 Get his explicit approval before you:
 
 - start game code, a prototype, production assets or full production;
-- make concept images for BAKAS (a team safeguard until Joff answers Q-003);
+- make concept images for BAKAS (a team safeguard until Joff settles Q-003);
 - build a throwaway gameplay test (Q-004);
 - choose an engine, platform, art style, setting, protagonist, supernatural rule or major gameplay rule;
 - add a feature that moves the game toward an RPG, open world, combat game or complex detective simulator;
@@ -67,6 +69,7 @@ Not every case is supernatural, not every creature is evil and not every human i
 ## Working together
 
 - Save lasting findings and decisions in this repository. A conversation is not a record.
+- The repository is public (D-033), so every push is too. Keep private attachment links, personal details, credentials and tester names out of files and commit messages.
 - Edit only the files your role owns, and send changes for other files to their owner. The [Agent Registry](docs/management/agent-registry.md#role-threads) lists who owns each path.
 - Other threads see only pushed work. Reviewed documents go straight to `main` without a pull request until Joff asks for one (D-022). Through Stage 5, only the Project Manager pushes.
 - Use the task brief, completion report and review verdicts in the [Delegation Guide](docs/management/delegation.md).

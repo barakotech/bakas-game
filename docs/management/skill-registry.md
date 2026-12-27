@@ -2,16 +2,30 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Five are proven in use, and the other 24 stay `DEFINED`.** On 27 Dec 2026:
+**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Twelve are proven in use, and the other 17 stay `DEFINED`.** On 27 Dec 2026, in Stage 3:
 
 - A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29. It then chose `bakas-project-management` without being told its name and used it to check Stage 3.
 - The `bakas-design-review` agent used `bakas-game-design-review`, which its brief named, and `bakas-gameplay-design`, which only its definition names, in a [design review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189).
 - The `bakas-visual-review` agent used `bakas-visual-consistency-review`, which its brief named, in an [image review](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5).
 - The `bakas-code-reviewer` agent used `bakas-code-review`, which its brief named, in a [code review](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79).
 
-The first thread is the evidence that a new thread lists these skills. The three agents loaded them with the `skill` tool.
+The first thread is the evidence that a new thread lists these skills.
 
-`bakas-visual-review` also loaded two skills that stay `DEFINED`. The image shows no character, so `bakas-character-continuity` had nothing to compare. The agent judged whether the scene was searchable, but it did not produce the scene brief or the check-by-check validation report that `bakas-hidden-object-design` asks for.
+Seven more were proven the same day in Stage 4 planning. Each thread loaded the skill with the `skill` tool, and its draft shows the skill's own method:
+
+| Skill | What the draft shows |
+|---|---|
+| `bakas-folklore-research` | Traits listed by place, source and date, conflicting versions side by side, and BAKAS inventions kept apart |
+| `bakas-research-methodology` | A short answer, a confidence level for each lean, numbered and rated sources, and conflicts between sources |
+| `bakas-level-design` | A level table with a story job, discovery, object count, difficulty and minutes for each level, with totals and an explained curve |
+| `bakas-art-direction` | Two directions compared on the same subjects, with production risks and unknown costs stated |
+| `bakas-ui-ux-design` | Flows from first launch to resume, layouts for the smallest and largest screens, and states with feedback |
+| `bakas-game-testing` | Expected results written before any test, awkward and recovery cases, and human tests kept apart from agent checks |
+| `bakas-accessibility` | Requirements that each have a way to check them, and known limits written for players |
+
+Most of these drafts have not passed review. The evidence shows that the skill was used, not that the draft is right.
+
+Some agents also loaded skills that stay `DEFINED`, because the result does not show the skill's own method. No image was made with `bakas-asset-generation`, no scene brief or validation report came from `bakas-hidden-object-design`, and `bakas-character-continuity` had no character to compare.
 
 Load the one that matches your task with the `skill` tool. If Amp does not list it, read `.agents/skills/<name>/SKILL.md` and tell the Project Manager.
 
@@ -34,31 +48,31 @@ The Steward owns `.agents/skills/` and wrote the first version of every skill. F
 | [`bakas-game-planning`](../../.agents/skills/bakas-game-planning/SKILL.md) | Game Planning Lead | `DEFINED` |
 | [`bakas-canon-management`](../../.agents/skills/bakas-canon-management/SKILL.md) | Canon and Documentation Steward | `DEFINED` |
 | [`bakas-documentation`](../../.agents/skills/bakas-documentation/SKILL.md) | Canon and Documentation Steward | `DEFINED` |
-| [`bakas-research-methodology`](../../.agents/skills/bakas-research-methodology/SKILL.md) | Research Lead | `DEFINED` |
-| [`bakas-folklore-research`](../../.agents/skills/bakas-folklore-research/SKILL.md) | Folklore Researcher | `DEFINED` |
+| [`bakas-research-methodology`](../../.agents/skills/bakas-research-methodology/SKILL.md) | Research Lead | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-6527-70aa-8611-924045586996)) |
+| [`bakas-folklore-research`](../../.agents/skills/bakas-folklore-research/SKILL.md) | Folklore Researcher | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-744c-7691-952a-25dbfe366176)) |
 | [`bakas-cultural-authenticity`](../../.agents/skills/bakas-cultural-authenticity/SKILL.md) | Cultural Authenticity Reviewer | `DEFINED` |
 | [`bakas-story-orchestration`](../../.agents/skills/bakas-story-orchestration/SKILL.md) | Story Orchestrator | `DEFINED` |
 | [`bakas-narrative-continuity`](../../.agents/skills/bakas-narrative-continuity/SKILL.md) | Story Orchestrator | `DEFINED` |
 | [`bakas-cutscene-design`](../../.agents/skills/bakas-cutscene-design/SKILL.md) | Cutscene Director | `DEFINED` |
 | [`bakas-gameplay-design`](../../.agents/skills/bakas-gameplay-design/SKILL.md) | Gameplay Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189)) |
-| [`bakas-level-design`](../../.agents/skills/bakas-level-design/SKILL.md) | Gameplay Designer | `DEFINED` |
+| [`bakas-level-design`](../../.agents/skills/bakas-level-design/SKILL.md) | Gameplay Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-8271-77f2-a93b-496abfdf4bc1)) |
 | [`bakas-hidden-object-design`](../../.agents/skills/bakas-hidden-object-design/SKILL.md) | Hidden-Object Scene Designer | `DEFINED` |
 | [`bakas-game-design-review`](../../.agents/skills/bakas-game-design-review/SKILL.md) | Game Design Expert | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189)) |
 | [`bakas-mystery-and-puzzle-review`](../../.agents/skills/bakas-mystery-and-puzzle-review/SKILL.md) | Mystery and Puzzle Expert | `DEFINED` |
 | [`bakas-creative-quality-review`](../../.agents/skills/bakas-creative-quality-review/SKILL.md) | Creative Quality Director | `DEFINED` |
-| [`bakas-art-direction`](../../.agents/skills/bakas-art-direction/SKILL.md) | Art Director | `DEFINED` |
+| [`bakas-art-direction`](../../.agents/skills/bakas-art-direction/SKILL.md) | Art Director | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-b1d3-7780-9873-c7639c01e09b)) |
 | [`bakas-asset-generation`](../../.agents/skills/bakas-asset-generation/SKILL.md) | Asset Creator | `DEFINED` |
 | [`bakas-character-design`](../../.agents/skills/bakas-character-design/SKILL.md) | Character Design Specialist | `DEFINED` |
 | [`bakas-character-continuity`](../../.agents/skills/bakas-character-continuity/SKILL.md) | Character Continuity Specialist | `DEFINED` |
 | [`bakas-environment-design`](../../.agents/skills/bakas-environment-design/SKILL.md) | Environment Design Specialist | `DEFINED` |
 | [`bakas-visual-consistency-review`](../../.agents/skills/bakas-visual-consistency-review/SKILL.md) | Visual Consistency Reviewer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5)) |
-| [`bakas-ui-ux-design`](../../.agents/skills/bakas-ui-ux-design/SKILL.md) | UI/UX Designer | `DEFINED` |
+| [`bakas-ui-ux-design`](../../.agents/skills/bakas-ui-ux-design/SKILL.md) | UI/UX Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-8f05-724f-b2f7-c6fa87f410d5)) |
 | [`bakas-audio-design`](../../.agents/skills/bakas-audio-design/SKILL.md) | Audio and Sound Designer | `DEFINED` |
 | [`bakas-technical-architecture`](../../.agents/skills/bakas-technical-architecture/SKILL.md) | Technical Architect | `DEFINED` |
 | [`bakas-engineering`](../../.agents/skills/bakas-engineering/SKILL.md) | Software Engineer | `DEFINED` |
 | [`bakas-code-review`](../../.agents/skills/bakas-code-review/SKILL.md) | Code Reviewer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79)) |
-| [`bakas-game-testing`](../../.agents/skills/bakas-game-testing/SKILL.md) | QA and Playtesting | `DEFINED` |
-| [`bakas-accessibility`](../../.agents/skills/bakas-accessibility/SKILL.md) | Accessibility Specialist | `DEFINED` |
+| [`bakas-game-testing`](../../.agents/skills/bakas-game-testing/SKILL.md) | QA and Playtesting | `VALIDATED` ([evidence](https://ampcode.com/threads/T-a3cf1051-68f5-44ca-acef-2ef1ec75e16a)) |
+| [`bakas-accessibility`](../../.agents/skills/bakas-accessibility/SKILL.md) | Accessibility Specialist | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-9b13-73a7-8e7a-354ddb11eaa2)) |
 
 Four agents have no skill of their own and use existing ones:
 

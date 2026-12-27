@@ -1,10 +1,12 @@
 # BAKAS Roadmap
 
-**Owner:** Project Manager. **Current phase:** pre-production. Stages 2 and 3 have met their exit conditions, and Stage 4 has not started. **Production is not approved.**
+**Owner:** Project Manager. **Current phase:** pre-production. Stages 2 and 3 have met their exit conditions, and Stage 4 is in progress. **Production is not approved.**
 
 This roadmap orders the work from project setup to a decision on full production. It says what each stage needs, who reviews it, and what only Joff, the project owner, can approve.
 
 Stages 1 to 5 follow section 24 of the [BAKAS Master Prompt v2.0](master-prompt.md), which Joff told the team to follow. The approval gates after Stage 5 come from sections 23, 26 and 28 of that prompt. The content, scope and budget of those later steps are **PROPOSED**. There are no calendar dates because Joff has not approved a production schedule.
+
+**Art and asset design are the team's top priority** ([D-035](decision-register.md#d-035-put-art-and-asset-design-first)). The Space reads this as putting visual quality and consistency first while other pre-production work continues in parallel. It does not approve a style, images, spending or production.
 
 This file tracks sequence, status and risks. The [Decision Register](decision-register.md) is the authority on what is approved, and [Open Questions](open-questions.md) holds what is not yet settled.
 
@@ -14,8 +16,8 @@ This file tracks sequence, status and risks. The [Decision Register](decision-re
 |---|---|---|
 | Stage 1: Environment and capability check | Passed 27 Dec 2026 | Joff chose the Orb; repository, models and orchestration checked |
 | Stage 2: Management and documentation | Exit condition met 27 Dec 2026 | `AGENTS.md`, initial planning documents, Decision Register, Open Questions, Agent Registry, Skill Registry and this roadmap are independently reviewed and verified on `main` |
-| Stage 3: Agents and skills | Exit condition met 27 Dec 2026; the Space judged that the discovery check and the first two agent runs meet the discovery and use requirement. A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) found all 29 skills, and [another](https://ampcode.com/threads/T-891c4f06-ff4c-4b7c-a070-1a97b5b9238d) found all 30 agents without being given an ID. Three agents have run: `bakas-design-review` on [Opus](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189), `bakas-visual-review` on [Astra](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) and `bakas-code-reviewer` on [Opus](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79). The other 27 have not; each is validated separately when it first completes a task. The last run did not have the agent launcher among the tools it reported, and the launcher's permission check refused it. Amp's model list omits all 30 | Initial agent definitions and the 29 listed skills are on `main`; a newly started agent has discovered and used them; delegation and reporting procedures and actual model assignments are documented |
-| Stage 4: Research and creative planning | Not started | Every topic in section 25 has sourced findings or a proposal from a named contributor, and each has passed independent review; this includes technical, interface, accessibility, audio and QA specialists |
+| Stage 3: Agents and skills | Exit condition met 27 Dec 2026; the Space judged that the discovery check and the first two agent runs meet the discovery and use requirement. A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) found all 29 skills, and [another](https://ampcode.com/threads/T-891c4f06-ff4c-4b7c-a070-1a97b5b9238d) found all 30 agents without being given an ID. Three agents had run when the stage closed: `bakas-design-review` on [Opus](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189), `bakas-visual-review` on [Astra](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) and `bakas-code-reviewer` on [Opus](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79). Each of the others is validated separately when it first completes a task. The last run did not have the agent launcher among the tools it reported, and the launcher's permission check refused it. Amp's model list omits all 30 | Initial agent definitions and the 29 listed skills are on `main`; a newly started agent has discovered and used them; delegation and reporting procedures and actual model assignments are documented |
+| Stage 4: Research and creative planning | In progress since 27 Dec 2026. The first item is a written plan to test whether the forest image Joff conditionally supports ([D-034](decision-register.md#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)) stays consistent across views; it is in review and no image is authorized. Six agents work on art direction, research, folklore, game rules, interface and accessibility; [Delegation](delegation.md#start-an-agent) links their threads. QA planning runs in [its own thread](https://ampcode.com/threads/T-a3cf1051-68f5-44ca-acef-2ef1ec75e16a). A topic counts as done only when its reviewed document is on `main` | Every topic in section 25 has sourced findings or a proposal from a named contributor, and each has passed independent review; this includes technical, interface, accessibility, audio and QA specialists |
 | Stage 5: Consolidated pre-production proposal | Not started | One proposal covers the 25 topics in section 25, passes independent review and reaches Joff |
 | Owner decision on foundations | Not started | Joff has approved the foundations, which are decisions 1 to 5 [below](#decisions-needed-from-joff-in-order), and the Decision Register records it; rejected items are revised and returned |
 | Detailed vertical-slice plan | Not started | Joff approves scope, budget, schedule and acceptance criteria for one polished playable slice |
@@ -48,7 +50,7 @@ Work in the first column cannot be **approved** until the items in the second co
 | Engine and architecture | Target platforms, scene needs and cutscene format | The engine must serve these needs, so it is not chosen first |
 | Detailed vertical-slice plan | Decisions 1 to 5 | A slice built on open questions would have to be rebuilt |
 
-A key chain runs from folklore and period research to setting, art direction, the Art Bible and then slice assets. Stage 4 should therefore start with setting research (PROPOSED).
+A key chain runs from folklore and period research to setting, art direction, the Art Bible and then slice assets. Setting research therefore goes ahead of other research, because the art depends on it (PROPOSED).
 
 ## Review gates
 
@@ -99,12 +101,14 @@ Likelihood and impact are the Project Manager's judgment, not measurements. The 
 
 ## Decisions needed from Joff, in order
 
-None of these blocks Stage 2. Stage 5 should bring evidence and a recommendation for each one. The order is **PROPOSED**, and the [pre-production plan](../planning/pre-production-plan.md) gives the options.
+Stage 5 should bring evidence and a recommendation for each one. The order is **PROPOSED**, and the [pre-production plan](../planning/pre-production-plan.md) gives the options.
 
 We propose asking Joff for two smaller permissions earlier. **Neither is authorized yet.**
 
-- During Stage 4: a limited set of concept images at a fixed cost, including the section 17 consistency test, so that Joff can compare art directions.
+- During Stage 4, and before the decisions below: a small set of test images with a spending limit. The forest study comes first, because it tests the condition Joff set. The section 17 road test and the comparison of art directions are separate requests.
 - Before the detailed slice plan: a small throwaway gameplay test with simple art, to judge hints, object size and evidence finding. It is a prototype under section 9.11, not the start of implementation: its code is not reused, and it does not choose an engine. Run it before decision 3 where possible; otherwise its results can reopen that decision.
+
+**The art evidence comes first, but the choice of style stays fourth.** A style has to show a believable place and readable objects, so it depends on decision 1 and on the object-visibility part of decision 3. The test images can come earlier because they choose nothing. The Stage 5 proposal may recommend moving the style choice up to second, because it does not depend on hint rules or case length.
 
 The main decisions follow in this order:
 

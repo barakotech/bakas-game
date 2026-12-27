@@ -4,11 +4,11 @@
 
 This register is the authority on what is approved. A statement with no `APPROVED` entry here is not project canon, even when it appears in a document on `main`. If Joff has approved something that is missing here, send his words, the date and a link to the Steward.
 
-Joff has given the core direction and working instructions in his master prompt, and he has made six choices about how the team works. **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md).
+Joff has given the core direction and working instructions in his master prompt, and he has made eight choices about how the team works. The latest sets a standing priority: [art and asset design come first](#d-035-put-art-and-asset-design-first). **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md). He is OK with one forest image on a condition that nobody has met yet ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)).
 
 ## Sources
 
-- **Master prompt:** [BAKAS Project Master Prompt v2.0](master-prompt.md), cited by section as "§2". The file is an exact copy of [Joff's original attachment](https://ampcode.com/user-content/attachments/a3f4aec0c831a7e40aac26ca38ce313b8a1a63dbc78e7ab546da3f5520f3d55f-BAKAS_Amp_Code_Master_Prompt_v2.0.md). Do not edit it; record changes to its direction in this register.
+- **Master prompt:** [BAKAS Project Master Prompt v2.0](master-prompt.md), cited by section as "§2". The file is an exact copy of Joff's original attachment, which is private. Do not edit it; record changes to its direction in this register.
 - **Joff's instruction to follow it:** 27 Dec 2026, 02:03 UTC, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4): "Read the attached master prompt in full and follow its project initialization sequence. Begin by asking me to select an execution environment. Do not proceed to production without approval."
 
 All times are UTC. Quotes keep Joff's spelling.
@@ -52,7 +52,7 @@ These instructions apply now, although §2 does not list them as confirmed direc
 | D-010 | Full production does not begin without Joff's approval (§2, §28). | The creative, narrative, gameplay, art and technical foundations come first (§2). | Project management | `AGENTS.md`, roadmap | D-011, D-013 |
 | D-011 | Joff approves major creative, narrative, gameplay, architecture and scope decisions. Agents may make routine decisions within approved specifications (§23). | Unapproved proposals must not become canon (§12.1). | Project management | `AGENTS.md`, this register | D-010 |
 | D-012 | A deliverable's creator is not its only reviewer whenever independent review is practical (§21). | Agreement between agents is not proof of quality (§21.1). | Creative quality | `AGENTS.md`, roadmap | D-007 |
-| D-013 | Initialization runs through Stages 1 to 5 in the order given in §24, and implementation does not follow automatically. | None recorded | Project management | Roadmap | D-010, D-031 |
+| D-013 | Initialization runs through Stages 1 to 5 in the order given in §24, and implementation does not follow automatically. | None recorded | Project management | Roadmap | D-010, D-031, D-032 |
 | D-014 | Each role uses the model and reasoning effort in §9 and §10.2. Unavailable models are reported, not silently replaced (§8). | None recorded | Project management | [Agent Registry](agent-registry.md) | D-020 |
 | D-015 | BAKAS has its own identity, stories, characters, environments, assets and interface, and uses no proprietary game assets (§1, §16.2). | Comparable games may be studied for general design principles only (§1). | Creative quality | `AGENTS.md`, vision; later art and asset documents | D-008 |
 | D-016 | The shared, version-controlled repository is the authoritative source of project knowledge (§12). | No approved idea should exist only in a conversation (§9.3). | Documentation | `AGENTS.md`, [Onboarding](onboarding.md) | D-022 |
@@ -66,8 +66,10 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Status:** `APPROVED` by Joff, 27 Dec 2026, 02:03, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
 - **His words:** "Yes use builtin orb"
 - **Rationale:** he gave none. No runner was connected when he was asked.
+- **Question he answered:** "Should I use an **Orb** (Amp's cloud workspace) for BAKAS, or wait for you to connect a **runner** on your machine?"
 - **Alternative considered:** a runner on Joff's machine.
-- **Discipline:** project management. **Affects:** [Onboarding](onboarding.md). **Related:** D-013.
+- **How the team applies it:** every new thread must use the built-in Orb provider, for single assignments as well as lasting roles. This is the Space's reading, given on 27 Dec 2026. Joff was not asked about single assignments or Orb providers. The master prompt also says to start threads only in the environment he selects (§8).
+- **Discipline:** project management. **Affects:** [Agent Registry](agent-registry.md#how-new-work-starts), [Onboarding](onboarding.md). **Related:** D-013.
 
 ### D-020: Set the Space's Thread Model to Account Default
 
@@ -91,9 +93,9 @@ These instructions apply now, although §2 does not list them as confirmed direc
 
 - **Status:** `APPROVED` by Joff, 27 Dec 2026, 03:25, in the [Stage 1 thread](https://ampcode.com/threads/T-01a2b53d-8e49-776b-93a2-334ac128904d).
 - **His words:** "Save it staright to main, I will tell you later if pull requests is needed at a certain stage of the develoment."
-- **Rationale:** he gave none for this sentence. The same message goes on to say he wants to "kick start the autodev", which he has not defined. His later message about working without check-ins is [D-032](#d-032-let-the-threads-work-on-their-own-for-now).
+- **Rationale:** he gave none for this sentence. The same message goes on to say he wants to "kick start the autodev", which he has not defined. His later message asking for the threads to work on their own is [D-032](#d-032-let-the-threads-work-on-their-own-for-now).
 - **Alternative considered:** pull requests that Joff merges, which Stage 1 recommended.
-- **Discipline:** project management. **Affects:** `AGENTS.md`, roadmap. **Related:** D-010, D-016.
+- **Discipline:** project management. **Affects:** `AGENTS.md`, roadmap. **Related:** D-010, D-016, D-032.
 - **Limits:** a push publishes a document and does not approve the proposals in it. The rule that only the Project Manager pushes reviewed work is the Space's working arrangement, not Joff's decision. [The Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4) set it for Stage 2, and on 27 Dec 2026 extended it to Stage 3 and then to pre-production work through Stages 4 and 5 ([Q-025](open-questions.md#closed)). Who pushes after Stage 5 is not settled. None of this authorizes production.
 
 ### D-023: Keep an Assets Generator thread
@@ -102,21 +104,41 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **His words:** "Ok let's make this thread the Assets Generator". A minute earlier, in the same thread: "Use gpt astra"
 - **Rationale and alternatives:** none recorded.
 - **Discipline:** art. **Affects:** [Agent Registry](agent-registry.md). **Related:** D-014.
-- **Limits:** he did not define the thread's scope or comment on its image. Whether it takes the Art Director and Asset Creator role is [Q-002](open-questions.md#for-joff-before-specific-work-starts).
+- **Limits:** he did not define the thread's scope. He first commented on its image on 27 Dec 2026 ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)). Whether it takes the Art Director and Asset Creator role is [Q-002](open-questions.md#for-joff-before-specific-work-starts).
 
 ### D-032: Let the threads work on their own for now
 
 - **Status:** `APPROVED` by Joff, 27 Dec 2026, 05:11, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
 - **His words:** "Can you ahve the threads work on their own for now"
-- **How the team applies it:** the threads carry on through pre-production without routine check-ins, and stop when the independently reviewed Stage 5 proposal is ready for Joff. This is the Space's reading. Joff did not name a stage or an end point. The Space told him this reading in the same minute, and he had not replied when the Steward checked.
+- **How the team applies it:** the threads carry on through pre-production without routine check-ins, and stop when the independently reviewed Stage 5 proposal is ready for Joff. This is the Space's reading. Joff did not name a stage or an end point. The Space told him this reading in the same minute.
+- **His follow-up, 05:39:** "Ok I'll step out for now, have project manager work and the threads, and send updates accordingly, I haven't seen any dev work yet so let me know as well later". This repeats the instruction and asks for updates, including on development. It names no end point, answers no open question and does not approve development.
 - **Rationale:** he gave none.
 - **Alternative considered:** checking in with him after each stage. The [Stage 1 thread](https://ampcode.com/threads/T-01a2b53d-8e49-776b-93a2-334ac128904d) had offered him both choices at 03:27 (Q-001).
 - **Discipline:** project management. **Affects:** Open Questions, roadmap. **Related:** D-010, D-011, D-012, D-013, D-022.
-- **Limits:** "for now" means he can change this at any time. It removes routine check-ins only. Independent reviews continue, and Joff still makes every major decision. It does not authorize concept images (Q-003), a gameplay test or other prototype (Q-004), implementation or production. It does not answer [Q-026](open-questions.md#q-026-should-the-guide-recognize-joffs-direct-approval-of-an-agent-thread). Unsettled choices stay `PROPOSED` or `OPEN`, and a blocker that only Joff can clear still goes to him.
+- **Limits:** "for now" means he can change this at any time. It removes routine check-ins only. Independent reviews continue, and Joff still makes every major decision. It does not authorize concept images (Q-003), a gameplay test or other prototype (Q-004), changes to settings, model substitutions, implementation or production. It does not answer [Q-026](open-questions.md#q-026-should-the-guide-recognize-joffs-direct-approval-of-an-agent-thread). Unsettled choices stay `PROPOSED` or `OPEN`, and a blocker that only Joff can clear still goes to him.
+
+### D-033: Make the repository public
+
+- **Status:** `APPROVED` by Joff, 27 Dec 2026, 05:31, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4). He made the change himself.
+- **His words:** "I have made the repo public so we can have unlimited CI checks"
+- **Rationale:** unlimited CI checks. The repository has no CI workflow yet.
+- **Alternatives considered:** none recorded.
+- **How the team applies it:** every push is public, including commit messages. Keep private attachment links, personal details, credentials and tester names out of both. This is the Project Manager's working rule, not Joff's words. Older commits keep what they already contained.
+- **Discipline:** project management. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md). **Related:** D-016, D-022.
+- **Limits:** he did not mention the license, which is [Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work). His words do not approve adding a CI workflow or any code.
+
+### D-035: Put art and asset design first
+
+- **Status:** `APPROVED` by Joff, 27 Dec 2026, 05:52, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
+- **His words:** "Design of assets and all images and art is our top most priority"
+- **How the team applies it:** visual quality and consistency come first across the team, the roadmap and the proposal, and other pre-production work continues in parallel. This is the Space's reading. Joff did not say what should wait for art, or for how long.
+- **Rationale and alternatives:** none recorded.
+- **Discipline:** project management, art. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md), [Roadmap](roadmap.md). **Related:** D-007, D-008, D-010, D-032, D-034.
+- **Limits:** this sets a priority. It does not approve a style or image, or authorize making or publishing assets, spending or production. It does not answer [Q-002](open-questions.md#for-joff-before-specific-work-starts), [Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images), [Q-014](open-questions.md#for-joff-after-stage-4-research) or [Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work), and [D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds) stays `PROPOSED`. Reviews and cultural checks still apply. Joff did not say that art outranks the search when the two conflict, and finding hidden objects is still the primary mechanic (D-003).
 
 ## Proposed: not approved
 
-Do not build on these as if they were settled. For each one, the status is `PROPOSED`, the date is 27 Dec 2026, and Joff is the approver but has not approved it. D-024 to D-030 come from the master prompt, and D-031 comes from the Project Manager.
+Do not build on these as if they were settled. For each one, the status is `PROPOSED`, the date is 27 Dec 2026, and Joff is the approver but has not approved it. D-024 to D-030 come from the master prompt, and D-031 comes from the Project Manager. D-034, below the table, records a condition Joff set.
 
 | ID | Proposal | Rationale | Alternatives | Discipline | Affected documents | Related |
 |---|---|---|---|---|---|---|
@@ -128,6 +150,19 @@ Do not build on these as if they were settled. For each one, the status is `PROP
 | D-029 | Organize the repository as sketched in §22. | A suggested structure. The Technical Architect, Project Manager and Steward should propose the final one. | None recorded | Documentation | `AGENTS.md` | D-016 |
 | D-030 | Use a rain-soaked provincial road in 1998 as the test scene for art direction and visual consistency (§17). | It tests whether a place stays the same across viewpoints. The prompt says it is not canon. | None recorded | Art | Pre-production plan; later art documents | D-007, D-028 |
 | D-031 | Follow the [Roadmap](roadmap.md) for the content, scope and budget of the steps after Stage 5, and for the order of Joff's decisions. | Each decision is placed after the ones it depends on. | None recorded | Project management | Roadmap | D-010, D-013 |
+
+### D-034: Use the forest image as the visual reference, if consistency holds
+
+- **Status:** `PROPOSED`. Joff gave conditional support on 27 Dec 2026, 05:38, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4). It becomes a decision only when the condition is shown to be met and he confirms it.
+- **His words:** "If we can keep the consistency of the world and the assets with this image Im ok with it"
+- **The image:** a trail of glowing footprints through a tropical forest at dusk. The [Assets Generator](https://ampcode.com/threads/T-01a29cad-af64-748e-9d22-fb9e0b27360b) thread made it with Painter on 22 Dec 2026, and Painter did not report which image model it used. View it in that thread. The attachment is private, so do not copy or link it here.
+- **What he was shown:** about two minutes earlier, the Space had posted the image, called it not approved, and said a reviewer had found extra toes in two footprints.
+- **Condition:** the team must demonstrate that the world and the assets stay consistent with this image. Joff did not say how. The Space's reading is a side-by-side test of the same place and props across camera angles, lighting and cutscenes, with hidden objects still easy to see.
+- **Known defect:** the [visual review](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) returned `REVISE`, because two footprints in the middle of the trail show six toe marks, while the other readable ones show five. New work should correct this and not copy it.
+- **Rationale:** he gave none.
+- **Alternatives:** the Art Director is comparing two written directions, painted light, and ink with flat tone. That draft is still in review.
+- **Discipline:** art. **Affects:** the [consistency strategy](../art/consistency-strategy.md); later art documents. **Related:** D-007, D-023, D-030.
+- **Limits:** this does not approve the image for production, choose the art style ([Q-014](open-questions.md#for-joff-after-stage-4-research)) or authorize image generation ([Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)). It makes nothing in the picture story canon, including the forest, the footprints and their glow.
 
 ## Rejected and superseded
 
