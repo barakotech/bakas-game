@@ -1,0 +1,118 @@
+# BAKAS Roadmap
+
+**Owner:** Project Manager. **Current phase:** pre-production, Stage 2. **Production is not approved.**
+
+This roadmap orders the work from project setup to a decision on full production. It says what each stage needs, who reviews it, and what only Joff, the project owner, can approve.
+
+Stages 1 to 5 follow section 24 of the [BAKAS Master Prompt v2.0](master-prompt.md), which Joff told the team to follow. The approval gates after Stage 5 come from sections 23, 26 and 28 of that prompt. The content, scope and budget of those later steps are **PROPOSED**. There are no calendar dates because Joff has not approved a production schedule.
+
+This file tracks sequence, status and risks. The [Decision Register](decision-register.md) is the authority on what is approved, and [Open Questions](open-questions.md) holds what is not yet settled.
+
+## Milestones
+
+| Milestone | Status | Exit condition |
+|---|---|---|
+| Stage 1: Environment and capability check | Passed 27 Dec 2026 | Joff chose the Orb; repository, models and orchestration checked |
+| Stage 2: Management and documentation | In progress | `AGENTS.md`, initial planning documents, Decision Register, Open Questions, Agent Registry, Skill Registry and this roadmap are independently reviewed and verified on `main` |
+| Stage 3: Agents and skills | Not started | Initial agent definitions and the 29 listed skills are on `main`; a newly started agent has discovered and used them; delegation and reporting procedures and actual model assignments are documented |
+| Stage 4: Research and creative planning | Not started | Every topic in section 25 has sourced findings or a proposal from a named contributor, and each has passed independent review; this includes technical, interface, accessibility, audio and QA specialists |
+| Stage 5: Consolidated pre-production proposal | Not started | One proposal covers the 25 topics in section 25, passes independent review and reaches Joff |
+| Owner decision on foundations | Not started | Joff has approved the foundations, which are decisions 1 to 5 [below](#decisions-needed-from-joff-in-order), and the Decision Register records it; rejected items are revised and returned |
+| Detailed vertical-slice plan | Not started | Joff approves scope, budget, schedule and acceptance criteria for one polished playable slice |
+| Vertical-slice build | Not authorized | Joff authorizes the start; the finished slice then passes its acceptance gate |
+| Full production | Not authorized | Requires a validated slice and separate approval from Joff |
+
+The Space, a coordinating agent, starts role threads and advances stages. Moving to a new stage is not Joff's approval of any proposal. The Project Manager coordinates work between the threads, reports when an exit condition is met, and reactivates the Canon and Documentation Steward when a decision needs recording.
+
+Stage 5 proposes an outline slice and MVP scope. The detailed slice plan follows Joff's approval of the foundations.
+
+## Dependencies
+
+Work in the first column cannot be **approved** until the items in the second column are settled. Stages 4 and 5 can draft options earlier, using assumptions labelled PROPOSED. The first two rows are stricter: that work cannot **start** until its dependency is met.
+
+| Work | Depends on | Why |
+|---|---|---|
+| Agent definitions and skills | Stage 2 documents on `main` | Other Orbs see only pushed work, and skills must point to authoritative documents |
+| Stage 4 threads | Agent definitions and skills validated | Specialists need the same rules and approval limits |
+| Setting and period | Folklore, cultural and historical research | The choice needs reliable references for the place and years |
+| Supernatural rules | Folklore research; setting and period | Traditions differ by region, and a rule set for one case binds later cases |
+| Protagonist and recurring characters | Setting and period | Time and place shape clothing, work, technology and language |
+| Case stories | Supernatural rules; protagonist; folklore research | Each case must follow the same rules and suit the person investigating |
+| Hidden-object rules and case length | Game research; target audience; target platforms; launch languages | Player age, screen size and touch input affect difficulty and object size, and language affects object names |
+| Art direction | Setting and period; hidden-object visibility needs | Each option must show believable places and readable objects |
+| Cutscene format | Art direction; production-cost comparison | The format sets how many illustrations each case needs |
+| Art Bible | Art direction | The master prompt bars an official style without Joff's approval |
+| Character and creature reference sheets | Art Bible; approved characters and supernatural rules | A sheet fixes details that stories and later images must follow |
+| Interface direction | Target platforms, audience and art direction | Input method, screen size and visual style come from these |
+| Audio direction | Setting and cutscene format | Place and period shape the ambience; the format sets voice and music needs |
+| Engine and architecture | Target platforms, scene needs and cutscene format | The engine must serve these needs, so it is not chosen first |
+| Detailed vertical-slice plan | Decisions 1 to 5 | A slice built on open questions would have to be rebuilt |
+
+A key chain runs from folklore and period research to setting, art direction, the Art Bible and then slice assets. Stage 4 should therefore start with setting research (PROPOSED).
+
+## Review gates
+
+A deliverable's creator cannot be its only reviewer. A failed review produces written findings, a revision and a second review. Agreement between agents does not count as Joff's approval.
+
+The master prompt does not name reviewers for the Stage 2 documents, agents and skills, technical options or the consolidated proposal, or give the Accessibility Specialist a place in the interface and audio gate. Those assignments are the Project Manager's proposal.
+
+| Gate | Reviewer | What passes | Joff's approval |
+|---|---|---|---|
+| Stage 2 documents | Project Manager for the other leads' work; a separate agent for the roadmap | Matches the master prompt, separates proposals from decisions, has no contradictions or broken links | Not needed to save to `main`; proposals stay unapproved |
+| Agents and skills | An agent that did not write them | Fields required by sections 10.3 and 11 are present, and discovery works in a new thread | Not needed for the listed set; additions follow section 10.4 |
+| Folklore, culture and history | Cultural Authenticity Reviewer and Historical Accuracy Reviewer | Claims have checkable sources, regional conflicts are shown, fiction is labelled | Needed before a fictional version becomes canon |
+| Story, cases and cutscenes | Mystery and Puzzle Expert; Creative Quality Director; blind reader where practical | The story is original, clues support the ending, and a continuity review finds no contradictions | Needed for canon |
+| Gameplay | Game Design Expert; Creative Quality Director | Supports the hidden-object core, with player risks and playtests named | Needed for major rules |
+| Art direction | Visual Consistency Reviewer, Cultural Authenticity Reviewer and Creative Quality Director, using the actual images | Options are original, consistent, culturally believable and playable | Needed to select a style |
+| Interface and audio direction | Creative Quality Director; Accessibility Specialist | Readable, usable and consistent with the art direction and setting | Needed for the overall direction |
+| Technical options | Software Engineer, reviewing the Technical Architect's proposal | Tradeoffs, evidence and feasibility are stated | Needed for engine, platform and architecture |
+| Consolidated proposal | Game Design Expert and Creative Quality Director | All 25 topics covered, with evidence, risks and clear choices | Needed for every foundational decision |
+| Start of implementation | Project Manager checks that foundations and slice plan are approved and recorded | Scope and acceptance criteria are complete; the Art Bible and the reference sheets the slice needs are approved | Explicit approval always needed |
+| Vertical-slice acceptance | Code Reviewer, QA and Playtesting, and Creative Quality Director | Section 26 goals met, with human playtest evidence (PROPOSED) | Needed before full production |
+
+### Saving to `main`
+
+Joff said on 27 December 2026: "Save it staright to main, I will tell you later if pull requests is needed at a certain stage of the develoment. I need to kick start the autodev in the beginning until we get to a certain good progress".
+
+Documents therefore go straight to `main`, and the team reviews them first as a working rule. Joff has not defined "autodev" or "good progress", so neither counts as approval to start implementation. A push to `main` publishes a document; **it does not turn a proposal inside it into an approved decision**.
+
+## Risks
+
+Likelihood and impact are the Project Manager's judgment, not measurements. The Project Manager holds each risk until its owner is active.
+
+| ID | Risk | Likelihood | Impact | Response | Owner |
+|---|---|---|---|---|---|
+| R-01 | A proposal is read as approved because it is on `main` | High | High | Label status in every document; check it at each gate | Canon and Documentation Steward |
+| R-02 | Folklore is flattened, stereotyped or wrongly sourced | Medium | High | Record region and source; use the culture and history gate; propose human cultural readers before canon is approved | Folklore Researcher |
+| R-03 | Characters and places drift between generated images, and cutscenes may need more art than levels: an untested estimate is 42 to 79 stills per proposed 6-level case if every shot is new | High | High | Limit and reuse illustrations; seek approval to run the section 17 consistency test, then report the result in Stage 5 | Art Director |
+| R-04 | Images cannot be reproduced exactly because the current image tool exposes no seed | High | Medium | Keep every other record section 16.1 requires, plus the original output files | Art Director |
+| R-05 | No built-in music or sound generator was found in Stage 1 | High | Medium | Limit early work to audio direction; compare licensed, commissioned and generated sources | Audio and Sound Designer |
+| R-06 | Scope grows beyond a hidden-object game | Medium | High | Check additions against the pillars and send scope changes to Joff | Project Manager |
+| R-07 | Agent reviews miss what real players would notice | High | High | Plan human playtests before the slice is accepted | QA and Playtesting |
+| R-08 | Direct pushes to `main` spread mistakes to every later thread | Medium | Medium | Review first; one thread pushes Stage 2 work; revert bad commits without rewriting history; name who pushes before Stage 3 starts | Project Manager |
+| R-09 | Work left in an Orb is lost or invisible to other threads | Medium | High | Import finished work and push it promptly; an unpinned Orb is deleted after 7 idle days | Project Manager |
+| R-10 | Too many open choices reach Joff at once | Medium | Medium | Bring a few options with a recommendation, in dependency order | Project Manager |
+| R-11 | Running many threads costs more than expected | Medium | Medium | Recommend threads only when work is ready; report Orb and image costs at each stage | Project Manager |
+| R-12 | The game resembles an existing title, uses assets with unclear rights, or looks like generic AI art | Medium | High | Record provenance for every asset, bar proprietary assets, and check originality at creative gates | Creative Quality Director |
+
+## Decisions needed from Joff, in order
+
+None of these blocks Stage 2. Stage 5 should bring evidence and a recommendation for each one. The order is **PROPOSED**, and the [pre-production plan](../planning/pre-production-plan.md) gives the options.
+
+We propose asking Joff for two smaller permissions earlier. **Neither is authorized yet.**
+
+- During Stage 4: a limited set of concept images at a fixed cost, including the section 17 consistency test, so that Joff can compare art directions.
+- Before the detailed slice plan: a small throwaway gameplay test with simple art, to judge hints, object size and evidence finding. It is a prototype under section 9.11, not the start of implementation: its code is not reused, and it does not choose an engine. Run it before decision 3 where possible; otherwise its results can reopen that decision.
+
+The main decisions follow in this order:
+
+1. Setting and time period, target audience, age rating, target platforms and launch languages.
+2. Supernatural rules and protagonist.
+3. Hidden-object rules and case length.
+4. Art direction, then cutscene format.
+5. Interface direction, audio direction, engine and architecture.
+6. The slice's case, vertical-slice and MVP scope, budget and production schedule, then monetization and distribution.
+
+## Keeping this current
+
+The Project Manager updates this file when a stage passes its exit condition, a dependency changes or a risk appears. A change to approved direction is recorded in the Decision Register first, then reflected here.

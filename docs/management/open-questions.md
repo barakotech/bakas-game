@@ -1,0 +1,72 @@
+# BAKAS Open Questions
+
+**Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
+
+One question needs Joff now: how far the team may run without checking in. Three smaller ones need him before specific work starts. The rest wait for evidence, which Stage 5 should bring him with a recommendation for each.
+
+**Nothing on this page is decided or authorized.** Leans come from the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff), which gives the options and what could change each lean. Every lean is `PROPOSED`, and no outside research supports it yet.
+
+## For Joff now
+
+### Q-001: How far may the team run without checking in?
+
+On 27 Dec 2026 at 03:25 UTC, Joff wrote in the [Stage 1 thread](https://ampcode.com/threads/T-01a2b53d-8e49-776b-93a2-334ac128904d): "I need to kick start the autodev in the beginning until we get to a certain good progress".
+
+He has not said what "autodev" covers or what counts as good progress. The same thread then asked him: "Should the team keep going by itself until that proposal is ready, or check with you after each stage?" The Steward found no answer when it checked that thread and the Space on 27 Dec.
+
+- **Recommendation from Stage 1:** run Stages 2 to 5 without stopping, then stop for his decisions on the pre-production proposal.
+- **Until he answers:** the Space decides when each stage starts. **His message does not approve prototypes, implementation or production** (D-010).
+- **Blocks:** nothing in Stage 2.
+
+## For Joff before specific work starts
+
+| ID | Question | What we know | Needed before |
+|---|---|---|---|
+| Q-002 | Should the existing [Assets Generator](https://ampcode.com/threads/T-01a29cad-af64-748e-9d22-fb9e0b27360b) thread take the Art Director and Asset Creator role? | It already runs on that role's model and effort, and Stage 1 recommends reusing it. Joff named the thread but did not define its scope (D-023). | The Stage 4 art role starts |
+| Q-003 | May the team make a limited set of concept images at a fixed cost during Stage 4, including the §17 consistency test? | He cannot compare art directions without images, and §17 calls for "an approved consistency test". The number and cost limit are not set yet. | The consistency test (§17). As a team safeguard, also any other BAKAS concept image |
+| Q-004 | May the team build a small throwaway gameplay test with simple art? | It would judge hints, object size and evidence finding. Its code would not be reused, and it would not choose an engine. Paper tests need no permission. | The detailed slice plan, and Q-012 where possible |
+
+## For Joff after Stage 4 research
+
+The groups follow the order proposed in the [Roadmap](roadmap.md#decisions-needed-from-joff-in-order). The master prompt lists most of these as not finalized (§2). It does not mention launch languages, and it covers interface direction only in §19 and §25.
+
+| ID | Question | Current lean (`PROPOSED`) | Affects |
+|---|---|---|---|
+| | **First: who, where and on what screen** | | |
+| Q-005 | When is the game set, and in which places? | Late 1990s to early 2000s (D-028). No region is proposed. | Story, art, objects, audio |
+| Q-006 | Who is the target audience? | Filipino players first, hidden-object players elsewhere second | Difficulty, language, platforms |
+| Q-007 | What is the age rating? | Teen | Case selection, horror level |
+| Q-008 | Which platforms come first? | Phones and tablets, designed for touch | Object size, interface, engine |
+| Q-009 | Which languages will the text and voices use at launch? | Filipino and English | Object names, dialogue, interface, voice |
+| | **Second: the story foundation** | | |
+| Q-010 | What are the supernatural rules? | None. A rule set for one case binds later ones, and traditions differ by region. | Every case, creature design |
+| Q-011 | Who is the protagonist, and what drives them? | None. The plan lists four starting types. | Story, cutscenes |
+| | **Third: how it plays** | | |
+| Q-012 | What are the exact rules for finding objects, hints, difficulty and scoring? | An object list, then one story-critical "trace", with unlimited recharging hints (D-024, D-025) | Game design document, interface |
+| Q-013 | How long is a case, and how many levels does it have? | 45 to 65 minutes in 6 levels | Slice, MVP, schedule |
+| | **Fourth: how it looks and tells the story** | | |
+| Q-014 | What is the art style? | None. Assets Generator calls its [footprints image](https://ampcode.com/user-content/attachments/3d275b3de5cfe7a3a13834bf2010ed0b4a649a99c01975bfd21d1066c6b043e9-file.png) its starting reference, but Joff never commented on it. | Art Bible and every visual asset |
+| Q-015 | How are cutscenes presented? | A mix of stills, motion comics and dialogue, with a limit on new images (D-026) | Art volume, engine |
+| | **Fifth: how it is built, heard and used** | | |
+| Q-016 | What is the interface direction? | None. It follows the art direction. | UI Design System |
+| Q-017 | What is the audio direction, and where will music, sound and voices come from? | None. Stage 1 found no built-in music or sound generator. | Audio Bible, budget |
+| Q-018 | Which engine and architecture should we use? | None. The master prompt warns against choosing early (§9.10). | All engineering |
+| | **Sixth: how much to make, and how to release it** | | |
+| Q-019 | What are the scope, first case, budget and schedule for the slice and the MVP? | Slice: one level and two cutscenes from Huling Biyahe. MVP: one complete 6-level case. No budget or schedule. | All later work |
+| Q-020 | How will the game earn money and be distributed? | None, but do not design energy limits or paid hints. | Scope, platforms |
+
+## For the team, before or during Stage 3
+
+These do not need Joff unless the answer would change one of his model assignments or a tool turns out to be unavailable.
+
+| ID | Question | What we know | Who settles it |
+|---|---|---|---|
+| Q-021 | Which model and effort should the eight reusable agents without a clear assignment use? | The master prompt assigns models by type of work, and these eight fit more than one type or none. The [Agent Registry](agent-registry.md#reusable-agents) has suggestions. | Project Manager |
+| Q-022 | Can GPT-6.3 Astra at High effort inspect images well enough to be the Visual Consistency Reviewer? | High effort is offered. Stage 1 did not test image inspection, and the prompt makes this assignment conditional on it (§10.2). | Project Manager, with a test on real images |
+| Q-023 | Do project agents, skills and `AGENTS.md` load in a new thread the way Amp's documentation says? | Known from documentation only. | Project Manager, with a new thread after the files are on `main` |
+| Q-024 | What is the final repository structure? | §22 suggests one (D-029), and Stage 2 uses only its `docs/` folders. The Technical Architect should help propose it and has not started. | Technical Architect, Project Manager, Steward |
+| Q-025 | Who pushes to `main` after Stage 2? | The Space made the Project Manager the only one who pushes in Stage 2. The roadmap says to name who pushes before Stage 3 starts. | The Space and Project Manager |
+
+## Closing a question
+
+Record the answer in the Decision Register first. Then move the question to a "Closed" section here with the decision ID and date. Question IDs are never reused.

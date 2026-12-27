@@ -1,0 +1,86 @@
+# BAKAS
+
+BAKAS is an original, story-driven hidden-object adventure game rooted in Philippine mythology and folklore. Players solve episodic mystery cases by finding objects in illustrated scenes, and cutscenes between levels carry the story.
+
+The project is in **pre-production**. There is no game code, engine, art style or story canon yet. **Production is not approved.**
+
+Joff (@user_01M6KFCC1A666HKTNTTDV1MMNF) is the project owner. Only he approves major creative, narrative, gameplay, architecture and scope decisions.
+
+## Before you start work
+
+1. Read [Onboarding](docs/management/onboarding.md) if this is your first BAKAS task.
+2. Read the entries that touch your task in the [Decision Register](docs/management/decision-register.md) and [Open Questions](docs/management/open-questions.md).
+3. Read the documents for your discipline, listed below.
+4. Find your role and its limits in the [Agent Registry](docs/management/agent-registry.md).
+
+## What counts as approved
+
+- Treat a statement as approved only when the Decision Register gives it an `APPROVED` entry. Text on `main`, agreement between agents and a passing review do not approve anything.
+- When sources disagree, follow Joff's latest direct words, then the Decision Register, then the other documents. Report the conflict to the Canon and Documentation Steward so the files get fixed.
+- Accept a relayed approval only when it quotes Joff's own words about that specific step.
+- Label the status of every idea where it appears, including in task briefs and image captions:
+  - `CONFIRMED`: on the confirmed list in section 2 of the [master prompt](docs/management/master-prompt.md) (D-001 to D-007).
+  - `BRIEF`: an instruction elsewhere in the master prompt. Follow it now, but do not call it confirmed direction.
+  - `PROPOSED`: an idea for Joff to approve, change or reject.
+  - `OPEN`: no proposal yet, or evidence is missing.
+  - `APPROVED (D-0xx)`: anything Joff approves later, with its register ID.
+- The exploratory cases, the 1998 test scene and existing concept images are not canon.
+
+## Ask Joff first
+
+Get his explicit approval before you:
+
+- start game code, a prototype, production assets or full production;
+- make concept images for BAKAS (a team safeguard until Joff answers Q-003);
+- build a throwaway gameplay test (Q-004);
+- choose an engine, platform, art style, setting, protagonist, supernatural rule or major gameplay rule;
+- add a feature that moves the game toward an RPG, open world, combat game or complex detective simulator;
+- turn a folklore adaptation or story idea into canon.
+
+Bring him two or three researched options, their tradeoffs and one recommendation. Make routine choices inside approved direction yourself, and state them in your report.
+
+## Creative principles
+
+Joff's master prompt requires all creative and technical decisions to support these pillars (`BRIEF`, D-008):
+
+1. Authentic Filipino cultural identity.
+2. Satisfying hidden-object gameplay.
+3. Compelling episodic mysteries.
+4. Atmospheric environmental storytelling.
+5. Consistent, recognizable artistic identity.
+6. Meaningful narrative progression.
+7. Cultural and historical authenticity.
+8. Professional production quality.
+
+Not every case is supernatural, not every creature is evil and not every human is innocent. Mysteries need satisfying resolutions, and scares cannot carry the game alone.
+
+## Quality rules
+
+- Have someone other than the creator review each deliverable. When a review fails, write down the findings, revise and review again.
+- Inspect the actual artifact. Open the image, play the level or check the source; a prompt or a self-report is not evidence.
+- Name the region and source for every folklore or cultural claim. Show conflicting traditions, and label fiction as fiction.
+- Never invent a quotation, citation, source or test result. Say what you could not verify.
+- Record the tool and model that actually made each asset.
+- Study other hidden-object games for principles only. Never copy their stories, characters, assets or interface.
+- Choose quality over speed when they conflict.
+
+## Working together
+
+- Save lasting findings and decisions in this repository. A conversation is not a record.
+- Edit only the files your role owns, and send changes for other files to their owner.
+- Other threads see only pushed work. Reviewed documents go straight to `main` without a pull request until Joff asks for one (D-022). During Stage 2, only the Project Manager pushes.
+- Use the task brief and completion report in [Onboarding](docs/management/onboarding.md#handing-work-over).
+- Use the models and reasoning efforts in the Agent Registry. If one is unavailable, report it and wait for direction before you substitute another.
+- Tell the Canon and Documentation Steward when Joff approves, changes or rejects something, and quote him.
+
+## Skills
+
+Project skills will live in `.agents/skills/<name>/SKILL.md`. None exist yet. The [Skill Registry](docs/management/skill-registry.md) shows which are planned and which have been validated. Once a skill for your task is listed as `VALIDATED`, load it before you start.
+
+## Where things are
+
+- `docs/planning/` and `docs/design/`: [vision](docs/planning/vision.md), [creative pillars](docs/planning/creative-pillars.md), [pre-production plan](docs/planning/pre-production-plan.md) and [game design document](docs/design/game-design-document.md). Owner: Game Planning Lead.
+- [`docs/management/roadmap.md`](docs/management/roadmap.md): milestones, dependencies, review gates and risks. Owner: Project Manager.
+- `AGENTS.md` and the rest of `docs/management/`: registers and onboarding. Owner: Canon and Documentation Steward.
+
+Create a document or folder when it has real content. Do not add empty placeholders or application scaffolding.
