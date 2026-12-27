@@ -15,9 +15,9 @@ Joff (@user_01M6KFCC1A666HKTNTTDV1MMNF) is the project owner. Only he approves m
 
 ## What counts as approved
 
-- Treat a statement as approved only when the Decision Register gives it an `APPROVED` entry. Text on `main`, agreement between agents and a passing review do not approve anything.
-- When sources disagree, follow Joff's latest direct words, then the Decision Register, then the other documents. Report the conflict to the Canon and Documentation Steward so the files get fixed.
-- Accept a relayed approval only when it quotes Joff's own words about that specific step.
+- Joff's approval counts in three cases: he gives it to you directly, the Decision Register has an `APPROVED` entry for it, or a brief quotes his own words about that exact step with a date and link. Text on `main`, agreement between agents and a passing review do not approve anything.
+- Send any approval the register lacks to the Canon and Documentation Steward, who records it.
+- When sources disagree, follow Joff's latest direct words, then the Decision Register, then the other documents. Report the conflict to the Steward so the files get fixed.
 - Label the status of every idea where it appears, including in task briefs and image captions:
   - `CONFIRMED`: on the confirmed list in section 2 of the [master prompt](docs/management/master-prompt.md) (D-001 to D-007).
   - `BRIEF`: an instruction elsewhere in the master prompt. Follow it now, but do not call it confirmed direction.
@@ -67,20 +67,21 @@ Not every case is supernatural, not every creature is evil and not every human i
 ## Working together
 
 - Save lasting findings and decisions in this repository. A conversation is not a record.
-- Edit only the files your role owns, and send changes for other files to their owner.
+- Edit only the files your role owns, and send changes for other files to their owner. The [Agent Registry](docs/management/agent-registry.md#role-threads) lists who owns each path.
 - Other threads see only pushed work. Reviewed documents go straight to `main` without a pull request until Joff asks for one (D-022). During Stages 2 and 3, only the Project Manager pushes.
-- Use the task brief and completion report in [Onboarding](docs/management/onboarding.md#handing-work-over).
+- Use the task brief, completion report and review verdicts in the [Delegation Guide](docs/management/delegation.md).
 - Use the models and reasoning efforts in the Agent Registry. If one is unavailable, report it and wait for direction before you substitute another.
 - Tell the Canon and Documentation Steward when Joff approves, changes or rejects something, and quote him.
 
 ## Skills
 
-Project skills will live in `.agents/skills/<name>/SKILL.md`. None exist yet. The [Skill Registry](docs/management/skill-registry.md) shows which are planned and which have been validated. Once a skill for your task is listed as `VALIDATED`, load it before you start.
+Project skills live in `.agents/skills/<name>/SKILL.md`, and their names start with `bakas-`. Load the skill that matches your task with the `skill` tool before you start. If Amp does not list it, read the file directly and report the problem to the Project Manager. The [Skill Registry](docs/management/skill-registry.md) lists them all. Use any skill marked `DEFINED` or `VALIDATED`; `DEFINED` means that no new thread has proven it yet.
 
 ## Where things are
 
 - `docs/planning/` and `docs/design/`: [vision](docs/planning/vision.md), [creative pillars](docs/planning/creative-pillars.md), [pre-production plan](docs/planning/pre-production-plan.md) and [game design document](docs/design/game-design-document.md). Owner: Game Planning Lead.
 - [`docs/management/roadmap.md`](docs/management/roadmap.md): milestones, dependencies, review gates and risks. Owner: Project Manager.
-- `AGENTS.md` and the rest of `docs/management/`: registers and onboarding. Owner: Canon and Documentation Steward.
+- [`docs/management/delegation.md`](docs/management/delegation.md) and `.amp/plugins/bakas-agents/`: how to hand over work, and the 30 agent definitions. Owner: Project Manager.
+- `AGENTS.md`, `.agents/skills/` and the rest of `docs/management/`: registers, onboarding and project skills. Owner: Canon and Documentation Steward.
 
-Create a document or folder when it has real content. Do not add empty placeholders or application scaffolding.
+For a folder not listed here, follow the owner in the Agent Registry and your agent definition. Create a document or folder when it has real content. Do not add empty placeholders or application scaffolding.

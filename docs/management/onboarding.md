@@ -4,7 +4,7 @@
 
 BAKAS is still being planned. Your work now is to research, propose, review or document. **Nobody may start game code, prototypes or production assets until Joff approves it.**
 
-This page is for an agent or person joining the project, or returning after a break. It covers what to read, how to tell a fact from a proposal, how to hand work over and what the tools can do.
+This page is for an agent or person joining the project, or returning after a break. It covers what to read, how to tell a fact from a proposal, how to ask for a decision and what the tools can do.
 
 ## Read these first
 
@@ -14,6 +14,7 @@ This page is for an agent or person joining the project, or returning after a br
 4. [Roadmap](roadmap.md): the current stage, what depends on what, and known risks.
 5. [Project vision](../planning/vision.md), then the [game design document](../design/game-design-document.md) or [pre-production plan](../planning/pre-production-plan.md) if your task touches them.
 6. Your row in the [Agent Registry](agent-registry.md), then your section of §9 in the [master prompt](master-prompt.md).
+7. The project skill for your task, from the [Skill Registry](skill-registry.md).
 
 If you are returning, run `git pull` and read what changed in the registers since your last visit.
 
@@ -27,25 +28,20 @@ Look the statement up in the Decision Register before you rely on it. The exampl
 | "Not every creature is evil" | `BRIEF`, D-008 | Follow it, but do not list it as confirmed direction |
 | "The game is set in the late 1990s" | `PROPOSED`, D-028 | Research it, or argue for or against it; do not write it as fact |
 | "The art style is glowing and painterly" | `OPEN`, Q-014 | Do not use it as direction |
-| "Another agent says Joff approved it" | A claim | Ask for his exact words and a link to them |
+| "Another agent says Joff approved it" | A claim | Ask for his exact words, with a date and link |
 
 If a task cannot be done without an unapproved answer, state the assumption at the top of your deliverable and label the result `PROPOSED`.
 
 ## Handing work over
 
-**When you give someone a task**, include the description, objective, approved decision IDs, project context, skills, expected deliverable, acceptance criteria, constraints and dependencies.
+The [Delegation Guide](delegation.md) is the only home for these formats:
 
-**When you finish a task**, report the following. Say "none" where nothing applies.
+- [Task brief](delegation.md#task-brief), when you give someone work.
+- [Completion report](delegation.md#completion-report), when you finish work.
+- [Review](delegation.md#review), when you check someone else's work.
+- [Hand over files](delegation.md#hand-over-files), when your files must reach another thread or `main`.
 
-- What you completed, and where the files are.
-- Findings and recommendations.
-- Assumptions, limits and anything you could not verify.
-- How you checked the work, and what still needs an independent review.
-- Decisions still needed, and the next step you recommend.
-
-Put lasting findings in the repository document for your discipline. If none exists yet, propose one to the Steward with its first real content.
-
-**To move files between threads in Stages 2 and 3**, leave them in your Orb, then send the Project Manager their paths and your review notes. The Project Manager downloads, reviews and pushes them. Sending a message or a commit ID does not send the files.
+Put lasting findings in the repository document for your discipline. If none exists yet, create it with its first real content at the path your agent definition gives you, which the [Agent Registry](agent-registry.md#role-threads) also lists.
 
 ## Asking for a decision
 
@@ -53,11 +49,11 @@ Put lasting findings in the repository document for your discipline. If none exi
 2. Bring two or three options with evidence, tradeoffs and one recommendation.
 3. Get an independent review.
 4. Send it to the Project Manager, who takes it to Joff.
-5. When Joff answers, send his exact words and a link to the Steward. The decision becomes official when the register records it.
+5. When Joff answers, send his exact words, the date and a link to the Steward, who records them. You may act on his direct words, or on an exact quote with a date and link. The register entry is what makes the decision canon.
 
 ## What the tools can do
 
-Stage 1 checked Amp on 27 Dec 2026, and Stage 2 confirmed a few more items. "Observed" means a BAKAS thread did it. "Documentation only" means nobody has tried it here.
+Stage 1 checked Amp on 27 Dec 2026, and later stages confirmed a few more items. "Observed" means a BAKAS thread did it. "Documentation only" means nobody has tried it here.
 
 | Capability | Evidence | What to know |
 |---|---|---|
@@ -67,8 +63,10 @@ Stage 1 checked Amp on 27 Dec 2026, and Stage 2 confirmed a few more items. "Obs
 | Copying one file between Orbs | Observed | `download_thread_file` copied five planning drafts between Orbs. |
 | Copying all of a thread's changes | Failed | The Project Manager tried `download_thread_changes` on two threads and got "This thread has no Changes capture." Send file paths instead. |
 | Model and effort for each role | Observed | The three Stage 2 threads run on their assigned model and effort. |
-| Custom agents, project skills and `AGENTS.md` loading | Documentation only | Stage 3 must prove them in a new thread (Q-023). |
-| Image creation | Observed | The Painter tool makes the image, whichever model the thread uses. It exposes no seed, so record the prompt, references and tool. |
+| Project skills in a new thread | Documentation only | Amp listed all 29 in the Orb where they were written, which does not prove a new thread will see them (Q-023). |
+| Custom agents in a new thread | Documentation only | The plugin loads in the Project Manager's Orb, but Amp's model list did not show the agents there (Q-023). |
+| `AGENTS.md` loading by itself | Documentation only | The new-thread check will show it (Q-023). |
+| Image creation | Observed | The Painter tool makes the image, whichever model the thread uses. It exposes no seed, so record the prompt, references and tool. The agent definitions remove this tool until Joff approves image work (Q-003). |
 | Image inspection by Astra at High | Observed in one small test | It found four planted changes in one image pair and reported none in a control pair. Each pair used one camera angle. Matching a character or place across angles and lighting is not tested (Q-022). |
 | Music and sound generation | None found | Treat audio as direction only for now (Q-017). |
 

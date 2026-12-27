@@ -2,7 +2,7 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-This register is the authority on what is approved. If a statement has no `APPROVED` entry here, it is not project canon, even when it appears in a document on `main`.
+This register is the authority on what is approved. A statement with no `APPROVED` entry here is not project canon, even when it appears in a document on `main`. If Joff has approved something that is missing here, send his words, the date and a link to the Steward.
 
 Joff has given the core direction and working instructions in his master prompt, and he has made five choices about how the team works. **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md).
 
