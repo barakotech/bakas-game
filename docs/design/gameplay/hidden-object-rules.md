@@ -1,0 +1,444 @@
+# Hidden-object rules
+
+**Owner:** Gameplay Designer. **Version:** 0.7, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changes the scene checks to match the QA review and clarifies the return control. Joff has not approved it.
+
+**Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas. A larger phone has room for more.
+
+This page gives the exact rules, the requirements every scene must meet and a paper test. It builds on the [Game Design Document](../game-design-document.md) (GDD), which explains the loop, the trace and the hint rule. The [level progression](level-progression.md) covers case length and the level map. Joff decides the rule set ([Q-012](../../management/open-questions.md)).
+
+**Every rule and number here is PROPOSED and untested** unless a line says otherwise. The working assumption is a phone held sideways, because platforms are `OPEN` (Q-008). Two other pages inform this one: [object sizes](../../ui/object-size.md) (RB-03) and [comparable games](../../research/hidden-object-games.md) (RB-02). RB-10 is the accessibility draft.
+
+**The size trial used here** is the low end of RB-03 on a phone: a visible shape at least 5 mm across its short side, and a tap area at least 9 mm square. RB-03 also trials 6 mm shapes and 14 mm areas. Where they, or the choice of phone, change a result, this page says so.
+
+## The choice for Joff
+
+All three options use the same picture, objects and trace, and all three end by explaining the trace. They differ in when the player looks for it, so switching later costs little art.
+
+| | A. List, then trace (recommended) | B. Evidence on the list | C. Trace question from the start |
+|---|---|---|---|
+| What the player does | Finds the list, then answers one question | Finds the list, which includes the evidence | Sees the list and the question together, and works in any order |
+| The search for the evidence | Has a moment of its own, with nothing else left to find | Is one of 11 to 13 similar searches | Competes with the list for attention |
+| Strength | The question gets the player's full attention | Simplest to explain and build | The search has a purpose from the first second |
+| Weakness | One more search when the player may feel finished | The key find feels like any other | An early find leaves only chores |
+| Choose it if | Players remember what the trace showed | Players ignore or dislike the extra step | Players like the question but find it late |
+
+**We recommend A** because only A gives the trace its own final search. C is the strongest alternative: it keeps the question and removes the possible delay. RB-02 found no game or study that compares these options, so this is design reasoning. "Several equal modes", an option in the pre-production plan, is left out because section 4.2 of the [master prompt](../../management/master-prompt.md) wants other mechanics as occasional variations.
+
+## Terms
+
+- **Find:** a listed object or the trace.
+- **Item:** anything in the picture that can react to a tap: a listed object, the trace or a container that opens.
+- **Live item:** an item that can still react. A found object, a found trace and an opened container are **spent**.
+- **Unlisted prop:** anything else in the picture. It never reacts.
+- **Selection area:** the item's visible shape plus a 9 mm square centred on it, as RB-03 defines. The square keeps its size on screen at every zoom.
+- **Chosen entry:** the one unfound list entry that the next hint is for.
+- **Level clock:** drives the hint recharge and pause. It runs in Search and Ask, including while the list or a description is open. It stops for the pause menu, settings, case file, close views and cutscenes, and when the game is in the background.
+
+## Rules
+
+### 1. The level moves through five states
+
+| State | What happens | What ends it |
+|---|---|---|
+| Arrive | One or two lines appear over the picture. Taps on the picture do nothing | The player presses Start |
+| Search | The level clock runs. The trace and every listed object are live, except objects in closed containers. A hint is ready | The last listed object is found |
+| Ask | One sentence replaces the list and asks for the trace. The level clock runs. A hint is ready | The trace is found |
+| Understand | A close view shows the trace with one or two sentences. The level is saved as complete when this opens | The player presses Continue |
+| Done | The trace joins the case file. The cutscene plays | |
+
+If the player already found the trace, Search goes straight to Understand. After the find that ends Search or Ask, the game waits 1 second so the player can see it. During that second the level clock stops, the picture and every button ignore input, and nothing counts as a wrong tap. **Nothing has a time limit.**
+
+Options B and C change this table and the first point of rule 6. In B, the evidence is an ordinary named entry, and Search ends when the last entry is found. In C, the question is the last entry on the list, so hints can point to the trace, and Search ends when every entry is complete. Neither has an Ask state.
+
+### 2. A tap has one result
+
+A tap is one finger or the main mouse button, pressed and released. How long it is held does not matter, and a second finger cancels it.
+
+- **On a control,** a tap counts only if the press starts and ends on that control. Movement in between does not matter.
+- **In the picture,** a tap counts if it starts there and moves less than 3 mm. The point where the press began decides the result. A longer movement is a drag, not a mistake.
+
+Check these in order and stop at the first match:
+
+1. **The half-second guard** covers the point. Nothing happens.
+2. **An interface control** is under the point. Only the control reacts.
+3. **A live item's visible shape** contains the point. That item reacts.
+4. **A live item's selection area** contains the point. That item reacts. If there are several, the one with the nearest square centre reacts.
+5. **A spent item's selection area** contains the point. Nothing happens.
+6. **Anything else** is a wrong tap.
+
+**The half-second guard.** For half a second after a control or item reacts, taps within the area of the control or item that reacted do nothing, even if something else has replaced it there. This keeps a shaky double tap from doing two things. The time runs from the reaction, and an ignored tap does not restart it. Three kinds of control are exempt, because people press them repeatedly on purpose: the buttons that move the view, list paging and volume steps. With the larger tap setting on, the guard covers these too.
+
+At 9 mm, a scene passes only if the selection areas of live items do not overlap. The nearest-centre rule is a fallback that keeps one answer if a setting enlarges the areas and two of them meet. A larger setting still needs [its own placement check](#do-the-objects-fit-on-a-phone).
+
+### 3. Finding an object
+
+- The object gets an outline and a check mark, its name appears for 1 second, and a sound plays. Its list entry gets a check mark and is crossed out.
+- The object **stays in the picture** until the level ends, with a small check mark that lies inside its own shape.
+- Every visible listed object can be found from the start, even when its entry is not on screen.
+- If two visible objects fit one name, finding either completes the entry, and the other becomes spent. A hint for that entry marks the one with the lower object ID, and ends when either is found.
+
+### 4. The list and the chosen entry
+
+- The scene brief sets the order, and it never changes during play. The first two entries are easy finds in different parts of the picture.
+- **The name on screen is the hint target.** A phone strip shows the chosen entry. A longer list marks it with a word or shape, not color alone.
+- At the start, the first entry is chosen. Opening the description of an unfound entry chooses it, and it stays chosen when the description closes.
+- When the chosen object is found, the first unfound entry on the list becomes chosen. When another object is found, the choice stays.
+- While a hint is in use, the choice is locked to its target. Other descriptions can be read, and they say which hint is in use.
+- A description shows the full name, a short text and a silhouette. It is free.
+- A **silhouette entry** shows a shape in place of the name. Opening it reveals the name, which then stays on the strip and list for the rest of the level. Reading aloud always gives the name.
+- A **contained object's** entry carries an "inside something" sign, with text or a symbol, because every other entry promises something already visible.
+
+### 5. Containers
+
+- A tap on a closed container opens it. It counts as neither a find nor a wrong tap, and the container stays open.
+- The contents become live half a second after the opening tap.
+- One container holds one listed object. It never holds another container or the trace.
+- Only containers that open look openable, for example a drawer left ajar.
+
+### 6. The trace
+
+- It is live and visible from the start, and in option A it is never on the list.
+- If the player taps it early, it gets its own mark and sound with the line "You noticed something." The game saves it and explains it only in Understand, so everyone gets the meaning at the end.
+- A trace made of several marks, such as footprints, is one item. Each mark has its own selection area, these may overlap each other, and a tap on any of them finds the trace.
+
+### 7. Wrong taps
+
+A small ring appears at the point and fades within half a second, with a quiet sound. There is no message, count or penalty.
+
+**Blind tapping is `OPEN`.** On a 9 mm grid, 45 taps can hit everything on an iPhone SE, and 72 on a Galaxy A07. We removed the pause after rapid wrong taps that an earlier draft held in reserve. It would not stop a patient tapper, it would punish players with tremor first (RB-10), and there is no score to protect. If a software test shows that people clear scenes this way instead of looking, first try showing the offer of help earlier, then review the scene itself.
+
+### 8. Hints
+
+The [GDD](../game-design-document.md#how-hints-work) owns the rule: two steps, one 30-second recharge and a 5-second pause. [Why 30 seconds](#why-the-recharge-starts-at-30-seconds) is explained below. This table says what the button does at every moment.
+
+| Moment | Button shows | A press does this |
+|---|---|---|
+| A hint is ready | Hint | Fixes the target: the chosen entry, or the trace in Ask. Closes the list or description, shows a circle and starts the recharge and the pause |
+| The 5-second pause is running | The seconds left | Brings the circle back into view. The press is not saved for later |
+| The pause is over | Show me | Outlines the target |
+| The target is outlined | Show again | Brings the target back into view. The [collect setting](#collecting-a-hinted-object-with-the-button) changes this press |
+| No hint is in use and the recharge is running | The seconds left | Nothing else. The press is not saved for later |
+
+- The hint ends when its target is found, at any step. The recharge keeps running.
+- Finding something else does not change the hint.
+- For an object in a closed container, the circle and outline show the container. If the player opens it before "Show me", the outline will show the contents. If they open it afterwards, the outline moves to the contents at once.
+- With No wait, the recharge and pause are 0, and the two presses remain.
+- Holding does not repeat. Releasing counts as one press. The half-second guard in rule 2 applies to the button.
+
+**The view.** At 1× it never moves. When the player is zoomed in:
+
+- **A press that shows the circle** centres the view on the circle, not the object. It keeps the zoom, or zooms out only as far as needed to show the part of the circle that lies inside the picture, with its line.
+- **Whenever a hint press zooms out,** one press of a separate return control restores the place and zoom the player last chose, never a view that a hint set. This lasts until the player moves or zooms the view, or the next hint step. Zoom-in keeps its normal job.
+- **"Show me" and "Show again"** use the zoom the player last chose, never one that a hint set. Using the return control counts as choosing, and a resumed level starts from 1×. The view centres on the object and zooms out only if its outline does not fit.
+- If the circle, or the outline at the zoom the player last chose, is already fully in view, nothing moves. The view moves only on a press, so the player can look elsewhere at any time.
+- With reduced motion on, the view cuts instead of sliding.
+
+The circle often cannot fit at the player's zoom. With a 2 mm line, it fits up to these zooms:
+
+| Circle | iPhone SE | Galaxy A07 |
+|---|---|---|
+| Standard, for 9 mm areas | 1.84× | 1.88× |
+| Sized for compact 14 mm areas | 1.40× | 1.85× |
+
+So a player at 2× sees a small step out, and one at 3× always sees a larger one.
+
+**The circle.** It is at least 28% of the picture width across, about 24 mm on the iPhone SE and 31 mm on the Galaxy A07. Near an edge, part of it may fall outside the picture. It contains the target's whole selection area, and **its centre lies outside that area**, so tapping the middle does not find the object. It grows when both cannot fit. On the SE that means just over 24 mm for a 16 mm long object, and 31 mm if areas are 14 mm. Check it at the largest selection area the game offers. The scene brief sets each position.
+
+#### Why the recharge starts at 30 seconds
+
+**We keep 30 seconds as the first value to test, but for a new reason.** The GDD justifies it by a level of 6 to 9 minutes, but our untested estimates put experienced players below that target and newcomers above it. The new reason compares the recharge with how long one find takes, using RB-02's untested paces:
+
+- **Newcomers** may take 40 to 60 seconds a find. At 30 seconds, a hint is usually ready again before they need it. At 45, some would wait.
+- **Experienced players** may take 12 to 20 seconds a find. A hint is ready only every second or third find, so hints cannot replace most of the search.
+
+A player who uses a hint for every object waits 5.5 minutes in a 12-object level, or 8.25 minutes at 45 seconds. With arrival and the trace, that makes about 7 or 10 minutes. **This is the case for 45:** at 30 seconds, hinting everything may be quicker than searching for a newcomer, who would take about 9.5 to 13.5 minutes. At 45 seconds, hinting everything is still quicker for anyone who needs more than about 42 seconds a find, so 45 weakens this shortcut and does not remove it. Test both. Try 45 if newcomers use hints instead of looking, and keep it only if they then search more and do not find the wait unfair.
+
+### 9. Offering help
+
+After 90 seconds without a find, an opened container or a hint press, the hint button changes shape once and shows "Need a hand?" **The 90 seconds count only while the picture accepts taps.** Reading the list or a description on a phone pauses the count and does not restart it. On a wide screen, a list that is always visible does not pause it. The offer uses no hint and blocks nothing. It waits until a hint or second step is ready. It never covers the list or a description, and never appears while either has replaced the picture. It stays until the player presses Back or its on-screen equivalent, makes a find, opens a container or presses Hint. Wrong taps, moving or zooming the view, and reading or choosing entries do not dismiss it. It is hidden while the list or a description covers the picture, and returns afterwards. Dismissing it does not change the chosen entry. The 90 seconds start again only after the next find, opened container or hint press. Closing a description, even with Back, turning its pages, and stopping or repeating its speech do not dismiss the offer; with reading aloud on, the offer waits for the current text to finish and is then spoken. A setting turns it off.
+
+### 10. Zoom
+
+- Buttons zoom between 1× and 2× around the centre of the view. When zoomed in, **four buttons move the view** half a screen at a time, so nobody has to drag. Dragging, pinching and the mouse wheel are optional extras.
+- The view can move slightly past the edge of the picture, by a margin the interface sets, so that no find is stuck under a control.
+- **Zoom is a comfort and is never needed to find anything.** There is no double-tap zoom, because the first tap could count as a wrong tap.
+- The maximum is `OPEN`: this page plans for 2×, and RB-10 leaves 2× or 3× to a test. The rules work at either.
+
+### 11. Leaving and replaying
+
+- The game saves after every find, opened container, hint press and state change, and when the player leaves or the game goes to the background.
+- It saves the state, spent items, trace, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, and whether the offer was dismissed, so a resumed level does not show it again. The level resumes at 1× with descriptions closed.
+- A player who leaves during Understand returns to Understand.
+- **A replay** starts at Arrive with the same objects and trace, and plays no cutscene. Continue in Understand returns to the screen where the replay was started.
+- A replay has its own save. The screen where replays start offers Resume or Start again for it. Finishing it, or starting another replay, removes it. It never changes a level in progress, case progress, unlocks or the case file.
+
+### 12. Puzzles and scores
+
+The first case has no contextual puzzles and no score. Finding objects already carries each discovery, and a score would punish hints. Add a puzzle only when the story needs an action that a search cannot show. It must be skippable at once and at no cost.
+
+## Two choices that need a closer look
+
+### Collecting a hinted object with the button
+
+RB-10 proposes a setting that lets a player collect an outlined object with the hint button instead of tapping it. **This is Joff's choice, because it affects what finishing a level means.**
+
+After "Show me", the outline has already given the answer, so the button removes a movement and not a discovery. On Standard, someone who uses hints for all 12 objects still waits 5.5 minutes for recharges. With No wait, though, 39 presses of one button, plus one for each container, would finish a 12-object level without looking at the picture.
+
+| Option | Effect |
+|---|---|
+| **A setting, off by default (recommended here and in RB-10)** | Offered at first launch beside hint speed, and separate from it. Players who need it can finish, and others still touch what they find |
+| Always on (strongest alternative) | Nobody has to discover a setting, but pressing one button becomes an easy habit for everyone |
+| Never | Keeps the tap, but shuts out some switch users and rules out RB-10's later story mode for blind players |
+
+With the setting on:
+
+- **Objects:** the button shows "Collect" once the target is outlined. A press collects it as if tapped.
+- **Containers:** the button shows "Open", then "Collect". That is two separate presses.
+- **The trace:** it can be collected too, and its close view still plays in full.
+- **Accidental presses:** after an outline appears or moves to the contents, the button ignores presses for **one second**, so nobody opens or collects something they have not seen. Half a second applies everywhere else. Holding does not repeat. If the target is out of view, the press brings it back into view and collects nothing.
+
+Move to "always on" if people who need the setting miss it. If many who do not need it use it and cannot say what the trace showed, change how it is offered.
+
+### Must players find everything?
+
+RB-02's strongest alternative lets players leave after most of the list and the trace. In this design, a "Move on" button would appear when one or two listed objects remain. It would mark them as not found, without a penalty, and go to Ask.
+
+**We recommend requiring every object at first.** Unlimited hints already guarantee a way forward, and one ending is simpler to explain. The alternative is better if the last object is where people give up. It would also remove the longest forced wait, which is the recharge with one object left, up to 30 seconds.
+
+Watch for this in every test. If players stop or complain with one or two objects left, first make a hint ready when one listed object remains. If that is not enough, add "Move on".
+
+## A level traced on paper
+
+This is a check of the text, not a test. The level has 12 listed objects, one of them in a drawer.
+
+1. The player presses Start, finds 7 objects and taps the trace by chance. It is saved without explanation.
+2. The player opens the entry for the object in the drawer, closes it and zooms in elsewhere. The strip still shows that name. They press Hint. The view centres on the circle around the closed drawer, zooming out just enough to show it, and the recharge starts.
+3. They look elsewhere and press again after 2 seconds, and the view returns to the circle. After 5 seconds the button shows "Show me", and a press outlines the drawer at the zoom the player last chose. A shaky double tap opens it and does nothing more. The object inside is outlined, and the player finds it.
+4. The first unfound entry is now chosen. The player finds 3 more and leaves with 11 seconds of recharge left. On return, 11 seconds remain and 11 objects are marked.
+5. The twelfth is found. For one second nothing reacts. The trace is already saved, so Understand opens and the level is complete.
+6. **Without step 1's early find,** Ask opens with a hint ready. The player presses Hint, the clock runs for 5 seconds, and "Show me" outlines the trace.
+
+**No dead end was found.** Every listed object can be reached by a hint, a hinted container leads to its contents, and Ask always starts with a hint ready.
+
+## Why these rules, and what would change them
+
+| Major rule | Reason | Strongest alternative | Evidence that would change it |
+|---|---|---|---|
+| Trace after the list | Gives the trace its own final search | Option C, asked from the start | The paper test's C row, then a software test |
+| Every object required | One clear ending, and story objects are always seen | "Move on" with one or two left | Players stop at the last one or two objects |
+| All objects live from the start | Noticing early is never punished | A short list that refills, which suits small screens | Players lose track of a list that does not fit on screen |
+| 10 to 12 listed objects | Leaves room for sensible placement at 9 mm on a phone as small as the iPhone SE | 8 to 10 (RB-02), or up to 14 if the smallest supported phone is like the Galaxy A07 | Joff's choice of smallest phone; then scene briefs that pass, or fail, every requirement below |
+| Hint follows the name on screen | The player always knows what a hint is for | Ask which object after each press | Players get hints for the wrong object |
+| The clock runs while reading | Slow readers do not wait longer | Stop it for descriptions on every device | Players sit in the list to pass the time |
+| Found objects stay | The place stays believable, and no hidden background must be painted | Objects vanish, which clears the view | Players search the same found objects again |
+| "Inside something" sign | Keeps the promise that listed objects are visible | No sign, so opening things is a surprise | Players go straight to containers and stop looking elsewhere |
+| Early trace explained at the end | A lucky tap cannot spoil the key moment | Explain it at once | Players are confused or annoyed by the wait |
+| No penalty for wrong taps | Mistakes are part of looking, and calm games support it (RB-02) | A short pause after rapid taps | Blind tapping replaces looking, and earlier help does not change it |
+| Two-step hint | The first step still leaves something to find | One step that shows the object | The paper test's hint rows |
+| 30-second recharge | Shorter than a newcomer's likely find, longer than an experienced player's | 45 seconds | Newcomers use hints instead of looking. Keep 45 only if they then search more and do not find the wait unfair |
+| No time limits | Searching needs calm, and timers shut people out | Optional timed replay | Finishers ask for a challenge after launch |
+| Zoom never needed | A phone player sees the same clues as anyone else | Small finds that need zoom | Testers find 1× scenes sparse or too easy |
+| No score | Hints stay free of shame | A completion record | Players say finishing a case feels unrewarded |
+| No puzzles in the first case | Protects the hidden-object core (D-003, D-009) | One or two skippable puzzles | A case outline has a key action that no search can show |
+
+## Do the objects fit on a phone?
+
+**On an iPhone SE, 10 objects fit easily, 12 fit in a well-planned indoor scene and 14 rarely fit. On a Galaxy A07, 14 fit in most scenes.** So 10 to 12 is the range if a phone as small as the SE is supported. This is geometry with assumed shapes. It says nothing about fun, fairness or what a skilled designer can arrange.
+
+RB-03 calls the iPhone SE a small stress case, not a typical Filipino phone. It adds the low-cost Galaxy A07 as a comparison. The table shows how often a random layout had room for every listed object and the trace.
+
+| Trial | Usable share of the picture | iPhone SE: 10 / 12 / 14 objects | Galaxy A07: 10 / 12 / 14 objects |
+|---|---|---|---|
+| **Mixed shapes:** a third each 9 × 9, 9 × 12 and 9 × 16 mm | 100% | 100% / 84% / 24% | 100% / 100% / 100% |
+| | 80%, such as a full shelf wall | 96% / 51% / 5% | 100% / 100% / 100% |
+| | 55%, such as a road at night | 26% / 2% / 0% | 100% / 96% / 64% |
+| **All compact:** every area 9 × 9 mm | 100% | 100% / 100% / 94% | 100% / 100% / 100% |
+| | 80% | 100% / 96% / 61% | 100% / 100% / 100% |
+| | 55% | 75% / 20% / 1% | 100% / 100% / 98% |
+| **Mixed, plus one similar prop for each object** | 80% | 95% / 28% / 0% | 100% / 100% / 100% |
+| **Mixed, plus one similar prop for every two objects** | 80% | 95% / 51% / 4% | 100% / 100% / 100% |
+| **Areas of 14 mm** | 80% | 0% / 0% / 0% | 76% / 22% / 1% |
+
+**Props cost space on a small phone.** Matching every object with a prop of similar size drops 12 objects from 51% to 28% on the SE. We require one for every two objects, which costs almost nothing in this model.
+
+**Areas of 14 mm would change the design.** On the SE at 80% usable, 6 objects and the trace fit 72% of the time and 8 fit 2%. On the A07, 8 fit 99% and 10 fit 76%. If 14 mm became the layout rule, a level would hold about 6 objects on the SE and 8 to 10 on the A07.
+
+**A 14 mm setting needs its own check, as RB-03 says.** On a 9 mm layout, neighbouring squares can overlap at 1×. RB-10 suggests that objects reach 14 mm only at full zoom. By our geometry that can work, because two centres 11 mm apart are 22 mm apart at 2×, and 14 mm squares with a 2 mm gap need 16. Check every scene at both sizes before offering the setting. The nearest-centre rule only settles a tap; it does not replace that check.
+
+**Method.** The pictures are about 85 × 48 mm on the SE and 110 × 62 mm on the A07, from RB-03 and the interface draft, before cutouts. Each result is 1,000 random layouts, or 4,000 for the SE rows with props. Areas are placed largest first, turned either way, fully inside the picture and 2 mm apart, with up to 400 tries each. "Usable" is modelled by blocking one connected patch on an 8 × 5 grid, which no area's centre may enter. Props are 5 × 10 mm and stay off every area. The 14 mm trial uses two 14 × 14 areas for each 14 × 16. A repeat run can differ by about 3 points.
+
+**Scale limits the scene too.** If objects keep their real size, a phone picture can show only a small piece of a place. This table gives the smallest real short side that passes.
+
+| Real width shown, at the object's distance | iPhone SE, 5 mm trial (6 mm) | Galaxy A07, 5 mm trial (6 mm) | Tablet, 6 mm | Desk display, 10 mm |
+|---|---|---|---|---|
+| 1 m | 5.9 cm (7.1) | 4.5 cm (5.4) | 3.5 cm | 2.1 cm |
+| 1.5 m | 8.8 cm (10.6) | 6.8 cm (8.2) | 5.2 cm | 3.1 cm |
+| 2 m | 11.8 cm (14.2) | 9.1 cm (10.9) | 7.0 cm | 4.2 cm |
+| 3 m | 17.7 cm (21.2) | 13.6 cm (16.3) | 10.4 cm | 6.3 cm |
+| 4 m | 23.6 cm (28.3) | 18.2 cm (21.8) | 13.9 cm | 8.4 cm |
+
+A slipper about 10 cm wide needs a picture no wider than 1.7 m at that distance on the SE, or 2.2 m on the A07. In the 6 mm trial, those are 1.4 m and 1.8 m. Phone scenes are therefore a counter, a shelf or a bench. That limits environmental storytelling, so a whole room or road must appear in the cutscene before the level.
+
+## Requirements for every scene
+
+These apply to artists and scene designers. The object rules in the [GDD](../game-design-document.md#rules-for-every-object) and the size, contrast and spacing checks in the [object-size draft](../../ui/object-size.md) also apply. Measure on the smallest supported screen with the whole picture visible.
+
+| Requirement | Pass condition |
+|---|---|
+| Frame | A 16:9 picture of a place about 1 to 2 m wide where most finds sit. The real size of each find passes the scale table |
+| Count | 10 to 12 listed objects, exactly 1 trace and at most 2 containers, as the level map says |
+| Spread | Divide the picture into 3 columns and 2 rows. Each part holds 1 to 4 finds. Near, middle and far depth each hold at least 2 |
+| Size | Every find, trace and closed container passes RB-03 at 5 mm without zoom. Aim for 6 mm where the scene allows |
+| Room | Selection areas of 9 mm lie fully inside the picture, clear of the interface, with RB-03's gap between them |
+| Overlap | Finds never cover each other. An unlisted prop may cover up to a third of a find, if the part that identifies it still passes the size check |
+| Thin things | Keys, cigarettes, candles and closed umbrellas usually fail the size check. Replace them or give them a broader shape |
+| Names | Each name fits one visible object in every launch language, checked separately. "Bakas" means both a trace and a footprint, so never use it alone as an object name |
+| Unlisted props | At least one recognizable prop of similar size for every two listed objects, outside every selection area, so size does not give the finds away. None fits a listed name |
+| Light | One visible, believable source lights every find. Each find can be named in a grayscale copy |
+| Containers | Closed: looks openable and passes as an item. Open: its object lies fully inside the opening and passes the size check at 1×. Container and contents share one place in the layout |
+| Trace | Has at most one hiding factor and no glow. No listed name could describe it. It is visible from the start |
+| Hint circles | Each circle contains its target's selection area, and its centre lies outside it |
+| Difficulty | Matches the hiding factors in the [level map](level-progression.md#level-map) |
+| Sharpness | Still sharp at 2×, which takes twice the picture's width on screen: 2,176 pixels for the iPhone SE, 2,272 for the Galaxy A07, 3,584 for RB-03's tablet and 8,192 for its desk display. At 3×, multiply those by 1.5 |
+
+**Hiding factors** are how we count difficulty. A find has 0 (easy), 1 (medium) or 2 (hard), never more:
+
+- a prop covers part of it;
+- it sits somewhere unexpected but logical;
+- it lies beside unlisted props of similar shape or color.
+
+These match the position, overlap and context that the GDD allows. Small size is never a source of difficulty. Silhouette and contained objects have at most 1 factor.
+
+**Containers open in place.** RB-03 allows half-size objects in a marked close view. We leave that out of the first case because it adds a second view, a return button and a new picture for each container. Use it if a story needs something small, such as a key.
+
+**The scene brief supplies for each item:** object ID, name, accepted names, identifying cue, description, silhouette, type (named, silhouette, contained, container or trace), any second object that also counts, hiding factors, visible shape, square centre and hint circle. The Technical Architect decides the file format.
+
+**Before a scene passes,** four fresh readers check the finished picture at phone size. A fresh reader has not seen the place, its layout or its list.
+
+1. **Without names, two readers:** we point to each item's place, and they say what it is and how they know.
+2. **With the list, two other readers:** they find every item and say whether it was visible and fairly named.
+
+For an object inside a container, the first check uses the picture with the container open. In the second, we show that picture once the reader points to the container. Not finding the container counts as missing the object.
+
+**Nobody does both checks,** because the first one shows where every hidden object is. Readers may check other new places, but not a changed version of a place they have seen.
+
+If one reader misses an object, two new readers repeat that check on the unchanged picture, and it fails if either of them misses it. If both readers miss it, the check fails at once. In the first check, a reader misses an object by not giving an accepted name for it, or by not pointing out what identifies it. In the second, a reader misses it by not finding it, or by calling it not visible or misnamed. The scene's designer writes the accepted names and the identifying cue beforehand.
+
+## Values
+
+| Value | Start | What would settle it |
+|---|---|---|
+| Identifying shape, short side | 5 mm phone, 6 mm tablet, 10 mm desk; 6, 7.5 and 12.5 mm also on trial (RB-03) | RB-03 device test |
+| Selection area; gap | 9 mm square or platform default if larger; 2 mm; 14 mm also on trial (RB-03) | RB-03 device test |
+| Tap movement limit in the picture | 3 mm; 4.5 mm also on trial (RB-10) | Software test, including players with limited dexterity |
+| Guard after a control or item reacts; before the button can open or collect | 0.5 s; 1 s | The same test |
+| Maximum zoom | 2×; 3× also on trial (RB-10) | Software test with low-vision players |
+| Recharge; pause | 30 s, with 45 s as the alternative; 5 s (GDD) | Software test with newcomers and experienced players; paper test for the pause |
+| Hint circle | At least 28% of picture width | Software test: share of players who find the object from the circle |
+| Help offer | 90 s | Software test: did they notice it? Do players welcome it, or had they nearly found it? |
+| Unlisted props | 1 for every 2 listed objects | Software test: do players guess finds from their size? |
+| Delay between states; container opening | 1 s; 0.5 s | Software test |
+
+## Paper test plan
+
+**Status: written only. Nobody has been contacted, and nothing is scheduled.** QA and Playtesting owns the test, including a written plan for finding testers, consent and age rules. It needs eight people who have not seen the scenes. Agents cannot stand in for them. Nobody may be contacted before Joff approves.
+
+**Questions**
+
+1. Do players understand and enjoy the trace more in option A than in B or C?
+2. Does a 5-second pause make players search the hint circle?
+3. How long do easy, medium and hard finds take without a hint? The [case length estimate](level-progression.md#case-length) depends on this.
+4. Which objects in the two drawings are hidden or named unfairly?
+
+**Materials.** Two hand-drawn line scenes marked "TEST ONLY, NOT CANON", one set indoors and one outdoors. The Hidden-Object Scene Designer writes both briefs to the requirements above. Do not use an image generator (Q-003). Each scene has 10 listed objects (4 easy, 4 medium and 2 hard, one of them in a paper-flap container) and a trace. Draw them large, then print them 85 × 48 mm, the iPhone SE size, with an A4 copy for the interview. Also prepare list cards, description cards, the trace question, a close-view card, clear hint rings 24 mm wide, a stopwatch and an observation sheet.
+
+**Schedule.** Every tester plays both scenes, once with option A and once with a rival. Testers 5 to 8 repeat this table with C in place of B. For each rival, scene, order and pause are balanced against the option.
+
+| Tester | First round | Second round |
+|---|---|---|
+| 1 | A, indoor, 5 s pause | B, outdoor, no pause |
+| 2 | A, outdoor, no pause | B, indoor, 5 s pause |
+| 3 | B, indoor, no pause | A, outdoor, 5 s pause |
+| 4 | B, outdoor, 5 s pause | A, indoor, no pause |
+
+**Running a session (about 40 minutes)**
+
+1. Follow QA's consent steps. Record a tester number, not a name.
+2. Read the same short introduction to everyone. It says: "Find the things on the list. You may also point at anything else that seems odd, even if it is not on the list. Hints are free, and you can ask for one at any time. Point at each thing as you check it, and say its name when you choose it." Seat the tester about 35 cm from the picture.
+3. The tester points with a pencil. Only a named choice counts as a find or a wrong choice. The facilitator marks finds and applies the hint rule with the stopwatch. Do not help or explain.
+4. The observer writes the time of each find, wrong choice, opened description, hint step and early trace, and marks every find that had a hint.
+5. For each hint, the observer notes whether the tester **searched the ring**: before asking for step two, they pointed at or named at least one thing inside it. Silent looking cannot be counted reliably, so remind a tester once per round if they stop pointing.
+6. After each round ask: "What did you learn about this place?" and "How did the last part feel?" Do not say "trace" or "delay" first.
+7. After both rounds ask which one they would play again and why. Show the A4 copy and ask whether each missed object was visible and fairly named.
+
+**Reading the result.** These limits are set now so nobody can bend them later. Report counts, not percentages. If testers had no real preference, 3 or more of 4 would still choose the rival about one time in three. The test therefore chooses what to try next in software and settles no rule.
+
+For the choice between A, B and C, use the first row that fits:
+
+| Result | What we do |
+|---|---|
+| 3 or more of 8 call the question in option A a delay, and 3 or more of testers 5 to 8 prefer C | Make C the lean, and compare it with A in software |
+| 3 or more of testers 1 to 4 prefer B and recall its evidence as well as A's | Make B the lean, and compare it with A in software |
+| 6 or more of 8 can say what the trace showed in option A, at most 2 call the question a delay, fewer than 3 of testers 5 to 8 prefer C, and fewer than 3 of testers 1 to 4 prefer B | Keep A as the lean |
+| Any other pattern | No answer. Compare A and C in software |
+
+For hints, count nothing until each pause setting has at least 10 hint uses from at least 4 testers. With fewer, leave the question to the software test.
+
+| Result | What we do |
+|---|---|
+| With the pause, testers searched the ring in at least half of uses, and clearly more often than without it (by 3 or more uses in 10) | Keep both steps and the pause |
+| With the pause, testers searched in at least half of uses, but not clearly more often than without it | Keep both steps, and try no pause in software |
+| With the pause, testers searched in fewer than half of uses | Try a one-step hint in software, as the GDD proposes |
+
+For the scenes:
+
+| Result | What we do |
+|---|---|
+| In option A, nobody notices the trace early, or 6 or more do | Make the trace easier or harder to notice, then retest |
+| Unhinted hard finds are not slower than unhinted easy ones | Rewrite the hiding factors |
+| 2 or more testers call the same object hidden or misnamed | Redesign that object |
+
+Time each find from the one before it, and **leave hinted finds out of the times.** Report how many were left out, because hard finds will be missing most often. Pointing at everything also slows people down, so treat the times as high.
+
+**What paper cannot show:** tap accuracy, zoom, blind tapping, sound, whether 30 seconds feels fair or how a real screen looks. Line drawings also leave out night light and reflections, so **this test cannot compare indoor with outdoor places.** Those questions need the small software test in Q-004 or real scene images, which Joff has not approved.
+
+## Changes to send to the Game Planning Lead
+
+The Game Planning Lead owns these documents. Nothing in them has been edited.
+
+| Where | Proposed change | Why |
+|---|---|---|
+| GDD, One level, step 2, and playtest question 2 | Try 10 to 12 listed objects, not 10 to 14, if a phone as small as the iPhone SE is supported | Room at 9 mm |
+| GDD, Difficulty across a case | Level 4 drops from 14 to 12. Totals become 68 listed objects and 74 finds. Use the new [level map](level-progression.md#level-map) | Room; one new idea at a time |
+| GDD, One level | Replace "A level should take about 6 to 9 minutes on a first play" with "The original target was 6 to 9 minutes on a first play. Untested estimates are about 4 to 5 minutes for experienced players and 9 to 13 for newcomers, without cutscenes. Level length is `OPEN`." | The target fits neither group; [case length](level-progression.md#case-length) |
+| GDD, Case length | Keep 45 to 65 minutes as the original target. Beside it, show the untested estimates for six levels: 30 to 42 minutes for experienced players and 61 to 88 for newcomers | The same |
+| GDD, How hints work, reason for 30 seconds | Replace the two sentences that begin "We start at 30 seconds because 45 leaves too little time to play" with "We start at 30 seconds because it should be shorter than a newcomer's usual find and longer than an experienced player's. The paces behind this are untested, so compare 30 with 45." | The old reason rests on the level target; [new reason](#why-the-recharge-starts-at-30-seconds) |
+| GDD, How hints work, rule 1 | The hint is for the chosen entry, whose name stays on screen after its description closes | "Open entry" fails on a phone |
+| GDD, How hints work, rule 7 | The recharge and pause also run while the list or a description is open, on every device | One rule for all screens, fair to slow readers |
+| GDD, How hints work, recharge table and text | Remove the 14-object row. At 45 seconds the longest total is now 8.25 minutes. Separate recharges would total about 10 to 12 minutes, not 10 to 14. Change "The one exception" to "The main exception" | Follows from 12; an earlier review note |
+| GDD, Mistakes, hints and scoring | Remove "a short pause after rapid wrong taps is the first fix to try" and its setting. Mark blind tapping `OPEN` | It does not stop blind tapping and would punish players with tremor |
+| GDD, Mistakes, hints and scoring | Add that found objects stay, the 90-second offer, which counts only while the picture accepts taps, and the half-second guard. It exempts the buttons that move the view, list paging and volume steps, except when the larger tap setting is on. List "Move on" as an alternative to requiring every object | Missing detail; RB-02 |
+| GDD, Mistakes, hints and scoring | If Joff agrees, add the collect setting | RB-10 |
+| GDD, States, hint while zoomed in | "The view centres on the hint circle and zooms out only as far as needed to show the part inside the picture. One press of a separate return control goes back to the place and zoom the player last chose. The second step centres on the object at the zoom the player last chose" replaces "The view moves out if the object is off screen" | Moving out loses the place of players who need zoom |
+| GDD, States, two overlapping objects | Replace with tap rule 2 above | RB-03's separate selection areas |
+| GDD, States, trace found early | Add that its meaning is shown only at the end | A lucky tap should not spoil it |
+| GDD, States, a level is replayed | Add that a replay plays no cutscene and has its own save | Missing detail |
+| GDD, Rules for every object | Finds are recognizable without zoom. Remove "or the scene clearly invites a closer look" | RB-03 |
+| GDD, Rules for every object | "Either both count" becomes "either one completes the entry" | Two programmers could read it differently |
+| GDD, Rules for every object | Overlap means unlisted props covering finds, never finds covering finds | RB-03's separate selection areas |
+| GDD, Object types | Add the "inside something" sign, and that a silhouette entry always gives its name when opened | Fairness; RB-10 |
+| GDD, The trace | Name option C as an alternative beside the ordinary list | Strongest alternative |
+| GDD, Accessibility | Zoom, including moving the view, works with single taps | RB-10 |
+| GDD, Cutscenes or a new art count | Count one close view for each trace, 6 in a case | Missing from the art estimate |
+| Pre-production plan, Slice and MVP | MVP finds become 68 and 6. Say whether the slice is a first level (10 objects, no container) or a mid-case level (12 with a container) | Totals; the current slice matches a mid-case level |
+| Pre-production plan, Case length | "2 hours or more" needs about 14 levels at the GDD's times. Compare 5 and 10 levels too | [Case length](level-progression.md#case-length) |
+| Pre-production plan, Which case comes first | Use the [indoor and outdoor comparison](level-progression.md#indoor-or-outdoor-for-the-first-level) | The plan asked for it |
+
+## Conflicts to settle
+
+1. **Phone or PC first, and the smallest supported phone (Q-008).** The smallest phone decides the object count, the tap size and how much of a place a scene shows. At real scale, a desk display can show a place about 2.8 times wider than the iPhone SE and 2.2 times wider than the Galaxy A07. Phone first means close scenes and less of each place. This choice shapes every picture, so settle it before art direction.
+2. **The size of tap areas (RB-03).** A 14 mm layout rule would cut a level to about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07, and reopen the counts, times and case length. A 14 mm setting would keep the counts, but every scene needs a placement check at both sizes.
+3. **Zoom of 2× or 3×.** At 3×, the picture needs 3,264 pixels across on the iPhone SE, 3,408 on the Galaxy A07 and 12,288 on the desk example. The Technical Architect and Art Director should say what is affordable.
+4. **The master prompt's test road (section 17).** Its slipper, cigarette and broken mirror are too small to find in a wide road view on a phone. Use the road for art tests and cutscenes, and a closer view for play.
+5. **Tap movement of 3 or 4.5 mm.** RB-10 leaves both open. A larger limit helps players with tremor but may turn a short drag into a find.
+6. **The picture in a description.** The GDD and this page show a silhouette. RB-10 wants a clear drawing that can be enlarged, one for each listed object. That is fairer to players who cannot read shapes, and it adds 68 drawings to a case.
