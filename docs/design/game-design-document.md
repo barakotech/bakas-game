@@ -1,10 +1,10 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.5, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.6, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
-The numbers are starting points for discussion. No prototype or playtest supports them yet, and the only outside evidence is the two sources cited under [how hints work](#how-hints-work). The Gameplay Designer will develop these rules in Stage 4, and the Game Design Expert will review them independently.
+The numbers are starting points for discussion, and no prototype or playtest supports them yet. This document gives the outline. The Gameplay Designer's [hidden-object rules](gameplay/hidden-object-rules.md) give the exact behavior, and the [level progression](gameplay/level-progression.md) gives the full level map. Both passed independent design review, and Joff has approved neither.
 
 ## Core loop
 
@@ -21,13 +21,15 @@ The loop comes from section 4.1 of the master prompt (**BRIEF**):
 
 ## One level
 
-The original target is about 6 to 9 minutes for a level on a first play. **It is untested and under review.**
+The original target was 6 to 9 minutes on a first play. Untested estimates are about 4 to 5 minutes for experienced players and 9 to 13 for newcomers, without cutscenes. Level length is **OPEN**.
 
 1. **Arrive.** One or two lines say where we are and why we are looking.
-2. **Search.** The player finds 10 to 14 listed objects in any order.
+2. **Search.** The player finds 10 to 12 listed objects in any order.
 3. **Find the trace.** One sentence asks for the story-critical discovery.
 4. **Understand.** A close view shows the trace and what it means.
 5. **Continue.** The trace joins the case file, and the next cutscene begins.
+
+**The range of 10 to 12 objects depends on the smallest phone we support, which is OPEN** ([Q-008](../management/open-questions.md)). It assumes a phone as small as the iPhone SE and tap areas of 9 mm. If the smallest phone is closer to the Galaxy A07, up to 14 objects fit in most scenes. If every tap area had to be 14 mm, a level would hold only about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07. The rules page shows [how many fit](gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone).
 
 ### The trace
 
@@ -35,76 +37,83 @@ The trace is the proposed signature of BAKAS. It is one piece of evidence, such 
 
 - The trace is **visible from the start**, so observant players can notice it early.
 - The game asks for it after the list is complete, in a plain sentence such as "Something here shows he did not leave alone."
-- If the player taps it early, the game acknowledges it, saves it, and skips the request later.
+- If the player taps it early, the game says "You noticed something," saves it, and skips the request later. It explains the trace only at the end of the level, so a lucky tap does not spoil it.
 - A hint is ready when the game asks for the trace. Before then, hints never point to it.
 - Finding it takes observation only. The player never has to choose a suspect or submit a theory.
 
-The alternative is to put evidence on the ordinary list. That is simpler, but the most important find would then feel like any other. A paper test should compare both.
+There are two alternatives. The stronger one shows the trace question from the start, beside the list. The search then has a purpose at once, but an early find leaves only chores. The other puts evidence on the ordinary list. That is simpler, but the most important find would then feel like any other. The rules page [compares all three](gameplay/hidden-object-rules.md#the-choice-for-joff) and plans a paper test.
 
 ## Object types
 
 | Type | How it works | Use |
 |---|---|---|
 | Listed object | Named in the list and visible in the scene | Most objects in every level |
-| Silhouette | Shown as a shape instead of a name | An occasional variation |
-| Contained object | Inside something that visibly opens, such as a drawer | At most 2 in a level |
+| Silhouette | Shown as a shape instead of a name. Opening the entry always gives the name | An occasional variation |
+| Contained object | Inside something that visibly opens, such as a drawer. Its list entry carries an "inside something" sign | At most 2 in a level |
 | Trace | Asked for after the list | Exactly 1 in a level |
 
-Contextual puzzles are optional. Use at most one or two in a case, only when the story calls for them, and always let the player skip them.
+Contextual puzzles are optional. Use at most one or two in a case, only when the story calls for them, and always let the player skip them. We propose none in the first case.
 
 ### Rules for every object
 
 - It belongs in that place, region and period, and the scene brief says why.
-- Its name matches one object only. If two slippers are visible, either both count or the name separates them.
-- It is recognizable at the default zoom on the smallest supported screen, or the scene clearly invites a closer look.
-- Its tap area follows its visible shape, with extra room for small objects.
-- Difficulty comes from position, overlap and context. It never comes from blur, extreme darkness, near-invisible color or trick names.
+- Its name matches one object only. If two slippers are visible, either the name separates them or either one completes the entry.
+- It is recognizable without zoom on the smallest supported screen.
+- Its tap area is its visible shape plus a square centered on it. The [object size study](../ui/object-size.md) tests squares of 9 mm and 14 mm.
+- Difficulty comes from position, overlap and context. Overlap means that an unlisted prop covers part of a find. Finds never cover each other.
+- Difficulty never comes from small size, blur, extreme darkness, near-invisible color or trick names.
 
 ### Names and language
 
 Object names affect fairness. A player cannot search for a *bilao* without knowing it is a flat woven tray.
 
-The proposal is to keep the Filipino name when it is the natural one. The player can tap any list entry to see a short description and silhouette, with no penalty. The launch languages are **OPEN**, and the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff) asks for that choice early.
+The proposal is to keep the Filipino name when it is the natural one. The player can tap any list entry to see a short description and a picture of the object, with no penalty. Whether that picture is a silhouette or a clear drawing is **OPEN**. A clear drawing is fairer to players who cannot read shapes, but it adds 68 drawings to a case. The launch languages are **OPEN**, and the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff) asks for that choice early.
 
 ## Mistakes, hints and scoring
 
 | Rule | Starting proposal | Alternatives to compare |
 |---|---|---|
 | Time limit | None | Optional timed replay after launch |
-| Wrong tap | Small, quiet feedback and no penalty | Short pause after many rapid taps; score loss |
+| Wrong tap | Small, quiet feedback and no penalty | Short pause after many rapid taps, which would punish players with tremor first; score loss |
+| Repeated taps | For half a second after a control, object or container reacts, more taps there do nothing. The buttons that move the view, list paging and volume steps are exempt, unless a proposed setting for 14 mm tap areas is on | No guard |
+| Found object | Stays in the picture with an outline and a small check mark | Disappears, which clears the view |
+| Finishing the list | Every listed object is required | A "Move on" button when one or two objects remain |
 | Hint supply | Unlimited, with a recharge of about 30 seconds. One is ready when the level starts and one when the game asks for the trace | Recharge of 45 seconds; fixed number per level; hints earned by finding objects |
 | Hint effect | Two steps for one recharge: the first highlights an area, and the second can show the object after a pause of about 5 seconds, when the player asks for it | No pause; a separate recharge for the second step; one step that shows the object at once |
 | Hint speed setting | Standard (the default), or No wait, which removes the recharge and the pause | More speeds between the two |
-| Stuck player | The game offers help after a long time with no find, but only when a hint or an unused second step is ready | Wait for the player to ask |
+| Stuck player | The game offers help after 90 seconds without a find, an opened container or a hint press. The time counts only while the picture accepts taps. The offer waits until a hint or second step is ready, and a setting turns it off | Wait for the player to ask |
 | Score | None in the MVP | Optional stars or a completion record |
 | Replay | Completed levels can be replayed | Replays with a different object list |
 
-Unlimited hints mean nobody gets stuck, so a level can require every listed object. The recharge still gives players a reason to look first. The main risk is random tapping to clear a level. If playtests show it, a short pause after rapid wrong taps is the first fix to try, with an accessibility setting to turn it off.
+Unlimited hints mean nobody gets stuck, so a level can require every listed object. The recharge still gives players a reason to look first. Players may still stop at the last one or two objects, so tests should watch for that before we keep this rule.
+
+**Blind tapping is OPEN.** A patient player could clear a level by tapping everywhere. A pause after rapid wrong taps would not stop that. If a software test shows people tapping instead of looking, first try offering help earlier, then review the scene.
+
+**Collecting with the hint button is Joff's choice.** A setting could let the hint button collect an object that it has already outlined, so that players who cannot aim at a spot in the picture can finish a level. With No wait also on, someone could then finish without looking at the picture. The gameplay and accessibility pages both recommend offering it, off by default. The rules page [compares the options](gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button). Unless Joff agrees, the setting is not part of this design.
 
 ### How hints work
 
 Every rule and number here is **PROPOSED**.
 
-1. **Choosing the object.** If the player has a list entry's description open, the hint is for that entry. Otherwise the game picks the first unfound entry on the list. That object must then be found before the player can ask about another, so level 1 should teach players to open the entry they want first.
-2. **Step one** highlights an area around the object and starts the recharge.
+1. **Choosing the object.** The hint is for the chosen entry, whose name stays on screen. The first entry is chosen at the start. Opening the description of an unfound entry chooses it, and it stays chosen after the description closes. When the chosen object is found, the first unfound entry becomes the chosen one. While a hint is in use, the choice is locked to its object. The player can read other descriptions, but must find that object before asking about another, so level 1 should teach players how to choose.
+2. **Step one** circles an area around the object, and starts the recharge and the pause.
 3. **Step two** becomes available after about 5 seconds and marks the object itself. It never needs its own recharge.
 4. **One hint at a time.** The highlight and mark stay until that object is found. The recharge keeps running, but a new hint can start only after that find. Unused hints never add up.
 5. **Closed containers.** Step one highlights the area around the container. Step two marks the container, then marks the object once the player opens it.
 6. **The trace.** When the list is complete, a hint is ready at once, whatever the recharge shows.
-7. **Pausing and leaving.** The recharge runs only while the level is being played. The game saves the time left and any hint in use, so leaving and returning does not skip the wait.
+7. **Reading, pausing and leaving.** The recharge and pause also run while the list or a description is open, on every device, so slow readers do not wait longer. They stop for the pause menu, settings, the case file, close views and cutscenes, and when the game is in the background. The game saves the time left and any hint in use, so leaving and returning does not skip the wait.
 8. **Hint speed.** The player can switch between Standard and No wait at any time, with no penalty. Standard is the default. The change applies immediately. After a switch back to Standard, a hint is ready, and the recharge and pause apply from the next step one.
 
-**The pause gives the highlight a purpose.** Without it, a player loses nothing by pressing twice and never looking. The recharge is already running, so the pause does not delay the next hint. The one exception is the last listed object: the trace hint needs no recharge, so the pause before finding that object does delay it.
+**The pause gives the highlight a purpose.** Without it, a player loses nothing by pressing twice and never looking. The recharge is already running, so the pause does not delay the next hint. The main exception is the last listed object: the trace hint needs no recharge, so the pause before finding that object does delay it.
 
-**We start at 30 seconds because 45 leaves too little time to play.** The original target is 6 to 9 minutes a level, and at 45 seconds the waiting alone can pass 9 in level 4. That target is untested and under review, so this reason may change. This table shows the total recharge time for a player who finds everything with hints. The first hint and the trace hint are free of waiting, so a level with 10 listed objects has 9 recharges.
+**We start at 30 seconds because it should be shorter than a newcomer's usual find and longer than an experienced player's.** The paces behind this are untested, so compare 30 with 45. The rules page gives [the full reasoning](gameplay/hidden-object-rules.md#why-the-recharge-starts-at-30-seconds). This table shows the total recharge time for a player who finds everything with hints. The first hint and the trace hint are free of waiting, so a level with 10 listed objects has 9 recharges.
 
 | Listed objects | 30 seconds (proposed) | 45 seconds (alternative) |
 |---|---|---|
 | 10 (levels 1 and 6) | 4.5 minutes | 6.75 minutes |
-| 12 (levels 2, 3 and 5) | 5.5 minutes | 8.25 minutes |
-| 14 (level 4) | 6.5 minutes | 9.75 minutes |
+| 12 (levels 2 to 5) | 5.5 minutes | 8.25 minutes |
 
-The pause adds about 10 seconds to each total, because no recharge follows the last two hints. If each step had its own recharge, the 30-second totals would be 10 to 14 minutes, so we propose sharing one.
+The pause adds about 10 seconds to each total, because no recharge follows the last two hints. If each step had its own recharge, the 30-second totals would be about 10 to 12 minutes, so we propose sharing one.
 
 One review of *Enigmatis: The Ghosts of Maple Creek* reports [30 seconds on normal and 60 on expert](https://cogconnected.com/review/enigmatis-the-ghosts-of-maple-creek-review). That shows 30 seconds has been used in this genre, not that it is right for BAKAS.
 
@@ -114,16 +123,20 @@ One review of *Enigmatis: The Ghosts of Maple Creek* reports [30 seconds on norm
 
 A case would have **6 levels in 4 environments**. Two environments return later in a changed state, with new objects and a new trace. Returning lets the player notice what changed, and it reduces the number of environments to draw.
 
-| Level | Environment | Listed objects | What is new | Story job |
+| Level | Environment | Listed objects | New kind of search | Story job |
 |---|---|---|---|---|
-| 1 | A | 10 | Basic search, hint and trace | Show ordinary life and the first wrong detail |
-| 2 | B | 12 | Denser scene | Establish the person or place at risk |
+| 1 | A | 10 | Search, hint and trace | Show ordinary life and the first wrong detail |
+| 2 | B | 12 | Hard finds | Establish the person or place at risk |
 | 3 | C | 12 | Silhouettes | Give a believable first explanation |
-| 4 | A, changed | 14 | Contained objects | Break that explanation |
-| 5 | D | 12 | Mixed types | Bring human and supernatural causes together |
-| 6 | B, changed | 10 | Nothing new | Deliver the final discovery |
+| 4 | A, changed | 12 | Containers | Break that explanation |
+| 5 | D | 12 | None: silhouettes and containers together | Bring human and supernatural causes together |
+| 6 | B, changed | 10 | None | Deliver the final discovery |
 
-This makes 70 listed objects and 6 traces, or **76 authored finds in a case**. Level 6 is easier on purpose so that a hard search does not stall the ending.
+This makes 68 listed objects and 6 traces, or **74 authored finds in a case**. These counts assume a phone as small as the iPhone SE and 9 mm tap areas.
+
+**Difficulty rises through how objects are hidden,** because a small phone has little room for more of them. Level 5 is the hardest, so players learn containers in level 4 before the hardest search. Level 6 is easier on purpose so that a hard search does not stall the ending. The strongest alternative keeps the peak in level 4, which gives a longer rest before the ending. The [level map](gameplay/level-progression.md#level-map) counts the easy, medium and hard finds in each level.
+
+We propose a small, lit indoor place for the first level. The [comparison with an outdoor scene](gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level) used written layouts only, and no picture exists.
 
 ## Cutscenes
 
@@ -140,17 +153,26 @@ A 6-level case needs 7 cutscenes: an opening, five between levels, and a resolut
 
 **Cutscenes could need more artwork than the levels.** If every shot were a new still held for 8 to 10 seconds, one case would need about 42 to 79 images, compared with 4 base environments. The proposal is to use dialogue scenes for conversations, reuse approved environment art, and cap new illustrations at about 4 for each cutscene, or 28 for a case.
 
+**Some pictures belong to neither count.** Each trace needs one close view, or 6 for a case. The four containers need 4 pictures of them open. The two returning environments each need a changed version.
+
 Every cutscene can be paused and skipped, and it has subtitles. A skipped cutscene leaves a short summary in the case file, so the next level still makes sense.
 
 ## Case length
 
-**These are untested original targets, and they are under review.** Do not base scope, budget, schedule or price on 6 to 9 minutes a level or 45 to 65 minutes a case.
+Everything here is **PROPOSED**.
 
-| Part | Calculation | Original target, untested |
+**No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 30 to 42 minutes and a newcomer about 61 to 88. Both are untested.
+
+Do not promise a length or set scope, budget or price from these numbers until a paper test has timed both kinds of player. That test needs Joff's permission if it involves people outside the team.
+
+| Part of six levels | Experienced player | Newcomer |
 |---|---|---|
-| Levels | 6 × 6 to 9 minutes | 36 to 54 minutes |
-| Cutscenes | 7 × 60 to 90 seconds | 7 to 10.5 minutes |
-| **Whole case** | | **About 45 to 65 minutes** |
+| 68 listed objects | 12 to 20 seconds each: about 14 to 23 minutes | 40 to 60 seconds each: about 45 to 68 minutes |
+| Arrival, trace and close view, 6 × 1.5 minutes | 9 minutes | 9 minutes |
+| Cutscenes, 7 × 60 to 90 seconds | 7 to 10.5 minutes | 7 to 10.5 minutes |
+| **Total** | **About 30 to 42 minutes** | **About 61 to 88 minutes** |
+
+The seconds for each object come from thin evidence in the reviewed research on [other hidden-object games](../research/hidden-object-games.md) (RB-02). The newcomer pace rests on one game maker's guess. RB-02's own totals count 76 finds and leave out arrivals, so use the totals here. The level progression [compares 4, 5, 6 and 10 levels](gameplay/level-progression.md#case-length). Five is the strongest alternative.
 
 ## Story requirements from gameplay
 
@@ -164,23 +186,25 @@ The Story Orchestrator owns the world, characters, creature rules and case plots
 
 ## Interface needs
 
-The UI/UX Designer owns the design. The first version needs a case selection screen, scene view with zoom, object list, hint control, case file, cutscene controls and settings.
+The UI/UX Designer owns the design, and the reviewed [interface direction](../ui/interface-direction.md) proposes the screens and controls. The first version needs a case selection screen, scene view with zoom, object list, hint control, case file, cutscene controls and settings.
 
 The list and controls must never cover a required object. The case file is a readable record of traces and story summaries. It is not a deduction system.
 
 ## Accessibility
 
-These are the proposed minimums for the first playable slice:
+These are the proposed minimums for the first playable slice. The reviewed [accessibility requirements](../ui/accessibility.md) give the numbers and a check for each one. That page proposes 19 of its 30 requirements for the slice, one of them only if Joff agrees to the collect setting. It leaves separate volumes and softer sudden sounds for launch, but we keep both here.
 
-- Text size can be changed, and text has strong contrast.
+- Text size can be changed, and all text meets the size and contrast limits in AX-08 and AX-09.
+- All text can be read aloud in each launch language.
 - Subtitles are on by default and name the speaker.
 - Color is never the only clue, and no required information is given by sound alone.
-- Zoom works with one finger or one mouse button.
-- Flashing, screen shake and sudden loud sounds can be turned off.
-- Music, effects and voice have separate volume controls.
-- Hint speed can be set to No wait.
+- Single taps or clicks can do everything, including zooming and moving the view.
+- Unsafe flashing never appears, whatever the settings. A setting to turn it off would come too late for someone's first seizure.
+- Screen shake and sudden loud sounds can be turned off.
+- Music, effects, ambience, voice and reading aloud have separate volume controls.
+- Hint speed can be set to No wait, and the game offers this at first launch.
 
-Hidden-object games depend on sight. Research should find out what can be done for players with low vision, and we should state honestly what the game cannot support.
+Hidden-object games depend on sight. Zoom, strong hints and reading aloud should let many players with low vision finish a case, but some people with very little sight may still be unable to search. **A blind player cannot play the search**, and we should say so before anyone buys the game. The accessibility page proposes [what we can offer instead](../ui/accessibility.md#what-we-can-offer-blind-players).
 
 ## Audio needs
 
@@ -190,19 +214,19 @@ The Audio and Sound Designer owns the direction. The design needs ambience for e
 
 | Situation | Proposed behavior |
 |---|---|
-| The player leaves in the middle of a level | Every find, the recharge time left and any hint in use are saved, and the level resumes where it stopped |
+| The player leaves in the middle of a level | Every find and opened container, the recharge and pause time left, and any hint in use are saved. The level resumes there, at the starting zoom |
 | The player taps an object already found | Nothing happens, and it does not count as a mistake |
-| Two overlapping objects are tapped | The front object is chosen unless only the rear one is still needed |
-| A hint is used while the scene is zoomed in | The view moves out if the object is off screen |
+| A tap could belong to two objects | Only things still unfound or unopened count. The one whose visible shape contains the tap reacts. If there is none, and the tap is inside more than one tap area, the one with the nearest square center reacts. At 9 mm, a scene passes only if the tap areas of things still unfound or unopened do not overlap. The rules page gives the [full order](gameplay/hidden-object-rules.md#2-a-tap-has-one-result) |
+| A hint is used while the scene is zoomed in | The view centers on the hint circle and zooms out only as far as needed to show the part inside the picture. One press of a separate return control goes back to the place and zoom the player last chose. The second step uses the zoom the player last chose, centers on the object, and zooms out only if its outline does not fit. If the whole circle, or the whole outline at the zoom the player last chose, is already in view, nothing moves |
 | The hinted object is in a closed container | Step two marks the container, then the object once it is open |
 | The recharge ends while a hint is still in use | The hint button finishes the current hint first |
-| The player finds the trace before finishing the list | The trace is saved, and the level ends when the list is complete |
-| A level is replayed | Case progress and recorded traces do not change |
+| The player finds the trace before finishing the list | The trace is saved, but its meaning is shown only at the end. The level ends when the list is complete |
+| A level is replayed | It plays no cutscene and has its own save. Case progress and recorded traces do not change |
 
 ## Questions for playtests
 
 1. Is asking for a trace after the list exciting, or does it feel like a delay?
-2. Do 10 to 14 objects hold attention for a whole level?
+2. Do 10 to 12 objects hold attention for a whole level?
 3. Is returning to a changed place satisfying, or does it feel reused?
 4. Do name descriptions help players without making the search too easy?
 5. Do players remember the case after a break of several days?
@@ -210,4 +234,4 @@ The Audio and Sound Designer owns the direction. The design needs ambience for e
 7. Does a 30-second or 45-second recharge feel fair to people who rely on hints? Record how long they sit idle, especially with one listed object left.
 8. Can players with low vision or slower movement finish a level comfortably with the hint speed setting? Also record how many players who do not need No wait turn it on.
 
-A paper test with a stopwatch could give an early answer to question 6. Questions 7 and 8 need timed play in software, which needs Joff's permission ([Q-004](../management/open-questions.md)). No test is scheduled.
+The rules page has a written [paper test plan](gameplay/hidden-object-rules.md#paper-test-plan) that could give early answers to questions 1 and 6. It needs eight people who have not seen the scenes, so it needs Joff's permission. Questions 7 and 8 need timed play in software, which also needs his permission ([Q-004](../management/open-questions.md)). The [testing plan](../playtesting/qa-and-playtest-plan.md#what-each-question-gets) gives each question a test round. No test is scheduled.

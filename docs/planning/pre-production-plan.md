@@ -1,48 +1,57 @@
 # BAKAS Pre-production Plan
 
-**Owner:** Game Planning Lead. **Version:** 0.2, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.3, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Pre-production ends when Joff can decide, from evidence, whether to plan a first playable slice. This plan lists the choices he needs to make, the research behind them, and what is missing for the 25-topic proposal in section 25 of the master prompt.
 
 The [roadmap](../management/roadmap.md) holds milestones, dependencies, review gates and risks. The [Decision Register](../management/decision-register.md) and [Open Questions](../management/open-questions.md) hold the official records. All options and recommendations here are **PROPOSED**.
 
-**No outside research has been done for this version.** The leans below come from the master prompt and design reasoning. Stage 4 must test them before Joff is asked to decide.
+**Reviewed research now informs most of the leans below, but Joff has approved none of them.** Seven of the ten [research briefs](#research-needed) have a reviewed page. An eighth has a reviewed method, but its image test is not authorized. The last two, on engines and audio, have no result on `main`. A review checks that a page is sound. It does not approve what the page recommends.
 
 ## Decisions for Joff
 
-None of these is needed to finish Stage 2. They are grouped in the order that avoids redoing work.
+Stage 5 brings these to Joff together, with the evidence for each. They are grouped in the order that avoids redoing work.
 
 ### First: who, where and on what screen
 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
-| Target audience | Filipino players first; hidden-object players worldwide first; horror fans first | Filipino players first, with hidden-object players elsewhere second | Evidence that the first group is too small or rarely plays this genre |
-| Age rating | All ages; teen; mature | Teen | Themes a case cannot tell honestly at that rating |
-| Setting | Late 1990s to early 2000s; present day; an earlier period | Late 1990s to early 2000s, as the master prompt suggests | Weak period references, or a story that needs phones and internet |
-| Platforms | Phones and tablets first; PC first; both at launch | Phones and tablets first, with scenes designed for touch | Audience research, store costs, or scenes that are unreadable on a phone |
+| Target audience | Filipino players first; hidden-object players worldwide first; horror fans first | Filipino players first, with hidden-object players elsewhere second | A survey or store test showing that the first group rarely plays or pays for this genre. [RB-01](../research/players-and-platforms.md) supports the lean for story, language and testing, but not as an income plan |
+| Age rating | All ages; teen; mature | Teen | Themes a case cannot tell honestly at that rating. [RB-06](../research/folklore/sensitive-themes.md#age-rating) warns that even a cigarette could raise it |
+| Setting | Late 1990s to early 2000s; present day; an earlier period | Late 1990s to early 2000s, as the master prompt suggests. [RB-05](../research/period-references.md) proposes naming 1998 or 1999, because mobile phones spread fast after that. This plan proposes no region | A story that needs phones and internet, or a region whose folklore and period references do not fit together |
+| Platforms | Phones and tablets first; PC first; both at launch | Phones and tablets first, with scenes designed for touch. RB-01 supports phones strongly and is unclear on tablets | Current device data for likely players, or scenes that are unreadable on a phone |
+| Smallest supported phone | About the size of an iPhone SE; about the size of a Galaxy A07; no small phones, if PC comes first | The iPhone SE size, as a working assumption | What likely players own, and whether close views leave enough of each place to see |
+| Screen direction | Sideways only; sideways and upright | Sideways only at launch, as [RB-10](../ui/accessibility.md#decisions-this-needs) proposes | A trial composition that works upright, or the needs of players whose phone is fixed upright |
 | Launch languages | Filipino and English; English only; Filipino only | Filipino and English | Translation cost, or test results on object names |
 
-**Platforms belong in this first group.** The smallest screen limits how small an object can be, how many fit in a scene and how the art is framed. Launch language is missing from the master prompt's open list, but it changes object names, text space, subtitles and voice.
+**Settle the platform, smallest phone and screen direction before anyone frames a scene.** The smallest screen limits how small an object can be, how much of a place fits in the picture and [how many objects fit](../design/gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone): with 9 mm tap areas, 10 to 12 on an iPhone SE or up to 14 on a Galaxy A07. Launch language is missing from the master prompt's open list, but it changes object names, text space, subtitles and voice.
 
 ### Second: the story foundation
 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
-| Supernatural rules | Creatures live secretly among people; they are rare and unproven; each region has its own rules | None yet; the Story Orchestrator should propose after folklore research | Conflicts between regional traditions |
+| Supernatural rules | Creatures live secretly among people; they are rare and unproven; each region has its own rules | None yet; the Story Orchestrator should propose. [RB-04](../research/folklore/case-traditions.md) found several conflicting regional versions of each creature, so each case needs one named place | A reader from the chosen place who disputes the version we follow |
 | Protagonist | A local investigator; a journalist or researcher; a returning family member; a small team | None yet; the choice must give a natural reason to search every place | A concept that cannot travel between regions |
 
 ### Third: how it plays
 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
-| Hidden-object rules | List and trace; list only; several equal modes | List and trace, with unlimited recharging hints | Test results showing the trace adds delay |
-| Case length | Fewer than six levels; six levels; more than six levels | 6 levels. The original target of 45 to 65 minutes is untested and under review. | Player expectations at the chosen price and platform |
+| Hidden-object rules | [List, then trace; evidence on the list; trace question from the start](../design/gameplay/hidden-object-rules.md#the-choice-for-joff) | List, then trace, with unlimited recharging hints | Test results showing that the trace feels like a delay |
+| Collecting a hinted object with the hint button | [A setting that is off by default; always on; never](../design/gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button) | The setting | Players who need it and miss it, or others who use it and skip the search |
+| Case length | Five levels; six levels; eight to ten levels | Six levels, with no length in minutes. The [margin over five is small](../design/gameplay/level-progression.md#case-length) | Timed play by both kinds of player, a first case with only five true discoveries, and player expectations at the chosen price and platform |
+
+**No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 30 to 42 minutes and a newcomer about 61 to 88. Both are untested.
+
+Do not promise a length or set scope, budget or price from these numbers until a paper test has timed both kinds of player. That test needs Joff's permission if it involves people outside the team.
+
+The [Game Design Document](../design/game-design-document.md#case-length) shows the calculation. The [level progression](../design/gameplay/level-progression.md#case-length) compares 4, 5, 6 and 10 levels.
 
 ### Fourth: how it looks and tells the story
 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
-| Art direction | Two or three distinct directions, shown with real images | None; an approved comparison must come first | How each direction holds up in a searchable scene |
+| Art direction | Two or three distinct directions, shown with real images | None; an approved comparison must come first. Joff is OK with the forest image as a reference if the world and assets can stay consistent with it ([D-034](../management/decision-register.md#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)). Nobody has shown that yet | How each direction holds up in a searchable scene |
 | Cutscene format | Dialogue scenes only; a mix of stills, motion comics and dialogue; full animation | The mix, with a limit on new images | Measured cost and character drift |
 
 ### Fifth: how it is built, heard and used
@@ -51,91 +60,90 @@ None of these is needed to finish Stage 2. They are grouped in the order that av
 |---|---|---|---|
 | Engine and architecture | To be shortlisted by the Technical Architect | None | Platforms, scene needs and content tools |
 | Audio direction | Licensed, commissioned or generated sources; with or without voices | None | Rights, cost and language choice |
-| Interface direction | Controls that look like objects in the case; plain controls that stay out of the way; a mix | None; it must follow the chosen art direction | Readability on the smallest screen, and accessibility findings |
+| Interface direction | Controls that look like objects in the case; plain controls that stay out of the way; a mix | A mix, as the reviewed [interface direction](../ui/interface-direction.md) proposes: plain controls during the search, and a mark from the trace that carries into the case file. No choice is needed until there is an art direction | Readability on the smallest screen, and accessibility findings |
 
 ### Sixth: how much to make, and how to release it
 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
-| Slice scope, budget and schedule | One level; two linked levels; a short complete case | One level with two cutscenes, described in [slice and MVP](#slice-and-mvp); no budget or schedule yet | Results of the two early tests below |
-| MVP scope | One complete case; several shorter cases | One complete case of 6 levels | Slice cost, and what players expect for the price |
-| Monetization and distribution | One purchase; free first case with paid cases; free with ads | None, but do not design energy limits or paid hints | Audience and platform research |
+| Slice scope, budget and schedule | One level; two linked levels; a short complete case | One level with two cutscenes, described in [slice and MVP](#slice-and-mvp); no budget or schedule yet | Results of the early tests below, and the slice's cost |
+| MVP scope | One complete case; several shorter cases | One complete case of 6 levels, with no length promised | Slice cost, timed play, and what players expect for the price |
+| Monetization and distribution | One purchase; free first case with paid cases; free with ads | None, but do not design energy limits or paid hints | [RB-01](../research/players-and-platforms.md#what-this-means-for-bakas) compares the options on thin evidence. A price test or a measured share of paying players would say more |
 
-## Two permissions needed earlier
+## Permissions needed earlier
 
-Both are small tests that inform a larger decision. Neither is approved, and neither starts from this document.
+Each of these informs a larger decision. None is approved, and none starts from this document.
 
-1. **Concept images during Stage 4.** Joff cannot compare art directions without seeing them, and section 17 calls its consistency test "approved". We need his permission to make a limited set of test images, with a fixed cost, before the art decision.
-2. **A small gameplay test before the slice plan.** Hint timing, object size and the trace cannot be judged on paper alone. We recommend a throwaway test with simple art before paying for slice-quality art. Paper tests can start without any software.
+1. **Concept images during Stage 4.** Joff cannot compare art directions without seeing them, and section 17 calls its consistency test "approved". The team needs his permission for a limited set of test images. He has already been asked about the first two images of the forest study, so do not repeat that question. The section 17 test and the comparison of art directions are separate requests ([Q-003](../management/open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)).
+2. **A paper test with invited people.** It would give a first answer on the trace, the hint pause and the time for each find. It needs [eight people who have not seen the scenes](../design/gameplay/hidden-object-rules.md#paper-test-plan) and a person to draw two scenes by hand. It also needs named people to run the sessions and hold the testers' details. Agents cannot stand in for any of them. **The written test does not yet separate experienced players from newcomers, so it cannot settle case length as it stands.** Its owners should add that split before Joff is asked. Contact with local readers is a separate part of the same request ([Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it)).
+3. **A small gameplay test before the slice plan.** Tap accuracy, zoom and hint waits cannot be judged on paper. We recommend a throwaway test with simple art before paying for slice-quality art ([Q-004](../management/open-questions.md#for-joff-before-specific-work-starts)).
 
 ## Research needed
 
-Each brief should follow section 13 of the master prompt: several credible sources, conflicts shown, limits stated, and a clear use for BAKAS.
+Each brief should follow section 13 of the master prompt: several credible sources, conflicts shown, limits stated, and a clear use for BAKAS. "Reviewed" means that an independent reviewer passed the page. **Joff has approved none of the recommendations in these pages.**
 
-| ID | Question | Lead | Informs |
-|---|---|---|---|
-| RB-01 | Who plays hidden-object and story games among Filipino players and worldwide, on which devices, and how do they pay? | Research Lead | Audience, platforms, monetization |
-| RB-02 | What do good and bad hidden-object games teach us about lists, hints, difficulty, scene density and story pacing? | Research Lead, Gameplay Designer | Rules, case length |
-| RB-03 | How large and distinct must an object be on a phone, tablet and PC? | Gameplay Designer, UI/UX Designer | Platforms, art, accessibility |
-| RB-04 | For each of the five preliminary cases, which regions tell the story, how do versions differ, and which sources support them? | Folklore Researcher | Supernatural rules, cases |
-| RB-05 | What did homes, roads, vehicles, clothing, work and technology look like in candidate regions and years? | Research Lead | Setting, art |
-| RB-06 | Which case themes could cause harm or raise the age rating? | Folklore Researcher | Case selection, age rating |
-| RB-07 | Can we keep one character and one place consistent across several images, at what cost and with what records? | Art Director | Art direction, cutscenes, budget |
-| RB-08 | Which engines suit the chosen platforms, zoomable scenes, tap areas, cutscenes, languages and content tools? | Technical Architect | Engine, architecture |
-| RB-09 | What are realistic sources, rights and costs for music, sound and voice? | Audio and Sound Designer | Audio, budget |
-| RB-10 | Which accessibility practices work for games that depend on searching a picture? | Accessibility Specialist, UI/UX Designer | Rules, interface |
+| ID | Question | Lead | Informs | Status |
+|---|---|---|---|---|
+| RB-01 | Who plays hidden-object and story games among Filipino players and worldwide, on which devices, and how do they pay? | Research Lead | Audience, platforms, monetization | Reviewed: [players and platforms](../research/players-and-platforms.md) |
+| RB-02 | What do good and bad hidden-object games teach us about lists, hints, difficulty, scene density and story pacing? | Research Lead | Rules, case length | Reviewed: [other hidden-object games](../research/hidden-object-games.md) |
+| RB-03 | How large and distinct must an object be on a phone, tablet and PC? | UI/UX Designer | Platforms, art, accessibility | Reviewed: [object size](../ui/object-size.md). Calculated, with no device test |
+| RB-04 | For each of the five preliminary cases, which regions tell the story, how do versions differ, and which sources support them? | Folklore Researcher | Supernatural rules, cases | Reviewed: [case traditions](../research/folklore/case-traditions.md) |
+| RB-05 | What did homes, roads, vehicles, clothing, work and technology look like in candidate regions and years? | Research Lead | Setting, art | Reviewed: [period references](../research/period-references.md) |
+| RB-06 | Which case themes could cause harm or raise the age rating? | Folklore Researcher | Case selection, age rating | Reviewed: [sensitive themes](../research/folklore/sensitive-themes.md) |
+| RB-07 | Can we keep one character and one place consistent across several images, at what cost and with what records? | Art Director | Art direction, cutscenes, budget | Method reviewed: [consistency strategy](../art/consistency-strategy.md). Image test not authorized |
+| RB-08 | Which engines suit the chosen platforms, zoomable scenes, tap areas, cutscenes, languages and content tools? | Technical Architect | Engine, architecture | No result on `main` |
+| RB-09 | What are realistic sources, rights and costs for music, sound and voice? | Audio and Sound Designer | Audio, budget | No result on `main` |
+| RB-10 | Which accessibility practices work for games that depend on searching a picture? | Accessibility Specialist, UI/UX Designer | Rules, interface | Reviewed: [accessibility requirements](../ui/accessibility.md). No player has tested them |
 
 The historical, cultural and visual reviewers check this research. They do not lead it, so each finding gets an independent review.
 
-Four points need care in RB-04 and RB-06. They are concerns to check, not findings:
+**All five preliminary cases touch real harm.** RB-06 rates *Ang Iyak* and *Hatinggabi* as the highest risk. It rates the other three as medium, each with safeguards. [Sensitive themes](../research/folklore/sensitive-themes.md#short-answer) names who could be hurt and what lowers the risk.
 
-- Creature stories can attach stigma to real provinces and communities.
-- *Ang Iyak* involves a crying infant and may touch on child death.
-- *Huling Biyahe* and *Hatinggabi* involve disappearances, which also have a real political history in the Philippines.
-- *Ang Puno* and *Ang Nawawalang Barangay* may touch on land, displacement or Indigenous communities.
+**No community member has read these pages.** For any case, a reader from the chosen town or province should read it before it is final, and [each of the five also needs other readers](../research/folklore/sensitive-themes.md#people-who-should-read-a-case-before-it-is-final). Contacting anyone needs Joff's approval.
 
 ## Section 25 coverage
 
-"Draft" means a first proposal exists. "Direction only" means the master prompt gives guidance and no option has been developed.
+**Joff has approved no topic.** The "Now" column uses these states:
+
+- **Reviewed:** a specialist's page passed independent review and is on `main`.
+- **Outline:** a first version exists, but no specialist's page on `main` develops it.
+- **Direction only:** the master prompt gives guidance, and no option has been developed.
 
 | # | Topic | Now | Still needed | Lead |
 |---|---|---|---|---|
-| 1 | Game vision and identity | Draft in [vision](vision.md) | Joff's response | Game Planning Lead |
-| 2 | Creative pillars | Draft in [pillars](creative-pillars.md) | Joff's response to the review questions | Game Planning Lead |
-| 3 | Target audience | Draft lean | RB-01 | Research Lead |
-| 4 | Hidden-object specification | Draft in [GDD](../design/game-design-document.md) | RB-02, RB-03, paper test | Gameplay Designer |
-| 5 | Difficulty and hints | Draft in GDD | RB-02, playtest | Gameplay Designer |
-| 6 | Case and level progression | Draft in GDD | One case mapped to the 6-level shape | Gameplay Designer, Story Orchestrator |
-| 7 | Cutscene options | Draft comparison in GDD | RB-07, cost for each format | Cutscene Director |
-| 8 | Worldbuilding | Open | RB-04, then two or three rule sets | Story Orchestrator |
+| 1 | Game vision and identity | Outline in [vision](vision.md) | Joff's response | Game Planning Lead |
+| 2 | Creative pillars | Outline in [pillars](creative-pillars.md) | Joff's response to the review questions | Game Planning Lead |
+| 3 | Target audience | Reviewed: [RB-01](../research/players-and-platforms.md) | Joff's choice; we found no public survey of Filipino hidden-object players | Research Lead |
+| 4 | Hidden-object specification | Reviewed: [hidden-object rules](../design/gameplay/hidden-object-rules.md) | Smallest phone; paper test | Gameplay Designer |
+| 5 | Difficulty and hints | Reviewed: [hidden-object rules](../design/gameplay/hidden-object-rules.md#8-hints) and [level map](../design/gameplay/level-progression.md#level-map) | Paper test, then a software test of the 30-second recharge | Gameplay Designer |
+| 6 | Case and level progression | Reviewed: [level progression](../design/gameplay/level-progression.md) | One case mapped to the 6-level shape | Gameplay Designer, Story Orchestrator |
+| 7 | Cutscene options | Outline: comparison in [GDD](../design/game-design-document.md#cutscenes) | The RB-07 image test, cost for each format | Cutscene Director |
+| 8 | Worldbuilding | Open. The folklore evidence (RB-04) is reviewed | Two or three rule sets | Story Orchestrator |
 | 9 | Protagonist concepts | Open, four starting types | Two or three developed concepts | Story Orchestrator |
-| 10 | Narrative structure | Requirements in GDD | Case outline and overall story options | Story Orchestrator |
-| 11 | Folklore research | Not started | RB-04, RB-06 | Folklore Researcher |
-| 12 | Art direction options | Not started | Concept image permission, then two or three directions | Art Director |
-| 13 | Character and environment consistency | Direction only | RB-07 | Art Director |
-| 14 | Asset production pipeline | Direction only | RB-07, storage and record format | Art Director, Technical Architect |
-| 15 | Audio direction | Needs listed in GDD | RB-09 | Audio and Sound Designer |
-| 16 | UI/UX direction | Needs listed in GDD | Screen flow after the platform choice | UI/UX Designer |
-| 17 | Accessibility | Draft minimums in GDD | RB-10 | Accessibility Specialist |
-| 18 | Engine and platform options | Platform lean only | RB-01, RB-03, RB-08 | Technical Architect |
+| 10 | Narrative structure | Outline: requirements in [GDD](../design/game-design-document.md#story-requirements-from-gameplay). The first case proposals are in review and not published | A reviewed case outline and overall story options | Story Orchestrator |
+| 11 | Folklore research | Reviewed: [RB-04](../research/folklore/case-traditions.md) and [RB-06](../research/folklore/sensitive-themes.md) | A named place for each case, and local readers | Folklore Researcher |
+| 12 | Art direction options | Written options are held until Q-027 is answered; none on `main` | Joff's answer on the license (Q-027), then permission for comparison images | Art Director |
+| 13 | Character and environment consistency | Reviewed: [written method](../art/consistency-strategy.md). Untested | Permission for the image test | Art Director |
+| 14 | Asset production pipeline | A written draft is held until Q-027 is answered; none on `main` | RB-07, storage and record format | Art Director, Technical Architect |
+| 15 | Audio direction | Outline: needs listed in [GDD](../design/game-design-document.md#audio-needs) | RB-09 | Audio and Sound Designer |
+| 16 | UI/UX direction | Reviewed: [interface direction](../ui/interface-direction.md) | Art direction, smallest phone, tests on devices | UI/UX Designer |
+| 17 | Accessibility | Reviewed: [accessibility requirements](../ui/accessibility.md) | Joff's answers to its [five decisions](../ui/accessibility.md#decisions-this-needs); tests with disabled players | Accessibility Specialist |
+| 18 | Engine and platform options | Platform evidence reviewed (RB-01 and RB-03). Engine open | RB-08 | Technical Architect |
 | 19 | Architecture options | Direction only | RB-08 | Technical Architect |
-| 20 | Vertical-slice scope | Draft below | Case choice, cost estimate | Game Planning Lead |
-| 21 | MVP scope | Draft below | Case length and cost evidence | Game Planning Lead |
-| 22 | Production roadmap | Draft in [roadmap](../management/roadmap.md) | Schedule and budget after the slice estimate | Project Manager |
-| 23 | QA and playtesting | Playtest questions in GDD | Test plan and access to human players | QA and Playtesting |
-| 24 | Risks and dependencies | Draft in roadmap | Updates from each discipline | Project Manager |
-| 25 | Outstanding decisions | Draft above | Evidence for each choice | Project Manager, Canon and Documentation Steward |
+| 20 | Vertical-slice scope | Outline below. QA's [acceptance criteria](../playtesting/qa-and-playtest-plan.md#proposed-criteria-for-accepting-the-slice) are reviewed | Case choice, cost estimate | Game Planning Lead |
+| 21 | MVP scope | Outline below | Case length and cost evidence | Game Planning Lead |
+| 22 | Production roadmap | Outline in [roadmap](../management/roadmap.md) | Schedule and budget after the slice estimate | Project Manager |
+| 23 | QA and playtesting | Reviewed: [QA and playtesting plan](../playtesting/qa-and-playtest-plan.md) | Permission to invite people, and someone to run sessions | QA and Playtesting |
+| 24 | Risks and dependencies | Outline in roadmap | Updates from each discipline | Project Manager |
+| 25 | Outstanding decisions | Listed above | Evidence for each choice | Project Manager, Canon and Documentation Steward |
 
-**Stage 4's starting list does not cover every topic.** Section 24 names seven roles, and the master prompt allows more specialists when they are needed. We recommend adding these at the point where their work begins:
+**Three roles outside Stage 4's starting list have no result on `main` yet.** Section 24 names seven roles, and the master prompt allows more when they are needed. The [Agent Registry](../management/agent-registry.md#role-threads) says who has started.
 
-| Add | When | For |
+| Role | When to start | For |
 |---|---|---|
-| UI/UX Designer and Accessibility Specialist | At the start of RB-03 | RB-03, RB-10 and topics 16 and 17; their object-size findings inform the platform choice |
-| Technical Architect | When RB-01 and RB-03 have platform evidence | RB-08 and topics 14, 18 and 19 |
-| Cutscene Director | When RB-07 starts | Topic 7, so cutscene formats and image consistency are costed together |
+| Technical Architect | Now possible: RB-01 and RB-03 have given their platform evidence | RB-08 and topics 14, 18 and 19 |
+| Cutscene Director | When the RB-07 image test starts | Topic 7, so cutscene formats and image consistency are costed together |
 | Audio and Sound Designer | When the setting proposal is ready for review | RB-09 and topic 15 |
-| QA and Playtesting | When the gameplay rules enter review | Topic 23, including access to human players |
-| Historical, cultural and visual reviewers | When the first work in their field is ready | Independent review of RB-04 to RB-07 |
 
 ## Slice and MVP
 
@@ -146,12 +154,17 @@ The slice proves quality. The MVP proves that a whole case works. Neither is aut
 | Purpose | Test whether the art, play and story work together at final quality | Test whether players finish a case and want another |
 | Levels | 1 | 6 |
 | Environments | 1 | 4, with 2 revisited in a changed state |
-| Finds | 12 listed objects and 1 trace | 70 listed objects and 6 traces |
+| Finds | 12 listed objects and 1 trace | 68 listed objects and 6 traces |
+| Extra pictures | 1 close view of the trace and 1 open container | 6 close views of traces and 4 open containers |
 | Cutscenes | 2: an opening and a follow-up | 7 |
-| Systems | List, trace, one contained object, hint, zoom, simple case file, save, pause and skip, basic settings | The same, plus silhouettes, case selection and replay |
+| Systems | List, trace, one contained object, hint, zoom, simple case file, save, pause and skip, and the [first-launch settings](../ui/accessibility.md#before-the-first-scene) (the collect setting only if Joff agrees) | The same, plus silhouettes, case selection and replay |
 | Audio | Ambience for the scene, sounds for a find, a wrong tap and a trace, and music for the cutscenes | The same for all 4 environments, with music for the whole case |
 | Characters | One character shown in both cutscenes, from different angles and in different light | All of the case's characters, each with an approved reference sheet |
 | Left out | Silhouettes, puzzles, scoring, other cases | Scoring, alternate lists, additional cases |
+
+The object counts assume a phone as small as the iPhone SE and 9 mm tap areas.
+
+**The slice is the size of a middle level, not a first level.** It has 12 objects and a container, because a first level would leave containers untested. Its players will not have played earlier levels, so the slice must teach searching, hints and containers itself. The strongest alternative is a true first level with 10 objects and no container. It is easier to learn and could become level 1 of the MVP, but it proves less.
 
 The slice covers each element listed in section 26 of the master prompt. Two checks show whether the art stays consistent:
 
@@ -162,11 +175,13 @@ The slice ends by unlocking a next-location card, so progression can be tested w
 
 ### Which case comes first
 
-**The lean is Case 002, *Huling Biyahe*.** It has a small situation, a clear human question, and a benchmark scene already described in section 17. Its creature can also stay unseen.
+**The lean is Case 002, *Huling Biyahe*, with conditions.** It has a small situation, a clear human question, and a benchmark scene already described in section 17. Its creature can also stay unseen. RB-04 supports it as a first case under [eight conditions](../research/folklore/case-traditions.md#is-it-a-sound-first-case), because its subject comes close to real violence. *Ang Puno* is the strongest alternative.
 
-Its weakness is the setting of that scene. A wide, dark, rainy road has few natural objects and poor visibility for searching. We recommend a close view of the waiting shed and tricycle, where belongings, posters and lamplight give players something fair to search. The Gameplay Designer should check this against an indoor scene from Case 001, *Hatinggabi*, before Joff chooses.
+**We propose a small, lit indoor place for the first playable level.** The benchmark scene is a wide, dark, rainy road with few natural objects and poor visibility for searching. The Gameplay Designer [compared a close view of the waiting shed with an indoor kitchen corner](../design/gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level). The indoor place has simpler light, more surfaces and enough objects for two visits. This comparison used written layouts only, and players may find the outdoor scene more exciting.
 
-This choice depends on folklore research. If RB-04 or RB-06 finds a serious problem with the case, choose another.
+This does not reject *Huling Biyahe*. The case can open on the road in a cutscene and begin play indoors, if the story gives a true reason for that place. The shed can still appear in a later level. The slice should be indoors too, because the shed suits a level with 10 objects and no container.
+
+**The region is OPEN, and the evidence points in different directions.** Period photos favor Central Visayas (RB-05). [Folklore](../research/folklore/case-traditions.md#is-it-a-sound-first-case) favors Mindoro or Bohol, depending on the creature. Each region also has its own recent violence, which a local reader must weigh first.
 
 ## Ready to leave pre-production
 
