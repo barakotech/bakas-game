@@ -1,10 +1,10 @@
 # Period and region references (RB-05)
 
-**Owner:** Research Lead · Pre-production, 27 Dec 2026 · Revised after two historical reviews; independently reviewed 27 Dec 2026
+**Owner:** Research Lead · Pre-production, 27 Dec 2026 · Independently reviewed 27 Dec 2026, including the section on everyday life
 
 **The evidence supports the late 1990s for isolation, but the exact year matters: a story in 1998 has few phones, while one in 2001 has millions of people texting.** In 1998 about half of rural homes had no electricity and 3% had a telephone. Of the regions we compared, Central Visayas (Bohol, Cebu, Negros Oriental) had the most photos viewable online, but most date from 2002 to 2006 and many are copyrighted. We found no dated photo of a waiting shed, and none of a tricycle between about 1970 and 2002.
 
-This report informs Q-005 (when and where) in [Open Questions](../management/open-questions.md) and tests the proposed lean, D-028. It covers three regions and two other periods, then lists dated references for the Art Director. `SRC-` links open the source; the [source registry](source-registry.md) records its reliability. Recommendations are **PROPOSED**. Folklore is not covered here and should weigh heavily in the choice of region.
+This report informs Q-005 (when and where) in [Open Questions](../management/open-questions.md) and tests the proposed lean, D-028. It covers three regions, two other periods and everyday life in the late 1990s, then lists dated references for the Art Director. `SRC-` links open the source; the [source registry](source-registry.md) records its reliability. Recommendations are **PROPOSED**. Folklore is not covered here and should weigh heavily in the choice of region.
 
 ## How the lean holds up
 
@@ -77,6 +77,43 @@ Eastern Visayas (Leyte and Samar) is the darkest Visayas region, with 47.5% on e
 
 Around 1970, passenger tricycles were already at work in Bohol and Albay (photos below). In 1990 about 55% of all homes had electric light and 43% used kerosene (calculated from SRC-070). Isolation would be easy to believe. We found only two useful street photos, however, and did not research the politics of the 1970s and 1980s, which a story set then could not ignore.
 
+## Everyday life in the late 1990s
+
+Evidence from another year or province is a stand-in, not proof for the place and year the game chooses.
+
+### Photographers worked in parks and plazas and at celebrations
+
+- **Roving photographers worked across Negros Oriental.** A Dumaguete site remembers the *maniniyot* in city parks and "in various gathering places across the province", paid a small fee. It gives no dates ([SRC-131](https://www.memoryvisuals.com/about)).
+- **Most dated accounts are of city photographers.** One in Bacolod began in 1990 with a film camera in the plaza, and also took birthdays and weddings ([SRC-132](https://www.panaynews.net/the-click-of-tradition-how-bacolods-photographers-keep-memories-alive)). One in Davao, working since 1980, took weddings, graduations and ID photos ([SRC-133](https://davaotoday.com/headline/davaos-legacy-photographers-still-capturing-printing-memories-in-a-digital-age)). Juanita Reyes has photographed visitors at Luneta, Manila, since 1976 ([SRC-134](https://thelasallian.com/2022/12/30/livelihood-through-lens-the-photographers-of-luneta)).
+- **Cameras:** the Davao photographers name Olympus PEN-F and Nikkormat (SRC-133), and Yashica and Minolta ([SRC-136](https://pia.gov.ph/news/an-afternoon-with-the-kodakers)). None is tied to 1998.
+- **Prices:** Bacolod's was once ₱30 a picture (SRC-132). Cebu's went from ₱10 in black and white to ₱50 in color ([SRC-137](https://cebudailynews.inquirer.net/540834/basilica-photographer-finds-lifelong-passion-for-photography-in-cebu)). A Davao photographer who began in 1959 remembers an early rate of one peso for three black-and-white photos (SRC-136). **None gives the year**, so we have no 1998 price.
+- **Prints took time.** In the 1980s, the Cebu photographer waited a week for developing and printing (SRC-137).
+
+**For BAKAS (PROPOSED):** do not state a 1998 print price as fact.
+
+### Rules put numbers and fare tables on tricycles
+
+Rules explain why a tricycle carried signs. A 1994 national circular required an identification number on each unit and a fare table in plain view ([SRC-146](https://batas.org/library/9eae97155dfd)). Maribojoc, Bohol, required the permit to be displayed in 1993 ([SRC-147](https://maribojoc.gov.ph/municipal-ordinance-no14-series-of-1993.html)). By 2005 it wanted numbers inside, in front and behind, and the line's name on the right side ([SRC-148](http://maribojoc.gov.ph/municipal-ordinance-no-35-series-of-2005.html)). Tagbilaran has Bible verses painted on the back of its tricycles, under a rule about 22 years old in December 2014, so from about 1992 ([SRC-149](https://www.christianpost.com/news/filipino-city-law-requires-bible-verse-on-taxis-officials-credit-scripture-for-low-crime-rate-peace.html)).
+
+Sidecars were welded from galvanized sheet and steel bars, according to a 2002 survey in Metro Manila ([SRC-150](https://easts.info/on-line/journal_06/3151.pdf)). In 1983 Cebu's 17 main sidecar makers also supplied Bohol ([SRC-151](https://archium.ateneo.edu/cgi/viewcontent.cgi?article=1700&context=phstudies)).
+
+### The kitchen: wood fire, clay stove, baskets, carried water
+
+- **Leyte, 1980.** A survey of 200 rural homemakers found that a clay stove at table height was the main type: 87% in the east and 66% in the west. A concrete platform came second (7% and 26%). About half stored things in baskets rather than cabinets (46% and 61%). Water was carried in by 44% and 88%. Drawing on studies of 1969 and 1971, the author describes a small hut beside the house, a box of soil holding the fire, a tripod or three stones for the pot, and a bamboo-slat washing area that drains to the ground ([SRC-152](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=osu1487157953418286&disposition=inline), pages 4–5 and table 9).
+- **Central Visayas, 1989.** In rural homes, 96.5% used firewood, 86.3% kerosene and 35.2% electricity ([SRC-153](https://documents1.worldbank.org/curated/en/931061492796631208/pdf/multi-page.pdf), summary tables, page 21).
+- **Luzon, 1998.** Among rural homes without electricity in four provinces, 78.3% owned a clay stove, 64.5% a kerosene lamp and 11.7% a charcoal iron ([SRC-154](https://documents1.worldbank.org/curated/en/765461468776759888/pdf/multi0page.pdf), table 4.13). The year is right, but none of the four is in the Visayas.
+- **Photos.** The best is from Valencia, Negros Oriental, in **2012**: three small stoves on a concrete ledge, blackened pots and a kettle, and coconut husks burning. Its writer says Bohol calls this kitchen a *dapog* ([SRC-155](https://penfires.com/abuhan-the-filipino-traditional-kitchen)). A 2002 photo from Panglao shows a modern kitchen with a gas stove, refrigerator and vacuum flasks, so do not use it for a poor home ([SRC-156](https://gotouring.com/razzledazzle/journal/journalphoto033.html)).
+
+**For BAKAS (PROPOSED):** a Boholano reviewer should check the object names and the layout.
+
+### Lamps, buses and electricity
+
+**Kerosene lamps.** In 1989, 81.2% of rural homes nationwide lit with kerosene, and 58.1% of rural homes bought it at a sari-sari (small neighborhood) store. Stores and peddlers sold it in reused bottles and cans (SRC-153). A Japanese evaluation found that before one electrification project 78% of homes used portable kerosene lamps and only 2% used pressure lamps, the bright type often called Petromax. A portable lamp gave 10 to 15 lumens and a pressure lamp 40 to 100 ([SRC-160](https://www.jica.go.jp/english/activities/evaluation/oda_loan/post/n_files/1565398_2-26_smry.pdf)). **For BAKAS (PROPOSED):** a small lamp makes a small, dim pool of light.
+
+**Buses.** In Cebu in 1983, outlying places had three or four buses a day (SRC-151). The same study says over 97% of Cebu island's people lived in municipalities with ten or more direct trips a day. In 2006, small inland towns in Bohol often had only a few ([SRC-162](https://bohol.ph/article119.html)).
+
+**Electricity.** It depended on where the town was. Bohol I, the cooperative serving about half the island, lists a 2000 award for reaching all its villages ([SRC-163](https://boheco1.com/about-us)). That does not mean every home was connected. The area of the other cooperative, Bohol II, lagged: in 2010, 77.7% of its homes had power, against 96% in Bohol I's ([SRC-164](https://media.rff.org/documents/RFF-DP-16-22-REV.pdf)). The closest evidence that whole villages still lacked power is from the Cebu utility's area, where the share of villages with electricity rose from 81.5% in 1996 to 100% in 2001 (SRC-160).
+
 ## References for the Art Director
 
 The rainy 1998 road is a test scene, not canon (D-030). We opened and looked at every photo listed here.
@@ -121,7 +158,7 @@ In every photo where the layout is clear, the sidecar is on the rider's right.
 
 **Waiting sheds.** They belong in the period: a 1989 bill sought money for one in Loay, Bohol ([SRC-097](https://ldr.senate.gov.ph/bills/house-bill-no-26235-8th-congress-republic)), and a village in Leganes, Iloilo, built a large one at a highway junction in the early 1990s ([SRC-098](https://leganes.gov.ph/barangay-guihaman)). Neither source describes its materials or shape.
 
-**Rights:** use all of these to learn how things looked. Look only: do not trace, paste or feed them into an image tool. "©" photos need the owner's permission for any other use, and CC BY-SA photos carry conditions. "No known restrictions" does not mean public domain. SRC-090 and SRC-094 show students and children, and SRC-087 shows a license plate. We copied no images into the repository.
+**Rights:** use all of these to learn how things looked. Look only: do not trace, paste or feed them into an image tool. "©" photos need the owner's permission for any other use, and CC BY-SA photos carry conditions. Jim Richter's photo pages say "©", but his [home page](https://gotouring.com/razzledazzle/) offers the photos under CC BY 3.0, with credit and a link, and says that nobody pictured signed a release. Check this again before proposing any use beyond looking. "No known restrictions" does not mean public domain. SRC-090 and SRC-094 show students and children, and SRC-087 shows a license plate. We copied no images into the repository.
 
 ### Missing references
 
@@ -133,7 +170,8 @@ In every photo where the layout is clear, the sidecar is on the rider's right.
 6. Everyday clothes of older women, a tricycle driver's clothes, and rain clothing.
 7. Bags, water containers and rain covers from the 1990s. The ones above date from 2002 to 2006.
 8. A close view of everyday slippers or sandals, and any adult's footwear from the 1990s.
-9. Forest plants and forest paths. This page has none; the [forest test references](forest-test-references.md) cover Bilar in 2002 only.
+9. A 1990s village kitchen. The nearest photos are listed under "Everyday life in the late 1990s".
+10. Forest plants and forest paths. This page has none; the [forest test references](forest-test-references.md) cover Bilar in 2002 only.
 
 The [consistency strategy](../art/consistency-strategy.md) (PROPOSED, RB-07, "Sources") requires choosing one locality and finding dated, rights-cleared regional evidence, including for the shed and for the same tricycle construction from multiple sides. Missing evidence blocks the run. We have found neither, and no photo listed here has been cleared for that use.
 
@@ -153,6 +191,7 @@ The [consistency strategy](../art/consistency-strategy.md) (PROPOSED, RB-07, "So
 2. How did barangay officials and police handle a disappearance or death in 1998?
 3. When did mobile signal and electricity reach a given town? National figures cannot say.
 4. Which region best supports the first case's folklore? The Folklore Researcher should answer this.
-5. Can local museums, provincial libraries or family albums fill the photo gaps? That needs contact with outside people, which this brief does not allow.
+5. What did a photo print cost in 1998?
+6. Can local museums, provincial libraries or family albums fill the photo gaps? That needs contact with outside people, which this brief does not allow.
 
 **Limits:** we searched only online and in English. Most photos come from two foreign visitors, who photographed what interested them and mainly around Bohol. "Most photos viewable online" therefore describes what we found, not all archives. The Negros gallery labels a Cadiz photo as Negros Oriental, although Cadiz is in Negros Occidental, so check its place names.
