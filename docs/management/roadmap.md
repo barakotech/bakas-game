@@ -1,6 +1,6 @@
 # BAKAS Roadmap
 
-**Owner:** Project Manager. **Current phase:** pre-production, Stage 2. **Production is not approved.**
+**Owner:** Project Manager. **Current phase:** pre-production. Stage 2 is complete and Stage 3 has not started. **Production is not approved.**
 
 This roadmap orders the work from project setup to a decision on full production. It says what each stage needs, who reviews it, and what only Joff, the project owner, can approve.
 
@@ -13,7 +13,7 @@ This file tracks sequence, status and risks. The [Decision Register](decision-re
 | Milestone | Status | Exit condition |
 |---|---|---|
 | Stage 1: Environment and capability check | Passed 27 Dec 2026 | Joff chose the Orb; repository, models and orchestration checked |
-| Stage 2: Management and documentation | In progress | `AGENTS.md`, initial planning documents, Decision Register, Open Questions, Agent Registry, Skill Registry and this roadmap are independently reviewed and verified on `main` |
+| Stage 2: Management and documentation | Exit condition met 27 Dec 2026 | `AGENTS.md`, initial planning documents, Decision Register, Open Questions, Agent Registry, Skill Registry and this roadmap are independently reviewed and verified on `main` |
 | Stage 3: Agents and skills | Not started | Initial agent definitions and the 29 listed skills are on `main`; a newly started agent has discovered and used them; delegation and reporting procedures and actual model assignments are documented |
 | Stage 4: Research and creative planning | Not started | Every topic in section 25 has sourced findings or a proposal from a named contributor, and each has passed independent review; this includes technical, interface, accessibility, audio and QA specialists |
 | Stage 5: Consolidated pre-production proposal | Not started | One proposal covers the 25 topics in section 25, passes independent review and reaches Joff |
