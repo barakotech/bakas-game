@@ -1,6 +1,6 @@
 # Hidden-object rules
 
-**Owner:** Gameplay Designer. **Version:** 0.21, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Version 0.17 added the container view in section 5 and an untested estimate about real object sizes. Both passed independent review with minor fixes, which version 0.18 applies. The review did not reproduce the estimate. Version 0.19 adds points about the container view from the accessibility check, and a limit of the size estimate. They passed independent review with minor fixes, which version 0.20 applies. Version 0.21 says that the Size, Room and Hint circles checks cover every layout the game offers. That wording passed independent review with minor fixes, which are included. Joff has not approved this page.
+**Owner:** Gameplay Designer. **Version:** 0.22, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Version 0.17 added the container view in section 5 and an untested estimate about real object sizes. Both passed independent review with minor fixes, which version 0.18 applies. The review did not reproduce the estimate. Version 0.19 adds points about the container view from the accessibility check, and a limit of the size estimate. They passed independent review with minor fixes, which version 0.20 applies. Version 0.21 says that the Size, Room and Hint circles checks cover every layout the game offers. That wording passed independent review with minor fixes, which are included. Version 0.22 makes two small edits from the independent reviewer. Joff has not approved this page.
 
 **Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas and comes from small abstract shapes, so 12 ordinary objects may not fit every scene. A larger phone has room for more.
 
@@ -97,7 +97,7 @@ At 9 mm, a scene passes only if the selection areas of live items do not overlap
 
 **A container opens in place by default.** Its contents become live half a second after the opening tap. With reading aloud on, the game says the container's name and that it is open, but never what is inside.
 
-**It opens a container view only if its object fails a measured check in the scene.** Measure at 1× on the smallest supported phone. The object fails if any part of it lies outside the opening or is hidden by the container, or if it is under 5 mm across its short side. Missing the 6 mm aim is not a reason. First try a larger object, then a container that opens toward the player. The scene brief says how each container opens and, for a view, records the measurement and what was tried.
+**It opens a container view only if its object fails a measured check in the scene.** Measure at 1× on the smallest supported phone, in the layout that shows the scene smallest. The object fails if any part of it lies outside the opening or is hidden by the container, or if it is under 5 mm across its short side. Missing the 6 mm aim is not a reason. First try a larger object, then a container that opens toward the player. The scene brief says how each container opens and, for a view, records the measurement and what was tried.
 
 #### The container view
 
@@ -237,8 +237,8 @@ After "Show me", the outline has already given the answer, so the button removes
 | Option | Effect |
 |---|---|
 | **A setting, off by default (recommended here and in RB-10)** | Offered at first launch beside hint speed, and separate from it. Players who need it can finish, and others still touch what they find |
-| Always on (strongest alternative) | Nobody has to discover a setting, but pressing one button becomes an easy habit for everyone |
-| Never | Keeps the tap, but shuts out some switch users and rules out RB-10's later story mode for blind players |
+| Always on | Nobody has to discover a setting, but pressing one button becomes an easy habit for everyone |
+| Never (strongest alternative) | Keeps the tap, but shuts out some switch users and rules out RB-10's later story mode for blind players |
 
 With the setting on:
 
