@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.11, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.13, 27 Dec 2026. **Review:** version 0.10 passed independent review with minor fixes, which version 0.11 made. Version 0.12 covers the pictures in object descriptions and reduced motion. It passed independent review with minor fixes, which version 0.13 makes. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -67,7 +67,7 @@ Contextual puzzles are optional. Use at most one or two in a case, only when the
 
 Object names affect fairness. A player cannot search for a *bilao* without knowing it is a flat woven tray.
 
-The proposal is to keep the Filipino name when it is the natural one. The player can tap any list entry to see a short description and a picture of the object, with no penalty. Whether that picture is a silhouette or a clear drawing is **OPEN**. A clear drawing is fairer to players who cannot read shapes, but it adds 68 drawings to a case. The launch languages are **OPEN**, and the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff) asks for that choice early.
+The proposal is to keep the Filipino name when it is the natural one. The player can tap any list entry to see a short description and a picture of the object, with no penalty. Whether that picture is a clear drawing or a silhouette is **OPEN** ([Q-029](../management/open-questions.md#for-joff-after-stage-4-research)). We expect a clear drawing to help players who find shapes hard to read, but nobody has tested this. A generic case needs 68 description pictures either way, and clear drawings would replace the silhouettes there. The 5 list entries that show a silhouette instead of a name need their silhouettes either way. With silhouettes, those 5 can serve both places, so a generic case needs 68 pictures in all. With clear drawings, it needs 73. The launch languages are **OPEN**, and the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff) asks for that choice early.
 
 ## Mistakes, hints and scoring
 
@@ -157,7 +157,7 @@ A 6-level case needs 7 cutscenes: an opening, five between levels, and a resolut
 
 **We propose a limit of 28 new pieces for a case.** It is provisional until a finished script has been counted and a finished level shows how hard matching pictures is. A first paper count of one unpublished draft case left almost no reserve at 28, so that case may need about 30. These numbers count accepted pieces and rest on assumptions, so do not turn them into a budget.
 
-**Some pictures are outside that limit.** A case also needs 6 level scenes, because two of its 4 environments return in a changed version. It needs 6 close views of traces, 4 pictures of open containers and a reference sheet for each character. If Joff chooses clear drawings for the object descriptions, it needs 68 of those too. Rejected attempts are not counted either, so any approval for images or spending needs its own limit on attempts.
+**Some pictures are outside that limit.** A case also needs 6 level scenes, because two of its 4 environments return in a changed version. It needs 6 close views of traces, 4 pictures of open containers and a reference sheet for each character. It also needs 68 description pictures, whether Joff chooses clear drawings or silhouettes. With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are not counted either, so any approval for images or spending needs its own limit on attempts.
 
 Every cutscene can be paused and skipped, and it has subtitles. A skipped cutscene leaves a short summary in the case file, so the next level still makes sense.
 
@@ -206,7 +206,7 @@ These are the proposed minimums for the first playable slice. The reviewed [acce
 - Controls and objects meet the tap sizes and gaps in AX-18, including its setting for 14 mm tap areas.
 - The game works with the phone's own switch, voice and pointer tools, and the pointer never jumps between hidden objects (AX-21).
 - Flashing, flicker and bold stripes stay within the limits in AX-26, whatever the settings. A setting to turn unsafe flashing off would come too late for someone's first seizure.
-- One setting replaces shake, parallax, animated zoom and sudden movement with fades or cuts, and follows the device's own reduced-motion setting (AX-27).
+- One setting replaces shake, parallax, animated zoom and sudden movement with fades or cuts, and follows the device's own reduced-motion setting (AX-27). In the slice, it also stops all scene movement, such as rain, mist, swaying plants, smoke or a moving curtain.
 - Sudden loud sounds can be turned off.
 - Music, effects, ambience, voice and reading aloud have separate volume controls.
 - Hint speed can be set to No wait.

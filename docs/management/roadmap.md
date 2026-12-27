@@ -116,7 +116,7 @@ The main decisions follow in this order:
 
 1. Setting and time period, target audience, age rating, target platforms, smallest supported phone, screen direction and launch languages.
 2. Supernatural rules and protagonist.
-3. Hidden-object rules and the number of levels in a case. The length of a case in minutes cannot be settled here. Planning it needs experienced hidden-object players and newcomers timed in a finished level on a phone. No finished level can exist before the slice is built, and both the build and the timing need Joff's permission. Only a whole case, played through, shows its real length.
+3. Hidden-object rules and the number of levels in a case. A separate choice here is what picture an object's description shows, a clear drawing or a silhouette ([Q-029](open-questions.md#for-joff-after-stage-4-research)). The length of a case in minutes cannot be settled here. Planning it needs experienced hidden-object players and newcomers timed in a finished level on a phone. No finished level can exist before the slice is built, and both the build and the timing need Joff's permission. Only a whole case, played through, shows its real length.
 4. Art direction, then cutscene format.
 5. Interface direction, audio direction, engine and architecture.
 6. The slice's case, vertical-slice and MVP scope, budget and production schedule, then monetization and distribution. Do not set any MVP scope, budget or price from a case length in minutes until that timing is done.

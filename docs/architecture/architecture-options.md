@@ -108,7 +108,7 @@ Text lives apart, one file for each language, with the same keys:
 | `envelope.name` | Punit na sobre ng liham | Torn letter envelope |
 | `trace-01.question` | Ano ang naiwan dito? | What was left here? |
 
-- **Each object also needs** a description, a plain picture (AX-04), a silhouette, accepted names and its identifying cue. The last two are for reviewers and stay out of the game.
+- **Each object also needs** a description, a picture for it, accepted names and its identifying cue. The picture is either a clear drawing or a silhouette, as Joff chooses (AX-04, Q-029). An object listed as a silhouette needs its silhouette either way. The accepted names and the cue are for reviewers and stay out of the game.
 - **A recorded line** uses the same key as its text, so a missing recording is easy to find.
 - **A trace with several marks** has a list of shapes and centers. **A second object that also counts** gets its own item, which names the entry it completes.
 - **Unlisted props** have an ID and shape, so the checker can count them and keep them outside selection areas. They never react. A prop that partly covers a find does not count toward the total and is not listed here.

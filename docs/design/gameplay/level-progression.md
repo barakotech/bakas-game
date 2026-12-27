@@ -1,6 +1,6 @@
 # Case and level progression
 
-**Owner:** Gameplay Designer. **Version:** 0.11, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.3 on 27 Dec 2026. Version 0.4 updated what the paper test can show. It passed independent review with minor fixes, which version 0.6 applies. Version 0.8 lit the kitchen example with a kerosene lamp and rewrote the comparison to match. It passed independent review with minor fixes, which version 0.9 applies. Version 0.10 updated how the case length table counts cutscene art. It passed independent review with minor fixes, which version 0.11 applies. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.13, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.3 on 27 Dec 2026. Version 0.4 updated what the paper test can show. It passed independent review with minor fixes, which version 0.6 applies. Version 0.8 lit the kitchen example with a kerosene lamp and rewrote the comparison to match. It passed independent review with minor fixes, which version 0.9 applies. Version 0.10 updated how the case length table counts cutscene art. It passed independent review with minor fixes, which version 0.11 applies. Version 0.12 updated the count of description pictures and silhouettes. It passed independent review with minor fixes, which version 0.13 applies. Joff has not approved it.
 
 **Recommendation (PROPOSED):** a case has 6 levels in 4 places, with two places returning changed. The first level should be a small, lit indoor place.
 
@@ -128,7 +128,7 @@ If the story has only five true discoveries, use five levels. Do not add a fille
 | Items with selection areas: 68 listed objects, 6 traces and 4 containers | 78 |
 | Pictures of open containers | 4 |
 | Close views of traces | 6 |
-| Descriptions and silhouettes for listed objects | 68 of each, with text in every launch language |
+| Descriptions for listed objects, each with a picture ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)) | 68 descriptions, with text in every launch language, and 68 pictures. If the pictures are silhouettes, the 5 silhouette entries reuse theirs, so the total stays 68. If they are clear drawings, those entries need 5 silhouettes as well, which makes 73 |
 
 ## Indoor or outdoor for the first level
 

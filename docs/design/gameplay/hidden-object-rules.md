@@ -1,6 +1,6 @@
 # Hidden-object rules
 
-**Owner:** Gameplay Designer. **Version:** 0.14, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.16, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Joff has not approved it.
 
 **Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas. A larger phone has room for more.
 
@@ -84,7 +84,7 @@ At 9 mm, a scene passes only if the selection areas of live items do not overlap
 - At the start, the first entry is chosen. Opening the description of an unfound entry chooses it, and it stays chosen when the description closes.
 - When the chosen object is found, the first unfound entry on the list becomes chosen. When another object is found, the choice stays.
 - While a hint is in use, the choice is locked to its target. Other descriptions can be read, and they say which hint is in use.
-- A description shows the full name, a short text and a silhouette. It is free.
+- A description shows the full name, a short text and a picture of the object. It is free. Whether that picture is a clear drawing or a silhouette is `OPEN` and Joff's choice ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). RB-10 recommends the clear drawing.
 - A **silhouette entry** shows a shape in place of the name. Opening it reveals the name, which then stays on the strip and list for the rest of the level. Reading aloud always gives the name.
 - A **contained object's** entry carries an "inside something" sign, with text or a symbol, because every other entry promises something already visible.
 
@@ -329,7 +329,7 @@ These match the position, overlap and context that the GDD allows. Small size is
 
 **Containers open in place.** RB-03 allows half-size objects in a marked close view. We leave that out of the first case because it adds a second view, a return button and a new picture for each container. Use it if a story needs something small, such as a key.
 
-**The scene brief supplies for each item:** object ID, name, accepted names, identifying cue, description, silhouette, type (named, silhouette, contained, container or trace), any second object that also counts, hiding factors, visible shape, square centre and hint circle. The Technical Architect decides the file format.
+**The scene brief supplies for each item:** object ID, name, accepted names, identifying cue, description, the description's picture (a clear drawing or a silhouette, as Joff chooses), a silhouette if it is a silhouette entry, type (named, silhouette, contained, container or trace), any second object that also counts, hiding factors, visible shape, square centre and hint circle. The Technical Architect decides the file format.
 
 **Before a scene passes,** four fresh readers check the finished picture at phone size. A fresh reader has not seen the place, its layout or its list.
 
@@ -494,4 +494,4 @@ Version 0.7 of the GDD and version 0.4 of the pre-production plan include the ch
 3. **Zoom of 2× or 3×.** At 3×, the picture needs 3,264 pixels across on the iPhone SE, 3,408 on the Galaxy A07 and 12,288 on the desk example. The Technical Architect and Art Director should say what is affordable.
 4. **The master prompt's test road (section 17).** Its slipper, cigarette and broken mirror are too small to find in a wide road view on a phone. Use the road for art tests and cutscenes, and a closer view for play.
 5. **Tap movement of 3 or 4.5 mm.** RB-10 leaves both open. A larger limit helps players with tremor but may turn a short drag into a find.
-6. **The picture in a description.** This page shows a silhouette, and the GDD leaves it open. RB-10 wants a clear drawing that can be enlarged, one for each listed object. That is fairer to players who cannot read shapes, and it adds 68 drawings to a case.
+6. **The picture in a description.** A clear drawing or a silhouette is Joff's choice ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). RB-10 wants a clear drawing that can be enlarged, one for each listed object. We expect that to help players who find shapes hard to read, but nobody has tested it. A generic case needs 68 pictures for its descriptions either way, and clear drawings would replace the silhouettes there. The 5 silhouette entries need their silhouettes either way. With silhouettes, those 5 can serve both places, so a generic case needs 68 pictures in all. With clear drawings, it needs 73.

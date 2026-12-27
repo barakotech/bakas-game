@@ -54,7 +54,7 @@ The [forest check](../research/folklore/forest-test-check.md) reports that one h
 
 We found no Eskaya views on sound, so do not use Eskaya language, songs or rites. [Sensitive Themes](../research/folklore/sensitive-themes.md#sacred-and-restricted-material) flags Kinaray-a ritual specialists in Antique, Panay (Magos 1992, extract), a different community.
 
-Do not present a bird call as a *wakwak* or *kikik*. [SRC-190, Wolff (1972)](https://www.gutenberg.org/cache/epub/40074/pg40074.txt) links these cries to the *unglù*, defined there as a person with a supernatural force who often preys on others. The entries *wakwak* and *kíkik* cover Cebuano speakers without naming Bohol. [People have been killed](../research/folklore/sensitive-themes.md#accusing-a-neighbour) after accusations of being an aswang or practising sorcery.
+Do not present a bird call as a *wakwak* or *kikik*. [SRC-190, Wolff (1972)](https://www.gutenberg.org/cache/epub/40074/pg40074.txt) links these cries to the *unglù*, defined there as a person with a supernatural force who often preys on others. The entries *wakwak* and *kíkik* cover Cebuano speakers without naming Bohol. Putong (1965, p. 66) records the *wakwak* belief in Bohol. [People have been killed](../research/folklore/sensitive-themes.md#accusing-a-neighbour) after accusations of being an aswang or practising sorcery.
 
 Do not use an infant's cry without the content note and the off or replace setting that [Sensitive Themes](../research/folklore/sensitive-themes.md#infant-death-pregnancy-and-abortion) proposes. Exclude rites, prayers, invocations, imitations, sacred-site recordings and borrowed ceremonial music from any community. Unknown restrictions mean hold, not permission. Everyday public sounds, such as a church bell across town, are not excluded but need the same local check. Protected forest access also remains unresolved.
 
@@ -173,7 +173,7 @@ Reconsider synthesis if text becomes too variable for complete recorded coverage
 | Interaction variants | 3 finds, 2 misses, 2 hint steps, 1 trace, 1 container, 1 completion | 0 |
 | Handling and movement matched to pictures | 0 | 2–4 |
 | Original music | A: 0. B: 2–3 short variations | 2 related short pieces, about one minute total. Each piece ends cleanly, and the place continues while the player reads. |
-| Acted dialogue | 0 | 0; allow 2–4 partial or 8–16 full lines per spoken language for comparison |
-| Reader clips per language | About 190 if numbers are joined to phrases, or 220 if recorded whole, including shared settings and two first-launch lines | 8–16 text units |
+| Acted dialogue | 0 | 0 recommended. For comparison, allow 2–4 lines for partial acting or 8–16 for full acting. These are totals per spoken language across both cutscenes, not per person. |
+| Reader clips per language | About 190 if numbers are joined to phrases, or 220 if recorded whole, including shared settings and two first-launch lines | 8–16 text units per language across both cutscenes. Count each speaker turn or narration passage once, including the spoken name when the speaker changes. |
 
 Reader allowance: 24 names and descriptions, about 27 hint lines (two each for 12 objects and the trace, plus one for the contents of the container), about 111 other prompts and states including both first-launch lines, and 30 to 60 number clips. That gives 162 + 30 = 192 or 162 + 60 = 222 before cutscenes. This is a count from the draft interface page, with some wording still guessed. One text unit may span several subtitle cards. Replace estimates with a string inventory and cutscene lengths after scope review. No scene cues or production work follow from this estimate.

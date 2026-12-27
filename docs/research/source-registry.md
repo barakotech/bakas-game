@@ -8,7 +8,7 @@ Each source used in BAKAS research has one permanent `SRC-` number. We opened ev
 
 "Undated" means the page shows no date. Unless a row says otherwise, we opened it on 27 Dec 2026.
 
-Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-194.
+Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-196.
 
 ## Players, platforms and money (RB-01)
 
@@ -213,8 +213,8 @@ These rows record what each page says. They are not legal advice and do not clea
 | SRC-186 | European Broadcasting Union, [R 128, version 5](https://tech.ebu.ch/publications/r128) ([PDF](https://tech.ebu.ch/docs/r/r128.pdf)) | Nov 2023, Europe | Average loudness of a whole programme; true peak limit; pointer to streaming guidance | A for the recommendation, which is written for broadcasting, not games. We read the PDF |
 | SRC-187 | Microsoft, [XBOX Accessibility Guideline 106, screen narration](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-106-screen-narration), implementation guidelines | Modified 7 Dec 2026 | Recorded narration as a fallback | A for the guideline. It prefers the platform's screen reader, then a speech synthesizer, and calls recorded files "a fallback but not ideal" |
 | SRC-188 | Godot Engine, [issue 126385](https://github.com/godotengine/godot/issues/126385) | 12 Dec 2026, Godot 4.8 | VoiceOver on iPhone | C: one user's detailed report, labeled 'needs testing'; seen on a real iPhone, but the detailed evidence comes from a simulator. The [engine comparison](../architecture/engine-comparison.md) describes conflicting evidence |
-| SRC-189 | Cecilio Putong, [Bohol and Its People](https://memory.nhcp.gov.ph/wp-content/uploads/2024/03/Putong-Bohol-and-its-People-1965.pdf), pp. 63 and 68–71 | 1965, Bohol | Gongs, drums, music and singing in local customs and stories | B: local history; it calls the beliefs on pp. 68–71 superstitions, but presents the dance on p. 63 as a custom. Read as scanned text. Refer to the Folklore Researcher |
-| SRC-190 | John U. Wolff, [A Dictionary of Cebuano Visayan](https://www.gutenberg.org/ebooks/40074), sections 3.0 and 5.213 and the entries *wakwak* and *kíkik* | 1972, Cebuano speakers, including Bohol | Pronunciation; the *wakwak* and *kíkik* bird calls and the beliefs attached to them | A for Cebuano words as recorded then; it rarely names an island. Refer beliefs to the Folklore Researcher |
+| SRC-189 | Cecilio Putong, [Bohol and Its People](https://memory.nhcp.gov.ph/wp-content/uploads/2024/03/Putong-Bohol-and-its-People-1965.pdf), pp. 63, 66 and 68–71 | 1965, Bohol | Gongs, drums, music and singing in local customs and stories; the *wakwak* belief in Bohol | B: local history; it calls the beliefs on pp. 66 and 68–71 superstitions, but presents the dance on p. 63 as a custom. Read as scanned text. Refer to the Folklore Researcher |
+| SRC-190 | John U. Wolff, [A Dictionary of Cebuano Visayan](https://www.gutenberg.org/ebooks/40074), sections 3.0 and 5.213 and the entries *wakwak*, *kíkik*, *hálad*, *dúlut*, *hárang*, *plasíbu* and *kalagkálag* | 1972, Cebuano speakers, including Bohol | Pronunciation; the *wakwak* and *kíkik* bird calls and the beliefs attached to them; offerings to the dead, mostly food, around All Souls' Day | A for Cebuano words as recorded then. None of the seven entries names an island, so they do not show that a belief or custom was found in Bohol. Refer beliefs to the Folklore Researcher |
 | SRC-191 | The Aswang Project, [The Sukdan of Northern Bohol](https://www.aswangproject.com/sukdan-northern-bohol), section "Ritual Objects and Their Uses" | 7 Sept 2026, on Anonang, Inabanga, Bohol | Sounds of ritual objects | B: secondary account by Jordan Clark of Aparece's 2007 study, which we have not opened; the Folklore Researcher uses it only as a finding aid |
 
 ## Cutscene subtitles (requested for the cutscene format comparison)
@@ -223,3 +223,12 @@ These rows record what each page says. They are not legal advice and do not clea
 |---|---|---|---|---|
 | SRC-192 | Netflix Partner Help Center, [Filipino Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/4480978897939-Filipino-Timed-Text-Style-Guide), section 14 | First published 25 Feb 2022, latest change 7 July 2025 | Upper limit for Filipino subtitle speed: up to 17 characters a second for adult programs | A for the company's own rule. It is one company's rule for television and film, not evidence about our players |
 | SRC-193 | Netflix Partner Help Center, [English (USA) Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide), sections I.14 and II.17 | Latest change 19 Dec 2025 | Upper limit for English subtitle speed: up to 20 characters a second for adult programs | A for the company's own rule. It is one company's rule for television and film, not evidence about our players |
+
+## Customs around All Saints' and All Souls' Day
+
+The dictionary in SRC-190 also covers this topic for Cebuano speakers. Putong (SRC-189, p. 63) describes grave visits, cleaning, decoration and prayers in Bohol on 1 November, but no food offering. Refer beliefs to the Folklore Researcher.
+
+| ID | Source | Date and region | Used for | Reliability |
+|---|---|---|---|---|
+| SRC-194 | National Museum of the Philippines, Ethnology Division, [Undas 2021 (Atang)](https://www.nationalmuseum.gov.ph/2021/11/02/undas) | 2 Nov 2021, mainly the Ilocos region | Food offered to the dead, around All Souls' Day and on other occasions | B: a short museum text that cites no sources. It describes the Ilocano practice in detail, gives only the names *alay* for Tagalogs and *halad* for Cebuanos, and does not mention Bohol |
+| SRC-195 | Bryce Ken Abellon, SunStar Cebu, [The food traditions that keep 'Kalag-kalag' alive](https://www.sunstar.com.ph/cebu/the-food-traditions-that-keep-kalag-kalag-alive) | 3 Nov 2026, Cebu | Food set aside on altars or at graves on 1 and 2 November | B: newspaper feature that interviews one grandmother from Santander, Cebu. The reporter, not the grandmother, says that some households do this, and does not mention Bohol |

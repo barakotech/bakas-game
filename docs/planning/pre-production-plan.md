@@ -1,6 +1,6 @@
 # BAKAS Pre-production Plan
 
-**Owner:** Game Planning Lead. **Version:** 0.8, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.9, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Pre-production ends when Joff can decide, from evidence, whether to plan a first playable slice. This plan lists the choices he needs to make, the research behind them, and what is missing for the 25-topic proposal in section 25 of the master prompt.
 
@@ -39,6 +39,7 @@ Stage 5 brings these to Joff together, with the evidence for each. They are grou
 |---|---|---|---|
 | Hidden-object rules | [List, then trace; evidence on the list; trace question from the start](../design/gameplay/hidden-object-rules.md#the-choice-for-joff) | List, then trace, with unlimited recharging hints | Test results showing that the trace feels like a delay |
 | Collecting a hinted object with the hint button | [A setting that is off by default; always on; never](../design/gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button) | The setting | Players who need it and miss it, or others who use it and skip the search |
+| Picture in an object description ([Q-029](../management/open-questions.md#for-joff-after-stage-4-research)) | A clear drawing; a silhouette | A clear drawing, as [RB-10](../ui/accessibility.md#decisions-this-needs) proposes | How much more work a clear drawing takes than a silhouette, or tests showing that players manage with silhouettes. The slice needs 12 pictures either way. A generic case needs 73 with clear drawings, or 68 with silhouettes |
 | Number of levels in a case | Five levels; six levels; eight to ten levels | Six levels, with no length in minutes. The [margin over five is small](../design/gameplay/level-progression.md#case-length) | Timed play by both kinds of player, a first case with only five true discoveries, and player expectations at the chosen price and platform |
 
 **No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 30 to 42 minutes and a newcomer about 61 to 88. Both are untested.
@@ -129,7 +130,7 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 14 | Asset production pipeline | The technical part is reviewed: [the path of a picture into the game](../architecture/architecture-options.md#the-path-of-a-picture-into-the-game-topic-14). A written draft of the rest is held until Q-027 is answered | RB-07, and Joff's choice of storage | Art Director, Technical Architect |
 | 15 | Audio direction | Reviewed: [audio research](../audio/audio-research.md). This is a proposal, not a finished audio direction | Joff's choice of direction and acting ([Q-017](../management/open-questions.md#for-joff-after-stage-4-research)); rights for each asset; Filipino reading on iPhone; checks by local readers ([Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it)) | Audio and Sound Designer |
 | 16 | UI/UX direction | Reviewed: [interface direction](../ui/interface-direction.md) | Art direction, smallest phone, tests on devices | UI/UX Designer |
-| 17 | Accessibility | Reviewed: [accessibility requirements](../ui/accessibility.md) | Joff's answers to its [five decisions](../ui/accessibility.md#decisions-this-needs); tests with disabled players | Accessibility Specialist |
+| 17 | Accessibility | Reviewed: [accessibility requirements](../ui/accessibility.md) | Joff's answers to its [six decisions](../ui/accessibility.md#decisions-this-needs); tests with disabled players | Accessibility Specialist |
 | 18 | Engine and platform options | Reviewed: [engine comparison](../architecture/engine-comparison.md). No engine has been run | Joff's choice of platforms (Q-008); permission for the phone tests, then his choice of engine (Q-018) | Technical Architect |
 | 19 | Architecture options | Reviewed: [architecture options](../architecture/architecture-options.md). Nothing is built | The phone test of one cutscene shot, then Joff's choice (Q-018) | Technical Architect |
 | 20 | Vertical-slice scope | Outline below. QA's [acceptance criteria](../playtesting/qa-and-playtest-plan.md#proposed-criteria-for-accepting-the-slice) are reviewed | Case choice, cost estimate | Game Planning Lead |
@@ -149,15 +150,19 @@ The slice proves quality. The MVP proves that a whole case works. Neither is aut
 | Levels | 1 | 6 |
 | Environments | 1 | 4, with 2 revisited in a changed state |
 | Finds | 12 listed objects and 1 trace | 68 listed objects and 6 traces |
-| Extra pictures | 1 close view of the trace and 1 open container | 6 close views of traces and 4 open containers |
+| Extra pictures | 1 close view of the trace, 1 open container and 12 description pictures. **Not decided:** clear drawings or silhouettes | 6 close views of traces, 4 open containers and 68 description pictures, one for each listed object. **Not decided:** clear drawings or silhouettes |
 | Cutscenes | 2: an opening and a follow-up | 7 |
 | [New cutscene art](../narrative/cutscenes/format-comparison.md#the-first-playable-level) | With the recommended format, about 9 pieces, with a limit of 10 | With the recommended format, about 21 pieces, with a provisional limit of 28 |
-| Systems | List, trace, one contained object, hint, zoom, simple case file, save, pause and skip, and the [first-launch settings](../ui/accessibility.md#before-the-first-scene) (the collect setting only if Joff agrees) | The same, plus silhouettes, case selection and replay |
+| Systems | List, trace, one contained object, hint, zoom, simple case file, save, pause and skip, and the [first-launch settings](../ui/accessibility.md#before-the-first-scene) (the collect setting only if Joff agrees) | The same, plus list entries that show a silhouette instead of a name, case selection and replay |
 | Audio | Ambience for the scene, the [feedback sounds](../design/game-design-document.md#audio-needs), music for the cutscenes, and all text read aloud in each launch language | The same for all 4 environments and all 7 cutscenes |
 | Characters | Two people, each with an approved reference sheet. One appears in both cutscenes, from different angles and in different light. The other joins them in one cutscene for a conversation, in two poses drawn from different angles | All of the case's characters, each with an approved reference sheet |
-| Left out | Silhouettes, puzzles, scoring, other cases | Scoring, alternate lists, additional cases |
+| Left out | List entries that show a silhouette instead of a name, puzzles, scoring, other cases | Scoring, alternate lists, additional cases |
 
 The object counts assume a phone as small as the iPhone SE and 9 mm tap areas.
+
+The description pictures are for the descriptions that open from the object list. Each listed object needs one either way. If Joff chooses clear drawings, they replace silhouettes that would also have to be made. In the MVP, the 5 list entries that show a silhouette instead of a name need their silhouettes either way. With silhouettes, those 5 can serve both places, so a generic case needs 68 pictures in all. With clear drawings, it needs 73. Description pictures are separate from the objects painted into the scenes and from the new cutscene art, so do not count them toward the limits of 10 and 28. The 68 comes from the generic six-level case. A real case needs one picture for each object it lists.
+
+**Every description in the slice still has a picture.** The slice leaves out only the list entries that hide an object's name behind a silhouette. Whether the picture in a description is a silhouette or a clear drawing is **OPEN** ([Q-029](../management/open-questions.md#for-joff-after-stage-4-research)).
 
 **The slice is the size of a middle level, not a first level.** It has 12 objects and a container, because a first level would leave containers untested. Its players will not have played earlier levels, so the slice must teach searching, hints and containers itself. The strongest alternative is a true first level with 10 objects and no container. It is easier to learn and could become level 1 of the MVP, but it proves less.
 
