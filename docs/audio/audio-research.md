@@ -1,6 +1,6 @@
 # What should players hear while they search?
 
-Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · Reviewed research, `PROPOSED`. Joff has not chosen a direction.
+Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · Reviewed research, `PROPOSED`. The 10-object revision passed independent review. The container view additions passed independent review with minor fixes, now applied. Joff has not chosen a direction.
 
 **PROPOSED for Stage 5: let players hear the place during search. Save original music for the cutscenes. The first playable level has two.** Give the trace, the discovery that changes what the player knows, its own quiet sound. A player should be able to finish with sound off.
 
@@ -70,14 +70,15 @@ Keep place sounds clearly different from this family. No place sound may come fr
 | Wrong tap | A softer blunt touch without the stroke; do not overlap the sound on rapid taps; every wrong tap still shows its ring | Small ring at the tap, gone within half a second. No penalty. |
 | Hint | One soft sweep for the area, a tighter double touch for the outline | Named target, broad circle then exact outline. No directional listening. |
 | Trace | A page lift and settle, distinct even on an early tap. Reserve the break in ambience for the explanation. | Unique mark and neutral acknowledgment if early. Save it, then show the close view, explanation and case-file entry at the normal reveal. |
-| Container opens | One soft opening slide, neither a find nor a miss | The container is drawn open and stays open |
+| Container opens | Reuse the soft opening slide once, whether the container opens in place or in a larger view. Replay it on re-entry. Neither a find nor a miss. | Open in place by default. If the object would be hidden or too small under [rule 5](../design/gameplay/hidden-object-rules.md#5-containers), show the larger picture with “Back to the scene”. The container stays drawn open in the scene. |
+| Return from container view | One new, softer settling sound on return, without a closing click. Keep it below speech and the find or hint sound. | Restore the scene's position and zoom. After a find, mark the object for one second, then return automatically and check the container. If it was the last listed object, go straight to the trace question or explanation. |
 | Level complete | One brief closing stamp | The screen says Tapos na ang antas / Level complete |
 
-The [interface direction](../ui/interface-direction.md#feedback-still-works-with-sound-off) uses the same sounds.
+Reuse the [interface direction](../ui/interface-direction.md#feedback-still-works-with-sound-off) sounds for finds, wrong taps and hints in the view. A wrong tap leaves the view open. For a hint targeting the contents, the first step frames the visible picture and shows “It is in here.” The second outlines the object.
 
 Rotate variants without immediate repeats. Stagger long background loops with different lengths and irregular rests. Never stack wrong taps over a find. Speech comes first. Lower music, ambience and effects under it, including under the phone's own screen reader, and bring them back gradually. When effects compete, play trace, find, hint, then miss.
 
-Never drop a spoken find, trace or hint message: show it at once, and read it when the current line ends. A new press or change of focus stops the current line. Keep pending messages available. Finish a description before announcing an offer of help. Avoid simultaneous reader and actor delivery.
+Never drop a spoken find, trace or hint message: show it at once, and read it when the current line ends. A new press, or a change of focus made by the player, stops the current line. A change of focus that the game makes when a container view opens or closes never does, so the found object's name and the return message are always finished. Keep pending messages available. Finish a description before announcing an offer of help. Avoid simultaneous reader and actor delivery.
 
 Pause stops all game sound, including the place, but the reader still works in the pause menu. A confirmed skip ends the cutscene's sound. If cutscene replay is added later, speech, captions and music restart together. No shock peaks or mandatory timed listening.
 
@@ -140,7 +141,7 @@ Test all three on a real iPhone, offline, in both languages, as part of test T1 
 | Human reader, bundled clips (recommended) | Assume 600–1,200 Filipino words at 120 words/minute. At 64 kb/s mono, 300–600 seconds × 8 kB/s = 2.4–4.8 MB before overhead. The low end may be too small; recalculate from the text inventory. A comparable English set roughly doubles this. New text needs pickups. | Contract for recorded performance, editing, interactive reuse and distribution. No cloning or public stems. Do not commit clips to the public repository unless cleared. Native Filipino speakers can check every line before release, and a reader from the chosen community can check local names. Script length and encoding quality untested. |
 | Bundled offline synthesis | Handles revised text. [SRC-178, Asis/QnSub, QnVoice Filipino model card](https://huggingface.co/CholoAsis/qnvoice-filipino-voxcpm2-gguf/raw/main/README.md), file table: two weights plus synthetic reference total 2,080,258,482 bytes, about 2.08 GB before runtime. This is one example, not a minimum. | Maker lists Apache 2.0 weights and commercial reference/output use with mandatory Asis (2026) paper citation for in-app synthesis with that reference. Preserve license and applicable notices. Verify runtime, reference redistribution and provenance separately. Short phrases only in maker tests; listener ratings and Taglish evaluation pending. [SRC-179, Meta MMS Tagalog](https://huggingface.co/facebook/mms-tts-tgl/raw/main/README.md) is CC BY-NC 4.0, so exclude commercial bundling absent other permission. |
 
-**PROPOSED:** inventory menus, settings, instructions, labels, descriptions, both hints, trace, captions, dialogue and case file by language. Also list the restart notice, the Na-update / Updated label, the offer of help and "Not now", save and loading messages, skip confirmation and summaries, the return summary, spoken names for symbol buttons, speaker names, and any health or content notice. Decide whether numbers such as "3 sa 12" and "12 s" are joined from clips or recorded whole, and have local listeners check them. Include every reachable count, status and combined phrase. Test stop, replay, long Filipino lines, mixed names and changes of focus.
+**PROPOSED:** inventory menus, settings, instructions, labels, descriptions, both hints, trace, captions, dialogue and case file by language. Also list the restart notice, the Na-update / Updated label, the offer of help and "Not now", save and loading messages, skip confirmation and summaries, the return summary, spoken names for symbol buttons, speaker names, and any health or content notice. Decide whether numbers such as "3 sa 10" and "12 s" are joined from clips or recorded whole, and have local listeners check them. Include every reachable count, status and combined phrase. Test stop, replay, long Filipino lines, mixed names and changes of focus.
 
 **Recording is our recommendation for now, not the ideal.** [SRC-187, Microsoft XAG 106](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-106-screen-narration) prefers the platform screen reader, then a speech synthesizer. It treats recordings as a fallback and asks for adjustable pace and pitch. We propose that fallback because we cannot count on a Filipino voice offline. Test whether clips stay clear when sped up. No text ships without its clip, and a missing clip must never be silent: use the phone's voice, or a recorded line saying that the text cannot be read.
 
@@ -164,16 +165,22 @@ Reconsider synthesis if text becomes too variable for complete recorded coverage
 
 ### How much sound would one slice need?
 
-**PROPOSED planning estimate for A**, based on the [one-level comparison](../planning/pre-production-plan.md): one environment, 12 finds, one container, one trace and two cutscenes. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
+**PROPOSED planning estimate for A**, based on the [one-level comparison](../planning/pre-production-plan.md): one environment, 10 listed objects, one container, counted here as one that opens in a container view, although that is not decided, one separate trace and two cutscenes. The trace brings the total to 11 finds. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
 
 | Type | Level | Both cutscenes together, additional |
 |---|---:|---:|
 | Continuous backgrounds | 2 near/far layers | 0–2 if perspective changes |
 | Intermittent place details | 4–6 | 0–2 |
-| Interaction variants | 3 finds, 2 misses, 2 hint steps, 1 trace, 1 container, 1 completion | 0 |
+| Interaction variants | 3 finds, 2 misses, 2 hint steps, 1 trace, 1 container opening, 1 return, 1 completion | 0 |
 | Handling and movement matched to pictures | 0 | 2–4 |
 | Original music | A: 0. B: 2–3 short variations | 2 related short pieces, about one minute total. Each piece ends cleanly, and the place continues while the player reads. |
 | Acted dialogue | 0 | 0 recommended. For comparison, allow 2–4 lines for partial acting or 8–16 for full acting. These are totals per spoken language across both cutscenes, not per person. |
-| Reader clips per language | About 190 if numbers are joined to phrases, or 220 if recorded whole, including shared settings and two first-launch lines | 8–16 text units per language across both cutscenes. Count each speaker turn or narration passage once, including the spoken name when the speaker changes. |
+| Reader clips per language | About 189 if numbers are joined to phrases, or 219 if recorded whole, including shared settings, two first-launch lines and one container view | 8–16 text units per language across both cutscenes. Count each speaker turn or narration passage once, including the spoken name when the speaker changes. |
 
-Reader allowance: 24 names and descriptions, about 27 hint lines (two each for 12 objects and the trace, plus one for the contents of the container), about 111 other prompts and states including both first-launch lines, and 30 to 60 number clips. That gives 162 + 30 = 192 or 162 + 60 = 222 before cutscenes. This is a count from the draft interface page, with some wording still guessed. One text unit may span several subtitle cards. Replace estimates with a string inventory and cutscene lengths after scope review. No scene cues or production work follow from this estimate.
+Reader allowance per language: 20 clips for the 10 listed objects (one name and one description each), about 23 hint lines (two each for the 10 objects and the trace, plus one for the contents of the container), about 111 other prompts and states including both first-launch lines, and five extra container view clips. That gives 159 before numbers. With 30 or 60 number clips, the totals before cutscenes are 159 + 30 = 189 or 159 + 60 = 219.
+
+**PROPOSED five extra clips:** “[Container name] is open” (one line), “Choose Back to the scene to return” (instruction), “Back to the scene” (control label), “It is in here” (first hint inside the view, distinct from the existing contents outline hint) and “You are back in the scene.” Opening never names or locates the hidden object. Reuse the same clips on repeat visits.
+
+If a hint closes the view, announce the return before the hint. After a find, read the existing object name first. The view never waits for speech, and closing it never cuts off the name. For the last listed object, follow the name with the existing trace question or explanation instead of the return line.
+
+These estimates use the draft interface and rules, with some wording still guessed. One text unit may span several subtitle cards. Replace estimates with a string inventory and cutscene lengths after scope review. No scene cues or production work follow from this estimate.

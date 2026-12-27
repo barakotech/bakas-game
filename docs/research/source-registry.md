@@ -8,7 +8,7 @@ Each source used in BAKAS research has one permanent `SRC-` number. We opened ev
 
 "Undated" means the page shows no date. Unless a row says otherwise, we opened it on 27 Dec 2026.
 
-Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-196.
+Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-198.
 
 ## Players, platforms and money (RB-01)
 
@@ -232,3 +232,5 @@ The dictionary in SRC-190 also covers this topic for Cebuano speakers. Putong (S
 |---|---|---|---|---|
 | SRC-194 | National Museum of the Philippines, Ethnology Division, [Undas 2021 (Atang)](https://www.nationalmuseum.gov.ph/2021/11/02/undas) | 2 Nov 2021, mainly the Ilocos region | Food offered to the dead, around All Souls' Day and on other occasions | B: a short museum text that cites no sources. It describes the Ilocano practice in detail, gives only the names *alay* for Tagalogs and *halad* for Cebuanos, and does not mention Bohol |
 | SRC-195 | Bryce Ken Abellon, SunStar Cebu, [The food traditions that keep 'Kalag-kalag' alive](https://www.sunstar.com.ph/cebu/the-food-traditions-that-keep-kalag-kalag-alive) | 3 Nov 2026, Cebu | Food set aside on altars or at graves on 1 and 2 November | B: newspaper feature that interviews one grandmother from Santander, Cebu. The reporter, not the grandmother, says that some households do this, and does not mention Bohol |
+| SRC-196 | Jordan Clark, The Aswang Project, [Superstitions and Beliefs Surrounding All Saints/Souls Day in the Philippines](https://www.aswangproject.com/superstitions-and-beliefs-surrounding-all-saints-souls-day-in-the-philippines), entries 4460 and 4461 | 29 Oct 2018, page metadata modified 25 Dec 2026, on Bohol | The *kalagkalag* on the evening of 1 November: a table of food before the altar, long prayers and feasting (entry 4461) | B: second-hand. The page credits its collection to two books by Francisco Demetrio, "Encyclopedia of Philippine Folk Beliefs Vol. 1" (1991) and "Myths & Symbols, Philippines" (1990), without saying which one holds these two entries. We have opened neither. As shown there, the entries give no town, informant or year, and entry 4460 names Bohol in only one sentence. They describe a yearly observance |
+| SRC-197 | Jonathan "Tansyong" Orbuda, I ♥ Tansyong, [Kalag-Kalag in Bohol: Remembering Our Ancestors Through Candles, Food, and Rituals](https://www.ilovetansyong.com/2026/11/kalag-kalag-bohol-ancestral-traditions.html) | 2 Nov 2026, childhood memories of Bohol, no town or years given | Cigars, wine, tobacco, eggs and *suman* set on the dining table for the dead at Kalag-Kalag beside a Catholic novena at the altar | A for one family's practice, as the author remembers it. He says that families differ. It describes a yearly observance. He made his own 2026 offering in a condominium in an unnamed city, "far from the home where I grew up in Bohol" |

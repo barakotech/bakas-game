@@ -1,6 +1,6 @@
 # How small can a find be? (RB-03)
 
-**Owner:** UI/UX Designer · Pre-production, 27 Dec 2026 · Passed independent review · Still PROPOSED
+**Owner:** UI/UX Designer · Pre-production, 27 Dec 2026 · Earlier version passed independent review. The container-view edits passed independent review. Still PROPOSED.
 
 **PROPOSED:** Test the **short side** of the visible identifying shape at **5–6 mm on a phone, 6–7.5 mm on a tablet and 10–12.5 mm on a desk display** at the starting view. Favor the larger end when framing. Separately compare **9 mm and 14 mm square** selection areas. All BAKAS sizes and checks below are proposals.
 
@@ -51,13 +51,13 @@ At 35, 42 and 70 cm, the low-end short sides of 5, 6 and 10 mm each subtend abou
 
 ### 4. Select it
 
-- **Measure:** After scaling and safe insets, take the midpoint of the rectangle in check 2. If it falls outside the piece, use the nearest visible pixel on that piece and record the chosen point. Center a screen-aligned square there. The selection area includes the square and the visible object. Measure the shortest edge-to-edge gap between selection areas active **at the same time**. Include an early trace. Check the closed container first, then deactivate its opening target and check the contents against the targets active in the open view.
+- **Measure:** After scaling and safe insets, take the midpoint of the rectangle in check 2. If it falls outside the piece, use the nearest visible pixel on that piece and record the chosen point. Center a screen-aligned square there. The selection area includes the square and the visible object. Measure the shortest edge-to-edge gap between selection areas active **at the same time**. Include an early trace. Check the closed container first. If it opens in place, deactivate its opening target and check the contents against other live scene targets. If it opens a [container view](../design/gameplay/hidden-object-rules.md#the-container-view), check the contents there as the only find. Keep the entire selection area clear of Back to the scene and all other controls, including at the largest text size with 14 mm controls. In the scene the open container hides its contents and stays live until the find. Recheck its open shape, square, spacing and hint circle. It must cover no other find.
 - **Pass:** The entire square fits. Use the larger of the trial side (9 or 14 mm) and platform default above, with at least 24 CSS px on web. Keep the same placement budget for mouse. Leave at least 2 mm between simultaneous targets for different actions, or 8 dp on Android if larger. Marks that all complete the same find, such as several footprints for one trace, may share space because the outcome is identical. Check their combined area against every other active target. Check Apple control padding separately.
 - **If it fails:** Reframe, move the finds or separate their views. Never clip padding or let it take a neighbor's pixels. Record which trial failed.
 
 **A larger setting needs its own placement check.** Two aligned 9 mm squares with a 2 mm gap have centers 11 mm apart. At 14 mm they overlap by 3 mm. To keep the gap they need centers 16 mm apart. Do not promise a 14 mm setting on a 9 mm layout without rechecking the scene at both sizes.
 
-**PROPOSED (Q-012):** The [GDD](../design/game-design-document.md#states-the-design-must-handle) and gameplay rules agree on which object reacts. Only things still unfound or unopened count. A tap inside a visible shape selects that object. If no visible shape contains the tap and several tap areas contain it, the object with the nearest square center reacts. The scene must still pass the spacing check.
+**PROPOSED (Q-012):** Only live items in the current picture count, including an already open container that can still reopen its view. A tap inside a visible shape selects that live item. If no live shape contains the tap and several live tap areas contain it, the item with the nearest square center reacts. The scene must still pass the spacing check.
 
 ## Calculated examples, not device tests
 
@@ -65,7 +65,7 @@ Apple's **Display** sections below supply native resolution and nominal pixels p
 
 **RB-01 comparison (in review):** The iPhone SE is a small physical stress case, not a typical Filipino phone. The low-cost Galaxy A07 tests fewer pixels per mm. Following RB-01, divide its diagonal pixel count by Samsung's nominal 6.7 inches for about 261.87 ppi. This is approximate: Samsung also lists 171.3 mm for the full rectangle, and cutouts reduce usable space. Check actual scaling before applying the Android control floor.
 
-Multiply mm by ppi and divide by 25.4. Round each requirement **up** at the end. The visual columns use the low end of each trial. At 2× scene zoom the same artwork doubles in each dimension. **1× if inspection at 2×** shows the smallest starting short side that reaches the trial size only after zoom. Never use it for ordinary placement.
+Multiply mm by ppi and divide by 25.4. Round each requirement **up** at the end. The visual columns use the low end of each trial. At 2× scene zoom the same artwork doubles in each dimension. **1× if inspection at 2×** shows only the arithmetic of doubling the same artwork. It is not a placement allowance in either picture.
 
 | Display | Native px, ppi | Short side at 1× | Same art at 2× | 1× if inspection at 2× | Second cue at 1× | 9 mm square side at either zoom |
 |---|---|---:|---:|---:|---:|---:|
@@ -87,10 +87,10 @@ Phone example: 5 × 326 ÷ 25.4 = 64.17 px. Twice the unrounded size is 128.35 p
 | iPad | 1792 px | 134 px | 168 px |
 | Studio Display | 4096 px | 81 px | 101 px |
 
-A 100 px shape passes only the lower desk trial and reaches just 28.3 px on the phone, below even the low-end inspection allowance at starting scale.
+A 100 px shape passes only the lower desk trial and reaches just 28.3 px on the phone, below the 65 px minimum even if doubled.
 
 **Selection tradeoff:** With 26 px gaps, the phone picture fits **7 × 4** squares at 9 mm (116 px) but **5 × 3** at 14 mm (14 × 326 ÷ 25.4, rounded up to 180 px). Five larger squares and four gaps use 1004 px across. Three rows and two gaps use 592 px vertically. This is ideal packing, not a recommended count. Three 116 px squares need 400 px on a 360 px shelf. Moving one off the shelf resolves that collision. If extended to controls, 180 px targets would also need a different layout than the example 138 px strip.
 
-**PROPOSED:** Keep ordinary finds, trace and opening affordances readable at 1×. Allow the half-size budget only inside a clearly signposted inspection where a single press opens the enlarged view and the player can return. The entry itself must pass at 1×. Reframe closer before adding mandatory panning. The [GDD](../design/game-design-document.md) trial of 10 to 12 finds plus a trace assumes a phone as small as the iPhone SE and 9 mm tap areas. If that forces collisions, reduce density or compare PC-first rather than shrinking the targets. A close view loses environmental context, so reserve wide views for story beats if needed.
+**PROPOSED:** No half-size budget applies in the scene or the container view. Check every live item at 1× where the player taps it, including both live shapes of a container. The signposted inspection is a separate 16:9 container view, reached by one tap on an openable container. At 1× there, the whole object must be visible, at least 5 mm across its short side on the smallest phone, with its own 9 mm selection area. Aim for 6 mm. Repeat the cue, contrast and sharpness checks at the actual fitted size. For a 3840 px source on the SE, the 5 mm trial needs 227 source px in the scene. The [container view](interface-direction.md#container-view-on-phones) needs 328 at 752 px wide with 9 mm controls and 497 at 496 px wide with 14 mm controls. Use the stricter result if one picture serves both. The [GDD](../design/game-design-document.md) trial of 10 to 12 finds plus a trace assumes a phone as small as the iPhone SE and 9 mm tap areas. If that forces collisions, reduce density or compare PC-first rather than shrinking the targets. A close view loses environmental context, so reserve wide views for story beats if needed.
 
 **OPEN validation:** After permission, compare both visual trials on the smallest candidate devices at normal and enlarged text, with and without zoom. Ask players including people with low vision and limited dexterity to name a pointed-out object, then separately select a known one. Test a 14 mm selection option against 9 mm, varying which comes first across players. Record confusions, misses, neighbor hits and forced zoom by device, language and distance. Revise failures before treating any size as a minimum. No scene, hardware, player or accessibility result is claimed.

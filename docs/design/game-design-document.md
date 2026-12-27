@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.13, 27 Dec 2026. **Review:** version 0.10 passed independent review with minor fixes, which version 0.11 made. Version 0.12 covers the pictures in object descriptions and reduced motion. It passed independent review with minor fixes, which version 0.13 makes. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.16, 27 Dec 2026. **Review:** version 0.10 passed independent review with minor fixes, which version 0.11 made. Version 0.12 covers the pictures in object descriptions and reduced motion. It passed independent review with minor fixes, which version 0.13 made. Version 0.14 covers how many objects may fit in a level. It passed independent review with minor fixes, which version 0.15 makes. Version 0.15 also adds the container view, and that wording passed independent review with minor fixes, which version 0.16 makes. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -29,7 +29,7 @@ The original target was 6 to 9 minutes on a first play. Untested estimates are a
 4. **Understand.** A close view shows the trace and what it means.
 5. **Continue.** The trace joins the case file, and the next cutscene begins.
 
-**The range of 10 to 12 objects depends on the smallest phone we support, which is OPEN** ([Q-008](../management/open-questions.md)). It assumes a phone as small as the iPhone SE and tap areas of 9 mm. If the smallest phone is closer to the Galaxy A07, up to 14 objects fit in most scenes. If every tap area had to be 14 mm, a level would hold only about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07. The rules page shows [how many fit](gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone).
+**The range of 10 to 12 objects depends on the smallest phone we support, which is OPEN** ([Q-008](../management/open-questions.md)). It assumes a phone as small as the iPhone SE and tap areas of 9 mm. If the smallest phone is closer to the Galaxy A07, there is room for up to 14 simple test shapes in most scenes. If every tap area had to be 14 mm, a level would hold only about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07. The rules page shows [how many fit](gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone). Ordinary objects at real sizes can need more room than those shapes, so each scene needs a measured layout before its count is final, whichever phone Joff chooses.
 
 ### The trace
 
@@ -49,7 +49,7 @@ There are two alternatives. The stronger one shows the trace question from the s
 |---|---|---|
 | Listed object | Named in the list and visible in the scene | Most objects in every level |
 | Silhouette | Shown as a shape instead of a name. Opening the entry always gives the name | An occasional variation |
-| Contained object | Inside something that visibly opens, such as a drawer. Its list entry carries an "inside something" sign | At most 2 in a level |
+| Contained object | Inside something that visibly opens, such as a drawer. By default the player sees it in place, inside the open container. If it would be hidden or too small there, the container opens in a [container view](gameplay/hidden-object-rules.md#the-container-view), a separate, larger picture. Its list entry carries an "inside something" sign | At most 2 in a level |
 | Trace | Asked for after the list | Exactly 1 in a level |
 
 Contextual puzzles are optional. Use at most one or two in a case, only when the story calls for them, and always let the player skip them. We propose none in the first case.
@@ -75,13 +75,13 @@ The proposal is to keep the Filipino name when it is the natural one. The player
 |---|---|---|
 | Time limit | None | Optional timed replay after launch |
 | Wrong tap | Small, quiet feedback and no penalty | Short pause after many rapid taps, which would punish players with tremor first; score loss |
-| Repeated taps | For half a second after a control, object or container reacts, more taps there do nothing. The buttons that move the view, list paging and volume steps are exempt, unless a proposed setting for 14 mm tap areas is on | No guard |
+| Repeated taps | For half a second after a control, object or container reacts, more taps there do nothing. When a container view opens or closes, this covers the whole picture. The buttons that move the view, list paging and volume steps are exempt, unless a proposed setting for 14 mm tap areas is on | No guard |
 | Found object | Stays in the picture with an outline and a small check mark | Disappears, which clears the view |
 | Finishing the list | Every listed object is required | A "Move on" button when one or two objects remain |
 | Hint supply | Unlimited, with a recharge of about 30 seconds. One is ready when the level starts and one when the game asks for the trace | Recharge of 45 seconds; fixed number per level; hints earned by finding objects |
 | Hint effect | Two steps for one recharge: the first highlights an area, and the second can show the object after a pause of about 5 seconds, when the player asks for it | No pause; a separate recharge for the second step; one step that shows the object at once |
 | Hint speed setting | Standard (the default), or No wait, which removes the recharge and the pause | More speeds between the two |
-| Stuck player | The game offers help after 90 seconds without a find, an opened container or a hint press. The time counts only while the picture accepts taps. The offer waits until a hint or second step is ready, and a setting turns it off | Wait for the player to ask |
+| Stuck player | The game offers help after 90 seconds without a find, a newly opened container or a hint press. The time counts only while the picture accepts taps. The offer waits until a hint or second step is ready, and a setting turns it off | Wait for the player to ask |
 | Score | None in the MVP | Optional stars or a completion record |
 | Replay | Completed levels can be replayed | Replays with a different object list |
 
@@ -99,9 +99,9 @@ Every rule and number here is **PROPOSED**.
 2. **Step one** circles an area around the object, and starts the recharge and the pause.
 3. **Step two** becomes available after about 5 seconds and marks the object itself. It never needs its own recharge.
 4. **One hint at a time.** The highlight and mark stay until that object is found. The recharge keeps running, but a new hint can start only after that find. Unused hints never add up.
-5. **Closed containers.** Step one highlights the area around the container. Step two marks the container, then marks the object once the player opens it.
+5. **Closed containers.** Step one highlights the area around the container. Step two marks the container, then marks the object once the player opens it. With a container view, both steps mark the container while the scene is open. Inside the view, step one says that the object is in there, and step two marks it.
 6. **The trace.** When the list is complete, a hint is ready at once, whatever the recharge shows.
-7. **Reading, pausing and leaving.** The recharge and pause also run while the list or a description is open, on every device, so slow readers do not wait longer. They stop for the pause menu, settings, the case file, close views and cutscenes, and when the game is in the background. The game saves the time left and any hint in use, so leaving and returning does not skip the wait.
+7. **Reading, pausing and leaving.** The recharge and pause also run while the list, a description or a container view is open, on every device, so slow readers do not wait longer. They stop for the pause menu, settings, the case file, the trace's close view and cutscenes, and when the game is in the background. The game saves the time left and any hint in use, so leaving and returning does not skip the wait.
 8. **Hint speed.** The player can switch between Standard and No wait at any time, with no penalty. Standard is the default. The change applies immediately. After a switch back to Standard, a hint is ready, and the recharge and pause apply from the next step one.
 
 **The pause gives the highlight a purpose.** Without it, a player loses nothing by pressing twice and never looking. The recharge is already running, so the pause does not delay the next hint. The main exception is the last listed object: the trace hint needs no recharge, so the pause before finding that object does delay it.
@@ -132,7 +132,7 @@ A case would have **6 levels in 4 environments**. Two environments return later 
 | 5 | D | 12 | None: silhouettes and containers together | Bring human and supernatural causes together |
 | 6 | B, changed | 10 | None | Deliver the final discovery |
 
-This makes 68 listed objects and 6 traces, or **74 authored finds in a case**. These counts assume a phone as small as the iPhone SE and 9 mm tap areas.
+This makes 68 listed objects and 6 traces, or **74 authored finds in a case**. These counts assume a phone as small as the iPhone SE and 9 mm tap areas. The four levels with 12 objects may not all fit. If all four dropped to 10, a case would have 60 listed objects and 66 finds. By the same untested paces, it would take about 28 to 40 minutes for experienced players and 56 to 80 for newcomers, instead of 30 to 42 and 61 to 88. Keep 68 as a provisional planning figure until the scenes have measured layouts.
 
 **Difficulty rises through how objects are hidden,** because a small phone has little room for more of them. Level 5 is the hardest, so players learn containers in level 4 before the hardest search. Level 6 is easier on purpose so that a hard search does not stall the ending. The strongest alternative keeps the peak in level 4, which gives a longer rest before the ending. The [level map](gameplay/level-progression.md#level-map) counts the easy, medium and hard finds in each level.
 
@@ -157,7 +157,7 @@ A 6-level case needs 7 cutscenes: an opening, five between levels, and a resolut
 
 **We propose a limit of 28 new pieces for a case.** It is provisional until a finished script has been counted and a finished level shows how hard matching pictures is. A first paper count of one unpublished draft case left almost no reserve at 28, so that case may need about 30. These numbers count accepted pieces and rest on assumptions, so do not turn them into a budget.
 
-**Some pictures are outside that limit.** A case also needs 6 level scenes, because two of its 4 environments return in a changed version. It needs 6 close views of traces, 4 pictures of open containers and a reference sheet for each character. It also needs 68 description pictures, whether Joff chooses clear drawings or silhouettes. With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are not counted either, so any approval for images or spending needs its own limit on attempts.
+**Some pictures are outside that limit.** A case also needs 6 level scenes, because two of its 4 environments return in a changed version. It needs 6 close views of traces, 4 pictures of open containers, one more full picture for each container that opens in a separate view, and a reference sheet for each character. It also needs 68 description pictures, whether Joff chooses clear drawings or silhouettes. With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are not counted either, so any approval for images or spending needs its own limit on attempts.
 
 Every cutscene can be paused and skipped, and it has subtitles. A skipped cutscene leaves a short summary in the case file, so the next level still makes sense.
 
@@ -229,11 +229,11 @@ The reviewed [audio research](../audio/audio-research.md) recommends the followi
 
 | Situation | Proposed behavior |
 |---|---|
-| The player leaves in the middle of a level | Every find and opened container, the recharge and pause time left, and any hint in use are saved. The level resumes there, at the starting zoom. **PROPOSED** exception: if an update changes a level's items or trace, an unfinished search in that level [starts again](gameplay/hidden-object-rules.md#11-leaving-and-replaying) |
+| The player leaves in the middle of a level | Every find and opened container, the recharge and pause time left, and any hint in use are saved. The level resumes in the scene, at the starting zoom and with any container view closed. **PROPOSED** exception: if an update changes a level's items or trace, an unfinished search in that level [starts again](gameplay/hidden-object-rules.md#11-leaving-and-replaying) |
 | The player taps an object already found | Nothing happens, and it does not count as a mistake |
 | A tap could belong to two objects | Only things still unfound or unopened count. The one whose visible shape contains the tap reacts. If there is none, and the tap is inside more than one tap area, the one with the nearest square center reacts. At 9 mm, a scene passes only if the tap areas of things still unfound or unopened do not overlap. The rules page gives the [full order](gameplay/hidden-object-rules.md#2-a-tap-has-one-result) |
 | A hint is used while the scene is zoomed in | The view centers on the hint circle and zooms out only as far as needed to show the part inside the picture. One press of a separate return control goes back to the place and zoom the player last chose. The second step uses the zoom the player last chose, centers on the object, and zooms out only if its outline does not fit. If the whole circle, or the whole outline at the zoom the player last chose, is already in view, nothing moves |
-| The hinted object is in a closed container | Step two marks the container, then the object once it is open |
+| The hinted object is in a closed container | Step two marks the container, then the object once it is open. With a container view, the mark is on the container in the scene and on the object in the view |
 | The recharge ends while a hint is still in use | The hint button finishes the current hint first |
 | The player finds the trace before finishing the list | The trace is saved, but its meaning is shown only at the end. The level ends when the list is complete |
 | A level is replayed | It plays no cutscene and has its own save. Case progress and recorded traces do not change |
@@ -241,7 +241,7 @@ The reviewed [audio research](../audio/audio-research.md) recommends the followi
 ## Questions for playtests
 
 1. Is asking for a trace after the list exciting, or does it feel like a delay?
-2. Do 10 to 12 objects hold attention for a whole level?
+2. Do 10 to 12 objects hold attention for a whole level? The first playable slice can answer this only for 10.
 3. Is returning to a changed place satisfying, or does it feel reused?
 4. Do name descriptions help players without making the search too easy?
 5. Do players remember the case after a break of several days?

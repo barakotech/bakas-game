@@ -1,6 +1,6 @@
 # How should BAKAS tell its story between levels?
 
-**Owner:** Cutscene Director. **Topic 7 · PROPOSED · Version 0.8, 27 Dec 2026.** Version 0.2 passed its design recheck with minor fixes. The later wording on the paper count and the two-person slice also passed independent review with minor fixes, which version 0.6 applies. That review did not recount the draft case. Version 0.7 corrects how two sentences describe the object description pictures. It passed independent review with minor fixes, which version 0.8 applies ([review history](#review-history)). Joff has approved nothing here. The format stays `OPEN` ([Q-015](../../management/open-questions.md#for-joff-after-stage-4-research)).
+**Owner:** Cutscene Director. **Topic 7 · PROPOSED · Version 0.10, 27 Dec 2026.** Version 0.2 passed its design recheck with minor fixes. The later wording on the paper count and the two-person slice also passed independent review with minor fixes, which version 0.6 applies. That review did not recount the draft case. Version 0.7 corrects how two sentences describe the object description pictures. It passed independent review with minor fixes, which version 0.8 applies. Version 0.9 changes the number of object description pictures in the first playable level from 12 to 10. That edit passed independent review with minor fixes, which version 0.10 applies ([review history](#review-history)). Joff has approved nothing here. The format stays `OPEN` ([Q-015](../../management/open-questions.md#for-joff-after-stage-4-research)).
 
 **Recommendation (PROPOSED): illustrated dialogue, with one new view of each new place and extra full pictures only for the opening and the ending.**
 
@@ -94,7 +94,7 @@ We propose that the cap cover **everything newly drawn**, not only full pictures
 | Crop | A closer frame of an approved picture, with nothing redrawn | No |
 | Reused view | An approved picture or combination shown again | No |
 
-The six level scenes, six trace close views, open containers and character reference sheets are made anyway and stay outside this count. So are the object description pictures. A generic case needs 68 of them either way, whether Joff chooses clear drawings or silhouettes ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are also outside it, and they need their own limit in any image or spending approval.
+The six level scenes, six trace close views, open containers, any container views and character reference sheets are made anyway and stay outside this count. So are the object description pictures. A generic case needs 68 of them either way, whether Joff chooses clear drawings or silhouettes ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are also outside it, and they need their own limit in any image or spending approval.
 
 **Splitting a picture into moving layers is also work.** Record it separately. Allow none for dialogue alone, two a case for the recommended option (one in the opening, one in the ending) and seven for the combination. If a split exposes an area that must be painted in, that counts as a changed layer.
 
@@ -154,7 +154,7 @@ The [slice plan](../../planning/pre-production-plan.md#slice-and-mvp) (`PROPOSED
 | Reused views + crops, 23 changes | 13 + 5 | 11 + 5 | 10 + 5 |
 | With two people: new pieces, and reserve at 10 | 7, 3 | 9, 1 | 10, 0 |
 
-The level scene, the trace's close view, the open container and one reference sheet for each character are needed as well and are not counted. So are 12 object description pictures, whether Joff chooses clear drawings or silhouettes ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)).
+The level scene, the trace's close view, the open container, its container view if it has one, and one reference sheet for each character are needed as well and are not counted. So are 10 object description pictures, whether Joff chooses clear drawings or silhouettes ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)).
 
 **Three points in the slice plan affect this count:**
 
@@ -269,6 +269,8 @@ Neither answer would allow images, spending or production.
 - **Version 0.6:** applies the minor fixes from an independent review of versions 0.4 and 0.5. That review checked the wording and the totals on this page, but did not recount the draft case.
 - **Version 0.7:** says that the object description pictures are needed whether they are clear drawings or silhouettes. No count changed.
 - **Version 0.8:** applies the minor fixes from an independent review of version 0.7.
+- **Version 0.9:** gives the first playable level 10 object description pictures instead of 12, to match its proposed object list. The cutscene counts did not change. It passed independent review with minor fixes.
+- **Version 0.10:** adds container views to the pictures outside the limit. The cutscene counts did not change.
 
 A passed review is not Joff's approval.
 

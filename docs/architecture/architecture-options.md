@@ -1,6 +1,6 @@
 # How should BAKAS be built? (RB-08)
 
-**Owner:** Technical Architect · Topics 14 (technical part) and 19 · Pre-production, 27 Dec 2026 · **PROPOSED.** Passed independent review by a Software Engineer agent on 27 Dec 2026, with minor fixes applied. Joff has not approved an engine or this structure.
+**Owner:** Technical Architect · Topics 14 (technical part) and 19 · Pre-production, 27 Dec 2026 · **PROPOSED.** Passed independent review by a Software Engineer agent on 27 Dec 2026, with minor fixes applied. The container view text was added after that review and passed an independent design review, not an engineering one. Joff has not approved an engine or this structure.
 
 **PROPOSED: keep each case as a package of data, text and art that no engine owns, and build one player that can play any package.** A new case is then new files, not new code. A program can check every scene before anyone opens the game, and the content survives if the engine changes.
 
@@ -35,7 +35,7 @@ Keeping the rules separate lets the QA plan's automated tests run in seconds wit
 
 ## The picture and the finger
 
-**One coordinate system.** Every shape is stored in scene units: 3,840 wide and 2,160 high, whatever size the art is exported at. A larger or smaller export then needs no change to the data.
+**One coordinate system.** Every shape is stored in scene units: 3,840 wide and 2,160 high, whatever size the art is exported at. A container view is a separate picture with its own 3,840 × 2,160 units. A larger or smaller export then needs no change to the data.
 
 ```text
 fit    = the smaller of (view width ÷ 3840) and (view height ÷ 2160)
@@ -78,7 +78,7 @@ A shortened example. **TEST ONLY, NOT CANON.** The names come from the interface
     {
       "id": "drawer", "type": "container", "depth": "middle", "contains": "envelope",
       "shape": [[2290, 1320], [2910, 1320], [2910, 1680], [2290, 1680]],
-      "center": [2600, 1500], "openArt": "test-drawer-open",
+      "center": [2600, 1500], "opens": "in-place", "openArt": "test-drawer-open",
       "hint": { "center": [2600, 1170], "radius": 730 }
     },
     {
@@ -100,6 +100,31 @@ A shortened example. **TEST ONLY, NOT CANON.** The names come from the interface
 }
 ```
 
+**A container opens in one of two ways**, as [Rules 5](../design/gameplay/hidden-object-rules.md#5-containers) explains. `opens` is `in-place`, as above, or `view` for a container view. If the drawer above had a view, these two items would replace its own and the envelope's:
+
+```json
+[
+  {
+    "id": "drawer", "type": "container", "depth": "middle", "contains": "envelope",
+    "shape": [[2290, 1320], [2910, 1320], [2910, 1680], [2290, 1680]],
+    "center": [2600, 1500],
+    "opens": "view", "openArt": "test-drawer-open",
+    "openShape": [[2240, 1300], [2960, 1300], [2960, 1700], [2240, 1700]],
+    "openCenter": [2600, 1500],
+    "view": { "art": "test-drawer-view", "units": [3840, 2160] },
+    "hint": { "center": [2600, 1170], "radius": 730 }
+  },
+  {
+    "id": "envelope", "type": "contained", "depth": "middle", "hiding": [],
+    "shape": [[1500, 880], [2340, 880], [2340, 1400], [1500, 1400]],
+    "center": [1920, 1140]
+  }
+]
+```
+
+- **The scene still needs `openArt`,** its own picture of the open container. `openShape` and `openCenter` are needed because a container with a view still reacts while it is open.
+- **The object's shape and center are places in the view's picture,** not in the scene.
+
 Text lives apart, one file for each language, with the same keys:
 
 | Key | Filipino | English |
@@ -112,7 +137,7 @@ Text lives apart, one file for each language, with the same keys:
 - **A recorded line** uses the same key as its text, so a missing recording is easy to find.
 - **A trace with several marks** has a list of shapes and centers. **A second object that also counts** gets its own item, which names the entry it completes.
 - **Unlisted props** have an ID and shape, so the checker can count them and keep them outside selection areas. They never react. A prop that partly covers a find does not count toward the total and is not listed here.
-- **A contained object uses its container's hint circle,** which must hold both.
+- **A contained object has no hint circle of its own.** If its container opens in place, the container's circle must hold both. With a container view, the circle must hold the container in its closed and its open shape. Inside the view, the first hint step marks the whole picture instead.
 - **IDs never change or get reused** after release, because saves refer to them. An object or trace with a new meaning gets a new ID. IDs are compared alphabetically where the rules ask for the lower one.
 
 **The case's data file** lists its levels and cutscenes in order, and what each one unlocks. It needs no branching, because no approved design asks for it.
@@ -143,6 +168,8 @@ Each shot names its picture layers, their start and end positions, a still versi
 
 Each save starts with a format number. Together, the case and replay saves hold everything in [Rules 11](../design/gameplay/hidden-object-rules.md#11-leaving-and-replaying). **The case's save** holds its current level, including the ID, type, container and completed entry of each item and whether the [restart message](#when-an-update-changes-a-level) is still waiting. It also holds one trace ID for each completed level. **The replay's save** holds the same details for its own level only, and never the trace IDs of completed levels. The game must be able to read every save format it has ever released.
 
+**Opened is saved apart from found.** The save lists opened containers and found objects separately. It does not store how a container opens, or whether it is finished. The game works that out from the package: a container that opens in place is finished once it is opened, and one with a view only when its object is found. The save also never says that a view is open, so a resumed level starts in the scene.
+
 **This covers the game being closed. Losing power is harder**, because Godot does not force data to the disk. The second copy helps, but several recent actions could still be lost. If that matters, add a small native call that forces the save to disk. T5 does not test power loss. Cloud saves are left out until someone asks for them.
 
 ### When an update changes a level
@@ -151,9 +178,9 @@ Each save starts with a format number. Together, the case and replay saves hold 
 
 The [full rule](../design/gameplay/hidden-object-rules.md#when-an-update-changes-an-unfinished-level) says when the game checks, what a restart clears and how a hint in use follows its object.
 
-- **What counts as a change:** a different set of item IDs, or a different type, container or completed entry for any item. The trace is an item too. Unlisted props do not count. The game compares these with the save.
-- **Why a person confirms each ID:** the game cannot see that a redrawn object or reworded trace now means something else. A new meaning needs a new ID, and anything that is still the same thing keeps its ID. To help, the checker compares each package with the last released one, and lists every redrawn scene and every item whose name, shape, cue or trace text changed. It also compares every new ID with all IDs ever released, because a player who skipped updates may still have an old one in a save. This needs a kept list of released IDs and what each one meant.
-- **What keeps all progress:** moved objects, redrawn art, new tap areas or hint circles, a new list order, and corrected names, texts or translations.
+- **What counts as a change:** a different set of item IDs, or a different type, container or completed entry for any item. The trace is an item too. Unlisted props do not count, and neither does the way a container opens. The game compares these with the save.
+- **Why a person confirms each ID:** the game cannot see that a redrawn object or reworded trace now means something else. A new meaning needs a new ID, and anything that is still the same thing keeps its ID. To help, the checker compares each package with the last released one, and lists every redrawn scene or container view and every item whose name, shape, cue or trace text changed. It also compares every new ID with all IDs ever released, because a player who skipped updates may still have an old one in a save. This needs a kept list of released IDs and what each one meant.
+- **What keeps all progress:** moved objects, redrawn art, new tap areas or hint circles, a new list order, corrected names, texts or translations, and a container that now opens in the other way. If its object is not found yet, an opened container that now has a view can be tapped again, and one that now opens in place is finished.
 - **What always stays:** completed levels, the case file and settings. A level is complete once the trace's close view opens. The case file stores level IDs, so a completed level shows its current trace. An unfinished replay follows the same rule as an unfinished level.
 - **How a replaced trace is marked as updated:** the save keeps one trace ID for each completed level, and the case file shows the mark while that ID differs from the current trace's. The ID is set once, in the save that completes the level. After that, it changes only when the player opens the entry in the case file. Seeing the new trace in Understand or in a replay does not change it.
 - **A level left in Understand** is already complete, so the game must check for that before it compares items. It shows the current trace, does not restart the level, and does not set the saved ID again when Understand reopens or the player continues. The entry is then marked as updated.
@@ -166,7 +193,7 @@ Avoid updates that force a restart unless a level is broken or unfair. **The str
 
 ## Loading and memory
 
-- Hold one scene at a time. Load the next cutscene's pictures while the trace explanation is open, and release the scene when the cutscene starts.
+- Hold one scene at a time. While a container view is open, keep the scene too, and hold only one view. Load the next cutscene's pictures while the trace explanation is open, and release the scene when the cutscene starts.
 - Load list pictures only when the list opens.
 - Release scene art when the game goes to the background if memory runs short. The save already holds the progress.
 - If loading takes more than a moment, show the loading screen. If it fails, offer Retry and Back, as the interface draft asks.
@@ -193,19 +220,20 @@ Build these in from the first slice, because each is costly to add later:
 **It fails a level** when any of these is true:
 
 - An ID is repeated, an ID that was not in the last release matches one from an earlier release, or a picture, name, text or recording is missing in any launch language.
-- A listed object has no shape, or a selection area leaves the picture.
+- A listed object has no shape, or a selection area leaves its picture.
 - Selection areas that are live together overlap or sit closer than 2 mm on any test phone, at 9 mm and 1×. Marks of one trace may overlap. If the game offers 14 mm, it checks that too, at full zoom.
+- A container view fails its own checks, which are separate from the scene's. In the view at 1×, the object must be whole and at least 5 mm across its short side, and its selection area must be clear of "Back to the scene". In the scene, the open container must pass the same size, overlap and gap checks as when it is closed.
 - There are too few unlisted props, or a listed one overlaps a selection area.
 - Counts, spread, depth, hiding factors or containers break the [scene requirements](../design/gameplay/hidden-object-rules.md#requirements-for-every-scene).
-- A hint circle is too small, does not hold its target's whole selection area, or has its center inside that area, at the largest tap size offered.
-- The art is too narrow for the chosen zoom.
+- A hint circle is too small, does not hold its target's whole selection area, or has its center inside that area, at the largest tap size offered. For a container with a view, this covers its closed and its open shape.
+- The art of a scene or container view is too narrow for the chosen zoom.
 - A cutscene has no summary, text version or still version, or a subtitle is too long.
 
-**It also draws a picture for people:** the scene at each phone's size, with every shape, square and hint circle on top. A person compares it with the art (QT-06), because a program cannot tell whether a shape sits on the right object.
+**It also draws a picture for people:** the scene and each container view at each phone's size, with every shape, square and hint circle on top. A person compares it with the art (QT-06), because a program cannot tell whether a shape sits on the right object.
 
 **It cannot judge** whether an object is recognizable, fair, well drawn or culturally right. Those checks stay with people and reviewers.
 
-For the slice, 13 finds and one container can be typed in and checked on the overlay. A drawing tool for shapes becomes worthwhile for a whole case.
+For the slice, 11 finds and one container can be typed in and checked on the overlay. A drawing tool for shapes becomes worthwhile for a whole case.
 
 ## The path of a picture into the game (topic 14)
 

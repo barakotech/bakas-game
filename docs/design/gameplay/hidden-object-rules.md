@@ -1,8 +1,8 @@
 # Hidden-object rules
 
-**Owner:** Gameplay Designer. **Version:** 0.16, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.21, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Version 0.17 added the container view in section 5 and an untested estimate about real object sizes. Both passed independent review with minor fixes, which version 0.18 applies. The review did not reproduce the estimate. Version 0.19 adds points about the container view from the accessibility check, and a limit of the size estimate. They passed independent review with minor fixes, which version 0.20 applies. Version 0.21 says that the Size, Room and Hint circles checks cover every layout the game offers. That wording passed independent review with minor fixes, which are included. Joff has not approved this page.
 
-**Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas. A larger phone has room for more.
+**Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas and comes from small abstract shapes, so 12 ordinary objects may not fit every scene. A larger phone has room for more.
 
 This page gives the exact rules, the requirements every scene must meet and a paper test. It builds on the [Game Design Document](../game-design-document.md) (GDD), which explains the loop, the trace and the hint rule. The [level progression](level-progression.md) covers case length and the level map. Joff decides the rule set ([Q-012](../../management/open-questions.md)).
 
@@ -28,11 +28,12 @@ All three options use the same picture, objects and trace, and all three end by 
 
 - **Find:** a listed object or the trace.
 - **Item:** anything in the picture that can react to a tap: a listed object, the trace or a container that opens.
-- **Live item:** an item that can still react. A found object, a found trace and an opened container are **spent**.
+- **Live item:** an item that can still react. A found object, a found trace and a container that has opened in place are **spent**. A container with a container view is spent only when its object is found.
+- **Container view:** a separate, larger picture of one open container. It is part of the search, unlike the close view that explains the trace.
 - **Unlisted prop:** anything else in the picture. It never reacts.
 - **Selection area:** the item's visible shape plus a 9 mm square centred on it, as RB-03 defines. The square keeps its size on screen at every zoom.
 - **Chosen entry:** the one unfound list entry that the next hint is for.
-- **Level clock:** drives the hint recharge and pause. It runs in Search and Ask, including while the list or a description is open. It stops for the pause menu, settings, case file, close views and cutscenes, and when the game is in the background.
+- **Level clock:** drives the hint recharge and pause. It runs in Search and Ask, including while the list, a description or a container view is open. It stops for the pause menu, settings, case file, the trace's close view and cutscenes, and when the game is in the background.
 
 ## Rules
 
@@ -41,7 +42,7 @@ All three options use the same picture, objects and trace, and all three end by 
 | State | What happens | What ends it |
 |---|---|---|
 | Arrive | One or two lines appear over the picture. Taps on the picture do nothing | The player presses Start |
-| Search | The level clock runs. The trace and every listed object are live, except objects in closed containers. A hint is ready | The last listed object is found |
+| Search | The level clock runs. The trace and every listed object are live, except objects in closed containers and objects that can be collected only in a [container view](#the-container-view). A hint is ready | The last listed object is found |
 | Ask | One sentence replaces the list and asks for the trace. The level clock runs. A hint is ready | The trace is found |
 | Understand | A close view shows the trace with one or two sentences. The level is saved as complete when this opens | The player presses Continue |
 | Done | The trace joins the case file. The cutscene plays | |
@@ -90,10 +91,37 @@ At 9 mm, a scene passes only if the selection areas of live items do not overlap
 
 ### 5. Containers
 
-- A tap on a closed container opens it. It counts as neither a find nor a wrong tap, and the container stays open.
-- The contents become live half a second after the opening tap.
 - One container holds one listed object. It never holds another container or the trace.
 - Only containers that open look openable, for example a drawer left ajar.
+- A tap that opens a container counts as neither a find nor a wrong tap, and the container stays drawn open in the scene.
+
+**A container opens in place by default.** Its contents become live half a second after the opening tap. With reading aloud on, the game says the container's name and that it is open, but never what is inside.
+
+**It opens a container view only if its object fails a measured check in the scene.** Measure at 1× on the smallest supported phone. The object fails if any part of it lies outside the opening or is hidden by the container, or if it is under 5 mm across its short side. Missing the 6 mm aim is not a reason. First try a larger object, then a container that opens toward the player. The scene brief says how each container opens and, for a view, records the measurement and what was tried.
+
+#### The container view
+
+- **Opening and closing.** A tap on the container replaces the scene with the container view, at 1×. It appears and disappears with a cut or a fade in place, never a zoom into the container. When a hint closes the view, it is a cut. Only what is in the view can react. For half a second after the view opens or closes, taps on the picture do nothing. For half a second after the view opens, a press on "Back to the scene" or of Back does nothing. For half a second after a container view closes, another press of Back does nothing.
+- **Collecting.** The object can be collected only in the view, never in the scene.
+- **Returning.** A worded control, **"Back to the scene"**, returns at any time, and so does Back. It is separate from the return control that restores the zoom after a hint. The scene keeps the place and zoom it had.
+- **Opening again.** The container stays live until its object is found, so another tap opens the view again. Leaving and opening again cost nothing.
+- **After the find,** the object is marked for 1 second and the view closes by itself. In the scene, the container then carries the small check mark, because its object cannot be seen there. During that 1 second the level clock stops, the picture and every button ignore input, and nothing counts as a wrong tap.
+- **If that was the last listed object,** the same second also ends Search. The view closes into Ask, or into Understand if the trace is already found. There is no second wait.
+- **A wrong tap** works as in the scene: a small ring, a quiet sound and no penalty. It never closes the view.
+- **The list, descriptions and zoom** work as in the scene. The scene and the view each keep their own place and zoom, and zooming in one never changes the other. Each time the view opens, it starts at 1×, and that counts as the zoom the player last chose there. Closing the list or a description returns to the view. Opening the view does not change the chosen entry.
+- **Leaving the game.** The opened container is already saved. The level resumes in the scene at 1× with the view closed, the container drawn open and still live, and any hint in use kept. If the player only pauses and resumes, or returns from the background while the game is still in memory, the view is still open.
+- **Reading aloud.** On opening, it says the container's name, that it is open and how to return. It never says what is inside or where. On returning, it says that the player is back in the scene. If a hint closed the view, the hint's message follows. If the player comes back from another app with the view still open, a short reminder gives the container's name and how to return, and never says what is inside. After a find, it says the object's name first. If that was the last find, the question or the explanation follows instead. The view never waits for speech, and closing it never cuts off the object's name.
+
+[Hints](#8-hints) and the [collect setting](#collecting-a-hinted-object-with-the-button) have their own points for this view.
+
+| | Container view | The trace's close view |
+|---|---|---|
+| When | During Search | Understand, after the search |
+| Purpose | Find an object | Explain the trace |
+| Taps on the picture | Can find the object or be wrong | Do nothing |
+| Level clock | Runs | Stopped |
+| How it ends | The player returns, or finds the object | The player presses Continue |
+| After leaving the game there | Resumes in the scene | Resumes in the close view |
 
 ### 6. The trace
 
@@ -122,6 +150,11 @@ The [GDD](../game-design-document.md#how-hints-work) owns the rule: two steps, o
 - The hint ends when its target is found, at any step. The recharge keeps running.
 - Finding something else does not change the hint.
 - For an object in a closed container, the circle and outline show the container. If the player opens it before "Show me", the outline will show the contents. If they open it afterwards, the outline moves to the contents at once.
+- **With a container view,** hints also point to the container first and then to the object:
+  - In the scene, the circle and outline always show the container, even if it was opened before.
+  - In the view, step one is a line around the visible picture area, at any zoom, so nothing moves. It is a light line beside a dark line, and a short text says "It is in here." The rules for circles do not apply to it. The line and the text stay until step two. They are always in sight, so a press during the 5-second pause changes nothing. With reading aloud on, that press also repeats the text. "Show me" outlines the object.
+  - Opening the view keeps the step. If the container is outlined, the outline moves to the object at once. Returning without the object moves it back to the container.
+  - If the target is somewhere else, any hint press that shows a mark first closes the view. The mark then appears in the scene as usual, in the same press. This includes a press during the 5-second pause: it closes the view and shows the circle in the scene. It does not use another hint or restart the pause or the recharge. With the collect setting on, a press that closes the view opens and collects nothing.
 - With No wait, the recharge and pause are 0, and the two presses remain.
 - Holding does not repeat. Releasing counts as one press. The half-second guard in rule 2 applies to the button.
 
@@ -155,7 +188,7 @@ A player who uses a hint for every object waits 5.5 minutes in a 12-object level
 
 ### 9. Offering help
 
-After 90 seconds without a find, an opened container or a hint press, the hint button changes shape once and shows "Need a hand?" **The 90 seconds count only while the picture accepts taps.** Reading the list or a description on a phone pauses the count and does not restart it. On a wide screen, a list that is always visible does not pause it. The offer uses no hint and blocks nothing. It waits until a hint or second step is ready. It never covers the list or a description, and never appears while either has replaced the picture. It stays until the player presses Back or its on-screen equivalent, makes a find, opens a container or presses Hint. Wrong taps, moving or zooming the view, and reading or choosing entries do not dismiss it. It is hidden while the list or a description covers the picture, and returns afterwards. Dismissing it does not change the chosen entry. The 90 seconds start again only after the next find, opened container or hint press. Closing a description, even with Back, turning its pages, and stopping or repeating its speech do not dismiss the offer; with reading aloud on, the offer waits for the current text to finish and is then spoken. A setting turns it off.
+After 90 seconds without a find, a newly opened container or a hint press, the hint button changes shape once and shows "Need a hand?" **The 90 seconds count only while the picture accepts taps.** Reading the list or a description on a phone pauses the count and does not restart it. On a wide screen, a list that is always visible does not pause it. The offer uses no hint and blocks nothing. It waits until a hint or second step is ready. It never covers the list or a description, and never appears while either has replaced the picture. It stays until the player presses Back or its on-screen equivalent, makes a find, opens a new container or presses Hint. Wrong taps, moving or zooming the view, and reading or choosing entries do not dismiss it. It is hidden while the list or a description covers the picture, and returns afterwards. Dismissing it does not change the chosen entry. The 90 seconds start again only after the next find, newly opened container or hint press. Opening a container view again does not count, and neither restarts the time nor dismisses the offer. In a container view, the time runs and the offer can appear. Back returns to the scene there and leaves the offer showing. Closing a description, even with Back, turning its pages, and stopping or repeating its speech do not dismiss the offer; with reading aloud on, the offer waits for the current text to finish and is then spoken. A setting turns it off.
 
 ### 10. Zoom
 
@@ -166,18 +199,18 @@ After 90 seconds without a find, an opened container or a hint press, the hint b
 
 ### 11. Leaving and replaying
 
-- The game saves after every find, opened container, hint press and state change, and when the player leaves or the game goes to the background.
-- It saves the state, spent items, trace, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, and whether the offer was dismissed, so a resumed level does not show it again. It also saves the ID, type, container and completed entry of every item in the level, including the trace, and whether the [restart message](#when-an-update-changes-an-unfinished-level) is still waiting to be shown. For each completed level, it keeps a trace ID for the "updated" mark, explained below. The level resumes at 1× with descriptions closed, unless [an update forces a restart](#when-an-update-changes-an-unfinished-level).
+- The game saves after every find, opened container, hint press and state change, and when the player leaves or the game goes to the background. If the game closes during the 1 second after a find, the find is kept. If that find ended Search or Ask, the level resumes in the state that follows.
+- It saves the state, found objects, opened containers, trace, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, and whether the offer was dismissed, so a resumed level does not show it again. It also saves the ID, type, container and completed entry of every item in the level, including the trace, and whether the [restart message](#when-an-update-changes-an-unfinished-level) is still waiting to be shown. For each completed level, it keeps a trace ID for the "updated" mark, explained below. The level resumes at 1× with descriptions closed, unless [an update forces a restart](#when-an-update-changes-an-unfinished-level).
 - A player who leaves during Understand returns to Understand.
 - **A replay** starts at Arrive with the same objects and trace, and plays no cutscene. Continue in Understand returns to the screen where the replay was started.
 - A replay has its own save. The screen where replays start offers Resume or Start again for it. Finishing it, or starting another replay, removes it. It never changes a level in progress, case progress, unlocks or the case file.
 
 #### When an update changes an unfinished level
 
-**PROPOSED: restart an unfinished level only if the update adds, removes or replaces an item, changes an item's type, container or the entry it completes, or replaces the trace.** Any other change keeps all progress. That covers moved or redrawn objects, new selection areas or hint circles, a new list order, and corrected names, texts or translations.
+**PROPOSED: restart an unfinished level only if the update adds, removes or replaces an item, changes an item's type, container or the entry it completes, or replaces the trace.** Any other change keeps all progress. That covers moved or redrawn objects, new selection areas or hint circles, a new list order, corrected names, texts or translations, and a container that now opens in the other way. Its object is then reached in the new way, even if the container was already open. If the object is still unfound, a container that now has a view is live again, and an opened container that now opens in place is spent. If the object was found, it stays found, and the check mark appears where the new way shows it.
 
 - **When the game checks.** When the player next opens the level, the game compares its items with those in the save: their IDs, types, containers and the entries they complete. Several updates in between count as one. Each level is checked alone, so a change to one never restarts another, even if both show the same place.
-- **If progress is kept,** every find, opened container and hint in use stays with its object, wherever the object has moved. The hint keeps its step and its remaining waits, and whatever it was showing, the circle or the outline, appears at the new position.
+- **If progress is kept,** every find, opened container and hint in use stays with its object, wherever the object has moved. The hint keeps its step and its remaining waits, and whatever it was showing, the circle or the outline, appears at the new position. If the way of opening changed, the mark appears on what the scene now shows: the container if it has a view or is still closed, or the object if its container is open in place.
 - **If the level restarts,** it goes back to Arrive, and everything from the old search is cleared: finds, opened containers, an early trace, the chosen entry, revealed names, the hint and its waits, the time toward the offer of help and whether the offer was dismissed. Search then begins as on a first visit, with the first entry chosen and a hint ready. No cutscene plays. One line at Arrive explains why, for example: "This level was updated, so this search starts again. Your case progress is safe." Leave the line out if there was no search to lose, because the player had never pressed Start. Otherwise keep showing it until they press Start, even if they leave and return or another update arrives. The save marks the message as waiting in the same step as the restart, and pressing Start clears the mark. An unfinished replay has its own mark. Choosing Start again for that replay removes the mark with the old replay save, so no message appears, because the player chose to start over.
 - **Completed levels, the case file and settings always stay.** A level is complete once Understand opens. If the trace was replaced, a player in Understand sees the new explanation, and the case file shows the new version for every completed level, because the game no longer has the old one. Mark that entry as updated until the player opens it.
 - **The "updated" mark** appears when a completed level's current trace has a different ID from the one in the save. The saved ID is set when the level is completed, and after that it changes only when the player opens the entry in the case file. Seeing the new trace in Understand or in a replay does not clear the mark.
@@ -210,9 +243,9 @@ After "Show me", the outline has already given the answer, so the button removes
 With the setting on:
 
 - **Objects:** the button shows "Collect" once the target is outlined. A press collects it as if tapped.
-- **Containers:** the button shows "Open", then "Collect". That is two separate presses.
+- **Containers:** the button shows "Open", then "Collect". That is two separate presses. With a container view, "Open" opens the view and "Collect" collects the object there, and the view then closes by itself. If the player returns without the object, the button shows "Open" again.
 - **The trace:** it can be collected too, and its close view still plays in full.
-- **Accidental presses:** after an outline appears or moves to the contents, the button ignores presses for **one second**, so nobody opens or collects something they have not seen. Half a second applies everywhere else. Holding does not repeat. If the target is out of view, the press brings it back into view and collects nothing.
+- **Accidental presses:** after an outline appears, moves to the contents or moves back to the container, the button ignores presses for **one second**, so nobody opens or collects something they have not seen. Half a second applies everywhere else. Holding does not repeat. If the target is out of view, the press brings it back into view and collects nothing.
 
 Move to "always on" if people who need the setting miss it. If many who do not need it use it and cannot say what the trace showed, change how it is offered.
 
@@ -235,6 +268,13 @@ This is a check of the text, not a test. The level has 12 listed objects, one of
 5. The twelfth is found. For one second nothing reacts. The trace is already saved, so Understand opens and the level is complete.
 6. **Without step 1's early find,** Ask opens with a hint ready. The player presses Hint, the clock runs for 5 seconds, and "Show me" outlines the trace.
 
+**The same level with a container view instead of the drawer:**
+
+1. The player taps the container, looks inside, taps beside the object by mistake and returns. The container is drawn open and still reacts.
+2. They choose its entry and press Hint, then "Show me". The circle and then the outline show the container. They tap it, and the outline moves to the object.
+3. They leave the game without collecting it. On return they are in the scene, with the container outlined. One tap opens the view, with the object outlined.
+4. They collect it as the last find. After one second the view closes into Ask, or into Understand if the trace is already found.
+
 **No dead end was found.** Every listed object can be reached by a hint, a hinted container leads to its contents, and Ask always starts with a hint ready.
 
 ## Why these rules, and what would change them
@@ -244,11 +284,12 @@ This is a check of the text, not a test. The level has 12 listed objects, one of
 | Trace after the list | Gives the trace its own final search | Option C, asked from the start | The paper test's C row, then a software test |
 | Every object required | One clear ending, and story objects are always seen | "Move on" with one or two left | Players stop at the last one or two objects |
 | All objects live from the start | Noticing early is never punished | A short list that refills, which suits small screens | Players lose track of a list that does not fit on screen |
-| 10 to 12 listed objects | Leaves room for sensible placement at 9 mm on a phone as small as the iPhone SE | 8 to 10 (RB-02), or up to 14 if the smallest supported phone is like the Galaxy A07 | Joff's choice of smallest phone; then scene briefs that pass, or fail, every requirement below |
+| 10 to 12 listed objects | With small shapes, leaves room for sensible placement at 9 mm on a phone as small as the iPhone SE. Real objects at 12 may be cramped | 8 to 10 (RB-02), or up to 14 if the smallest supported phone is like the Galaxy A07 | Joff's choice of smallest phone; then scene briefs that pass, or fail, every requirement below |
 | Hint follows the name on screen | The player always knows what a hint is for | Ask which object after each press | Players get hints for the wrong object |
 | The clock runs while reading | Slow readers do not wait longer | Stop it for descriptions on every device | Players sit in the list to pass the time |
 | Found objects stay | The place stays believable, and no hidden background must be painted | Objects vanish, which clears the view | Players search the same found objects again |
 | "Inside something" sign | Keeps the promise that listed objects are visible | No sign, so opening things is a surprise | Players go straight to containers and stop looking elsewhere |
+| A container opens in place unless its object would be hidden or too small | The player stays in the scene, and a container needs an extra view only when its object fails the check | Every container opens a view, so there is one behavior to learn | Players expect one behavior and get the other, lose their place when they return, or find the first hint step in a view pointless |
 | Early trace explained at the end | A lucky tap cannot spoil the key moment | Explain it at once | Players are confused or annoyed by the wait |
 | No penalty for wrong taps | Mistakes are part of looking, and calm games support it (RB-02) | A short pause after rapid taps | Blind tapping replaces looking, and earlier help does not change it |
 | Two-step hint | The first step still leaves something to find | One step that shows the object | The paper test's hint rows |
@@ -261,7 +302,9 @@ This is a check of the text, not a test. The level has 12 listed objects, one of
 
 ## Do the objects fit on a phone?
 
-**On an iPhone SE, 10 objects fit easily, 12 fit in a well-planned indoor scene and 14 rarely fit. On a Galaxy A07, 14 fit in most scenes.** So 10 to 12 is the range if a phone as small as the SE is supported. This is geometry with assumed shapes. It says nothing about fun, fairness or what a skilled designer can arrange.
+**With small abstract shapes on an iPhone SE, 10 fit easily, 12 fit in a well-planned indoor scene and 14 rarely fit. On a Galaxy A07, 14 of these shapes fit in most scenes.** Ordinary objects at real sizes often need more room. So 10 to 12 is the range to try if a phone as small as the SE is supported, and 12 needs a measured layout first. This is geometry with assumed shapes. It says nothing about fun, fairness or what a skilled designer can arrange.
+
+**Real objects need their own check.** "Fit easily" comes from small abstract shapes. Many ordinary objects take more room at their real sizes, so every scene brief must check its own objects, at the size they appear in its picture, on the smallest supported phone. **An untested estimate:** in three trial levels, with pictures about 1.7 or 2 m wide, guessed real sizes and two large objects each, 10 objects and the trace fit in 52% to 92% of random layouts on the iPhone SE, and 12 in 13% to 52%. On the Galaxy A07, 12 fit in 65% to 99%. The layouts are random, so a low share means a cramped scene, not an impossible one. The shares leave out lamps and other fixed things, which also take room. In one of the three levels, adding a lamp cut the share for 10 objects on the SE from about 52% to between 27% and 47%. This page does not list the sizes, usable share or number of runs, so nobody can repeat the estimate from it. Use it only as a reason to measure each scene.
 
 RB-03 calls the iPhone SE a small stress case, not a typical Filipino phone. It adds the low-cost Galaxy A07 as a comparison. The table shows how often a random layout had room for every listed object and the trace.
 
@@ -283,7 +326,7 @@ RB-03 calls the iPhone SE a small stress case, not a typical Filipino phone. It 
 
 **A 14 mm setting needs its own check, as RB-03 says.** On a 9 mm layout, neighbouring squares can overlap at 1×. RB-10 suggests that objects reach 14 mm only at full zoom. By our geometry that can work, because two centres 11 mm apart are 22 mm apart at 2×, and 14 mm squares with a 2 mm gap need 16. Check every scene at both sizes before offering the setting. The nearest-centre rule only settles a tap; it does not replace that check.
 
-**Method.** The pictures are about 85 × 48 mm on the SE and 110 × 62 mm on the A07, from RB-03 and the interface draft, before cutouts. Each result is 1,000 random layouts, or 4,000 for the SE rows with props. Areas are placed largest first, turned either way, fully inside the picture and 2 mm apart, with up to 400 tries each. "Usable" is modelled by blocking one connected patch on an 8 × 5 grid, which no area's centre may enter. Props are 5 × 10 mm and stay off every area. The 14 mm trial uses two 14 × 14 areas for each 14 × 16. A repeat run can differ by about 3 points.
+**Method.** The pictures are about 85 × 48 mm on the SE and 110 × 62 mm on the A07, from RB-03 and the interface draft, before cutouts. The tables use the normal picture size. A setting that makes the scene smaller, such as the largest text on the A07, leaves less room than they show, and needs slightly larger objects. Each result is 1,000 random layouts, or 4,000 for the SE rows with props. Areas are placed largest first, turned either way, fully inside the picture and 2 mm apart, with up to 400 tries each. "Usable" is modelled by blocking one connected patch on an 8 × 5 grid, which no area's centre may enter. Props are 5 × 10 mm and stay off every area. The 14 mm trial uses two 14 × 14 areas for each 14 × 16. A repeat run can differ by about 3 points.
 
 **Scale limits the scene too.** If objects keep their real size, a phone picture can show only a small piece of a place. This table gives the smallest real short side that passes.
 
@@ -299,23 +342,24 @@ A slipper about 10 cm wide needs a picture no wider than 1.7 m at that distance 
 
 ## Requirements for every scene
 
-These apply to artists and scene designers. The object rules in the [GDD](../game-design-document.md#rules-for-every-object) and the size, contrast and spacing checks in the [object-size draft](../../ui/object-size.md) also apply. Measure on the smallest supported screen with the whole picture visible.
+These apply to artists and scene designers. The object rules in the [GDD](../game-design-document.md#rules-for-every-object) and the size, contrast and spacing checks in the [object-size draft](../../ui/object-size.md) also apply. Measure on the smallest supported screen with the whole picture visible. **The Size, Room and Hint circles checks in the table below must pass in every layout the game offers,** including the largest text size and the larger tap setting. Keep the scene picture as close to its normal size as possible with every setting, about 85 × 48 mm on the iPhone SE. Where a setting makes it smaller on the smallest supported phone, as the largest text does on the Galaxy A07, make all three checks at that smaller size too. Tap areas keep their size when the picture shrinks, so the gaps between them shrink as well. **With the larger tap setting on, the Room check at the starting zoom still uses 9 mm areas.** Check 14 mm areas and their gaps at full zoom. The scene layout for that setting is still `OPEN`, so do not offer the setting until every scene passes in it. A container view may be shown smaller than the scene, but its object must still pass at the smallest size the view is shown.
 
 | Requirement | Pass condition |
 |---|---|
 | Frame | A 16:9 picture of a place about 1 to 2 m wide where most finds sit. The real size of each find passes the scale table |
 | Count | 10 to 12 listed objects, exactly 1 trace and at most 2 containers, as the level map says |
 | Spread | Divide the picture into 3 columns and 2 rows. Each part holds 1 to 4 finds. Near, middle and far depth each hold at least 2 |
-| Size | Every find, trace and closed container passes RB-03 at 5 mm without zoom. Aim for 6 mm where the scene allows |
+| Size | Every find, trace and closed container passes RB-03 at 5 mm without zoom, and so does an open container that has a container view. Aim for 6 mm where the scene allows. Measure an object in a container view in that view |
 | Room | Selection areas of 9 mm lie fully inside the picture, clear of the interface, with RB-03's gap between them |
 | Overlap | Finds never cover each other. An unlisted prop may cover up to a third of a find, if the part that identifies it still passes the size check |
 | Thin things | Keys, cigarettes, candles and closed umbrellas usually fail the size check. Replace them or give them a broader shape |
 | Names | Each name fits one visible object in every launch language, checked separately. "Bakas" means both a trace and a footprint, so never use it alone as an object name |
 | Unlisted props | At least one recognizable prop of similar size for every two listed objects, outside every selection area, so size does not give the finds away. None fits a listed name |
 | Light | One visible, believable source lights every find. Each find can be named in a grayscale copy |
-| Containers | Closed: looks openable and passes as an item. Open: its object lies fully inside the opening and passes the size check at 1×. Container and contents share one place in the layout |
+| Containers | Closed: looks openable, passes as an item and shows nothing of its object. Open in place: its object lies fully inside the opening and passes the size check at 1×, and the open container covers no other find. Container and contents share one place in the layout |
+| Container views | A 16:9 picture of the open container. At 1×, the object is whole, at least 5 mm across its short side, and has a 9 mm selection area. That area is clear of the "Back to the scene" control at the largest text size and with the larger tap setting on. Nothing else in the view fits a listed name. The object also passes RB-03's contrast checks, and the picture passes the sharpness check below. In the scene, the open container shows nothing of the object, covers no other find, and passes the size, room and overlap checks in its open shape |
 | Trace | Has at most one hiding factor and no glow. No listed name could describe it. It is visible from the start |
-| Hint circles | Each circle contains its target's selection area, and its centre lies outside it |
+| Hint circles | Each circle contains its target's selection area, and its centre lies outside it. For a container with a view, this holds for both its closed and its open shape |
 | Difficulty | Matches the hiding factors in the [level map](level-progression.md#level-map) |
 | Sharpness | Still sharp at 2×, which takes twice the picture's width on screen: 2,176 pixels for the iPhone SE, 2,272 for the Galaxy A07, 4,320 for the example tablet in the preferred full-width layout (3,584 with a side column) and 8,192 for RB-03's desk display. At 3×, multiply those by 1.5 |
 
@@ -327,16 +371,16 @@ These apply to artists and scene designers. The object rules in the [GDD](../gam
 
 These match the position, overlap and context that the GDD allows. Small size is never a source of difficulty. Silhouette and contained objects have at most 1 factor.
 
-**Containers open in place.** RB-03 allows half-size objects in a marked close view. We leave that out of the first case because it adds a second view, a return button and a new picture for each container. Use it if a story needs something small, such as a key.
+**Prefer a container that opens toward the player, and use a view when the check calls for one.** RB-03 allows objects that are too small for the scene in a marked close view that opens with one press. Each one adds a second view and a "Back to the scene" control. It also adds one full 16:9 picture. The scene still needs its own picture of the open container, as it does for a container that opens in place. Containers that open upward, such as boxes, chests and deep drawers, often hide their contents behind the near rim when seen from standing height. In a level with two containers, try to make both open in the same way, so the player learns one behavior at a time.
 
-**The scene brief supplies for each item:** object ID, name, accepted names, identifying cue, description, the description's picture (a clear drawing or a silhouette, as Joff chooses), a silhouette if it is a silhouette entry, type (named, silhouette, contained, container or trace), any second object that also counts, hiding factors, visible shape, square centre and hint circle. The Technical Architect decides the file format.
+**The scene brief supplies for each item:** object ID, name, accepted names, identifying cue, description, the description's picture (a clear drawing or a silhouette, as Joff chooses), a silhouette if it is a silhouette entry, type (named, silhouette, contained, container or trace), any second object that also counts, hiding factors, visible shape, square centre and hint circle. For each container, it also says whether it opens in place or in a container view. The Technical Architect decides the file format.
 
 **Before a scene passes,** four fresh readers check the finished picture at phone size. A fresh reader has not seen the place, its layout or its list.
 
 1. **Without names, two readers:** we point to each item's place, and they say what it is and how they know.
 2. **With the list, two other readers:** they find every item and say whether it was visible and fairly named.
 
-For an object inside a container, the first check uses the picture with the container open. In the second, we show that picture once the reader points to the container. Not finding the container counts as missing the object.
+For an object inside a container, the first check uses the picture with the container open, or its container view. In the second, we show that picture once the reader points to the container. Not finding the container counts as missing the object.
 
 **Nobody does both checks,** because the first one shows where every hidden object is. Readers may check other new places, but not a changed version of a place they have seen.
 
