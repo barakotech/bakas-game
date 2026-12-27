@@ -4,7 +4,7 @@
 
 This register is the authority on what is approved. A statement with no `APPROVED` entry here is not project canon, even when it appears in a document on `main`. If Joff has approved something that is missing here, send his words, the date and a link to the Steward.
 
-Joff has given the core direction and working instructions in his master prompt, and he has made five choices about how the team works. **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md).
+Joff has given the core direction and working instructions in his master prompt, and he has made six choices about how the team works. **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md).
 
 ## Sources
 
@@ -91,7 +91,7 @@ These instructions apply now, although §2 does not list them as confirmed direc
 
 - **Status:** `APPROVED` by Joff, 27 Dec 2026, 03:25, in the [Stage 1 thread](https://ampcode.com/threads/T-01a2b53d-8e49-776b-93a2-334ac128904d).
 - **His words:** "Save it staright to main, I will tell you later if pull requests is needed at a certain stage of the develoment."
-- **Rationale:** he gave none for this sentence. The same message goes on to say he wants to "kick start the autodev", which he has not defined; see [Q-001](open-questions.md#q-001-how-far-may-the-team-run-without-checking-in).
+- **Rationale:** he gave none for this sentence. The same message goes on to say he wants to "kick start the autodev", which he has not defined. His later message about working without check-ins is [D-032](#d-032-let-the-threads-work-on-their-own-for-now).
 - **Alternative considered:** pull requests that Joff merges, which Stage 1 recommended.
 - **Discipline:** project management. **Affects:** `AGENTS.md`, roadmap. **Related:** D-010, D-016.
 - **Limits:** a push publishes a document and does not approve the proposals in it. The rule that only the Project Manager pushes reviewed work is the Space's working arrangement, not Joff's decision. [The Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4) set it for Stage 2, and on 27 Dec 2026 extended it to Stage 3 and then to pre-production work through Stages 4 and 5 ([Q-025](open-questions.md#closed)). Who pushes after Stage 5 is not settled. None of this authorizes production.
@@ -103,6 +103,16 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Rationale and alternatives:** none recorded.
 - **Discipline:** art. **Affects:** [Agent Registry](agent-registry.md). **Related:** D-014.
 - **Limits:** he did not define the thread's scope or comment on its image. Whether it takes the Art Director and Asset Creator role is [Q-002](open-questions.md#for-joff-before-specific-work-starts).
+
+### D-032: Let the threads work on their own for now
+
+- **Status:** `APPROVED` by Joff, 27 Dec 2026, 05:11, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
+- **His words:** "Can you ahve the threads work on their own for now"
+- **How the team applies it:** the threads carry on through pre-production without routine check-ins, and stop when the independently reviewed Stage 5 proposal is ready for Joff. This is the Space's reading. Joff did not name a stage or an end point. The Space told him this reading in the same minute, and he had not replied when the Steward checked.
+- **Rationale:** he gave none.
+- **Alternative considered:** checking in with him after each stage. The [Stage 1 thread](https://ampcode.com/threads/T-01a2b53d-8e49-776b-93a2-334ac128904d) had offered him both choices at 03:27 (Q-001).
+- **Discipline:** project management. **Affects:** Open Questions, roadmap. **Related:** D-010, D-011, D-012, D-013, D-022.
+- **Limits:** "for now" means he can change this at any time. It removes routine check-ins only. Independent reviews continue, and Joff still makes every major decision. It does not authorize concept images (Q-003), a gameplay test or other prototype (Q-004), implementation or production. It does not answer [Q-026](open-questions.md#q-026-should-the-guide-recognize-joffs-direct-approval-of-an-agent-thread). Unsettled choices stay `PROPOSED` or `OPEN`, and a blocker that only Joff can clear still goes to him.
 
 ## Proposed: not approved
 

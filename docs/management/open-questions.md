@@ -2,22 +2,11 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-Two questions are waiting for Joff now: how far the team may run without checking in, and whether the Delegation Guide should recognize his direct approval of an agent thread. Both have already been asked. Three smaller ones need him before specific work starts. The rest wait for evidence, which Stage 5 should bring him with a recommendation for each.
+One question is waiting for Joff now: whether the Delegation Guide should recognize his direct approval of an agent thread. He has already been asked. Three smaller ones need him before specific work starts. The rest wait for evidence, which Stage 5 should bring him with a recommendation for each.
 
 **Nothing on this page is decided or authorized.** Leans come from the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff), which gives the options and what could change each lean. Every lean is `PROPOSED`, and no outside research supports it yet.
 
 ## For Joff now
-
-### Q-001: How far may the team run without checking in?
-
-On 27 Dec 2026 at 03:25 UTC, Joff wrote in the [Stage 1 thread](https://ampcode.com/threads/T-01a2b53d-8e49-776b-93a2-334ac128904d): "I need to kick start the autodev in the beginning until we get to a certain good progress".
-
-He has not said what "autodev" covers or what counts as good progress. The same thread then asked him: "Should the team keep going by itself until that proposal is ready, or check with you after each stage?" The Steward found no answer when it checked that thread and the Space on 27 Dec.
-
-- **Recommendation from Stage 1:** run Stages 2 to 5 without stopping, then stop for his decisions on the pre-production proposal.
-- **Until he answers:** the Space decides when each stage starts. **His message does not approve prototypes, implementation or production** (D-010).
-- **Do not ask him again.** The question has reached him and stays open until he answers.
-- **Blocks:** nothing in Stage 2 or in Stage 3 initialization.
 
 ### Q-026: Should the guide recognize Joff's direct approval of an agent thread?
 
@@ -78,6 +67,7 @@ These do not need Joff unless the answer would change one of his model assignmen
 
 | ID | Question | Answer | Closed |
 |---|---|---|---|
+| Q-001 | How far may the team run without checking in? | Through pre-production without routine check-ins, until the reviewed Stage 5 proposal is ready for Joff. He said the threads may work on their own "for now"; the end point is the Space's reading ([D-032](decision-register.md#d-032-let-the-threads-work-on-their-own-for-now)). Reviews and his approval of major decisions, images, prototypes and production stay as they were. | 27 Dec 2026 |
 | Q-021 | Which model and effort should the eight reusable agents without a clear assignment use? | The Project Manager assigned all eight under D-014, with two exceptions explained in the [Agent Registry](agent-registry.md#reusable-agents). Joff can change them. | 27 Dec 2026 |
 | Q-025 | Who pushes to `main` from Stage 4 onward? | The Project Manager stays the only one who integrates and pushes independently reviewed pre-production work through Stages 4 and 5. [The Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4) chose this at 05:08 UTC as a coordination arrangement under D-022. It is not Joff's decision and does not authorize production. Who pushes after Stage 5 is not settled. | 27 Dec 2026 |
 

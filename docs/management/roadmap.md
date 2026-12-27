@@ -74,7 +74,7 @@ The master prompt does not name reviewers for the Stage 2 documents, agents and 
 
 Joff said on 27 December 2026: "Save it staright to main, I will tell you later if pull requests is needed at a certain stage of the develoment. I need to kick start the autodev in the beginning until we get to a certain good progress".
 
-Documents therefore go straight to `main`, and the team reviews them first as a working rule. Joff has not defined "autodev" or "good progress", so neither counts as approval to start implementation. A push to `main` publishes a document; **it does not turn a proposal inside it into an approved decision**.
+Documents therefore go straight to `main`, and the team reviews them first as a working rule. Joff has not defined "autodev" or "good progress", so neither counts as approval to start implementation. He later asked for the threads to "work on their own for now" ([D-032](decision-register.md#d-032-let-the-threads-work-on-their-own-for-now)), so they run without routine check-ins until the reviewed Stage 5 proposal is ready for him. That end point is the Space's reading. It does not authorize images, prototypes or production. A push to `main` publishes a document; **it does not turn a proposal inside it into an approved decision**.
 
 The Space chose the Project Manager as the only one who integrates and publishes independently reviewed pre-production work through Stages 4 and 5. That is the Space's coordination choice under Joff's instruction above, not his own decision, and it does not authorize production.
 
