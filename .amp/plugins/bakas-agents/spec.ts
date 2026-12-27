@@ -46,13 +46,16 @@ export interface AgentSpec {
 	escalation: readonly string[]
 }
 
+/** Plugin tool that starts a BAKAS agent in its own thread. No BAKAS agent may use it. */
+export const START_AGENT_TOOL = 'start_bakas_agent'
+
 const EDITING_TOOLS = ['apply_patch', 'create_file', 'edit_file']
 
 /**
  * Tools removed from an agent; it keeps the rest of its model's normal tools.
  *
  * - `painter`: Joff has not approved BAKAS concept images (Q-003) or production assets.
- * - `create_thread`: the Space starts threads.
+ * - `create_thread` and `start_bakas_agent`: the Space decides when threads start.
  * - `manage_amp`: no BAKAS role changes Amp accounts or settings.
  *
  * This removes tools, not every route. Agents keep the shell and `code_exec`, which they need to
@@ -64,7 +67,7 @@ const EDITING_TOOLS = ['apply_patch', 'create_file', 'edit_file']
  * paragraph in the delegation guide together.
  */
 export function excludedTools(access: AgentSpec['access']): string[] {
-	const everyone = ['painter', 'create_thread', 'manage_amp']
+	const everyone = ['painter', 'create_thread', START_AGENT_TOOL, 'manage_amp']
 	return access === 'reviewer' ? [...everyone, ...EDITING_TOOLS, 'Task'] : everyone
 }
 

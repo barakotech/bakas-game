@@ -31,19 +31,20 @@
 
 // Amp reads the lines above before this plugin runs. Keep one per agent, with the same id and label.
 
-import type { PluginAPI } from '@ampcode/plugin'
+import type { Agent, PluginAPI } from '@ampcode/plugin'
 import { creative } from './creative'
 import { engineering } from './engineering'
 import { management } from './management'
 import { research } from './research'
-import { excludedTools, instructionsFor } from './spec'
+import { excludedTools, instructionsFor, START_AGENT_TOOL } from './spec'
 import { visualAndAudio } from './visual-audio'
 
 export const description = 'Adds the 30 BAKAS project agents, each with its assigned model, effort, skills and limits.'
 
 export default function (amp: PluginAPI) {
+	const agents = new Map<string, Agent>()
 	for (const agent of [...management, ...research, ...creative, ...visualAndAudio, ...engineering]) {
-		const { definition } = amp.createAgent({
+		const handle = amp.createAgent({
 			name: `BAKAS ${agent.role}`,
 			model: agent.model,
 			reasoningEffort: agent.effort,
@@ -51,6 +52,42 @@ export default function (amp: PluginAPI) {
 			tools: { exclude: excludedTools(agent.access) },
 			display: { label: agent.label },
 		})
-		amp.registerAgentMode({ key: agent.id, description: agent.description, agent: definition })
+		amp.registerAgentMode({ key: agent.id, description: agent.description, agent: handle.definition })
+		agents.set(agent.id, handle)
 	}
+
+	// Amp's model list omits project agents, so threads are started from the agent handles here.
+	amp.registerTool({
+		name: START_AGENT_TOOL,
+		description:
+			'Start one BAKAS project agent in its own Orb thread, with its assigned model, effort and tool limits, and send it a task brief. Use only when the Space or Joff has approved that thread. Returns the thread ID without waiting for the result.',
+		inputSchema: {
+			type: 'object',
+			properties: {
+				agent: { type: 'string', enum: [...agents.keys()], description: 'Agent ID from the Agent Registry.' },
+				brief: { type: 'string', description: 'Complete task brief, as docs/management/delegation.md describes.' },
+			},
+			required: ['agent', 'brief'],
+		},
+		async execute(input, ctx) {
+			const handle = agents.get(String(input.agent))
+			const brief = typeof input.brief === 'string' ? input.brief.trim() : ''
+			if (!handle || !brief) throw new Error('Pass a BAKAS agent ID and a task brief.')
+			const caller = (await ctx.thread.agent()).definition
+			if (caller.kind === 'agent-definition' && caller.name?.startsWith('BAKAS ')) {
+				throw new Error('BAKAS agents may not start other agents. Ask the Project Manager.')
+			}
+			ctx.signal.throwIfAborted()
+			const thread = await handle.createThread({ parentThreadID: ctx.thread.id, executor: 'orb' })
+			try {
+				ctx.signal.throwIfAborted()
+				await thread.appendUserMessage({ type: 'user-message', content: brief })
+			} catch (error) {
+				throw new Error(`Created ${thread.id}, but the brief may not have been delivered. Check that thread before retrying.`, {
+					cause: error,
+				})
+			}
+			return `Started ${input.agent} in ${thread.id}.`
+		},
+	})
 }

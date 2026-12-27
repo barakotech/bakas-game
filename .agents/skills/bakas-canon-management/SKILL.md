@@ -30,7 +30,7 @@ Record what Joff decided, in his words, and nothing more. The costly mistake her
 - Record what he did not say when people might assume it, in a "Limits" line.
 - Keep an agent's working arrangement apart from Joff's decisions, and name who made it.
 - An ID belongs to one item for life. Never reuse or renumber one.
-- Registry status describes evidence. `DEFINED` means the file is on `main`. `VALIDATED` means a newly started thread found it and used it, with a link to prove it.
+- Registry status describes evidence. `DEFINED` means the file is on `main`. `VALIDATED` means a newly started thread used it on a task and met the rule in its registry, with a link to prove it.
 
 ## Workflow
 

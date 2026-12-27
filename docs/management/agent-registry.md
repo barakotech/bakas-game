@@ -2,7 +2,7 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-**All 30 agents are written, and none is proven in a new thread yet.** Three role threads and the older Assets Generator thread are active. A role marked `PLANNED` has no thread.
+**All 30 agents are written, and one has run: `bakas-design-review`.** The other 29 have not been started, and Amp's model list shows none of the 30. Three role threads and the older Assets Generator thread are active. A role marked `PLANNED` has no thread.
 
 A thread holds ongoing work and accountability. A reusable agent carries out one specialized assignment. A skill is a reusable workflow, listed in the [Skill Registry](skill-registry.md).
 
@@ -10,9 +10,11 @@ A thread holds ongoing work and accountability. A reusable agent carries out one
 
 - `PLANNED`: named in the master prompt; no thread exists yet. Its agent definition may already exist.
 - `ACTIVE`: a thread exists, and its model and effort were read from Amp.
-- `DEFINED`: a reusable agent's definition is on `main` but has not been proven in a new thread.
-- `VALIDATED`: a newly started thread found the agent and completed a task with it. Link the evidence.
+- `DEFINED`: a reusable agent's definition is on `main`, but no new thread has run on it yet.
+- `VALIDATED`: a newly started thread ran on the agent and completed a task, and Amp recorded the assigned model and effort. Link the evidence.
 - `RETIRED`: no longer used; keep the row.
+
+The Steward changed the `VALIDATED` rule on 27 Dec 2026. It used to say that the thread "found the agent". Amp's model list does not show the agents, so the Project Manager starts them by ID with a plugin tool, and the thread has nothing to find. `VALIDATED` does not mean that every limit in the definition has been tested.
 
 ## Role threads
 
@@ -51,7 +53,16 @@ A thread works only when someone messages it. The Project Manager must message t
 
 ## Reusable agents
 
-All 30 agents from §10.1 are `DEFINED`. Their definitions are in [`.amp/plugins/bakas-agents/`](../../.amp/plugins/bakas-agents/index.ts), which holds each agent's full responsibilities, limits, skills and tools. The plugin loads in the Project Manager's Orb, but **no new thread has found or used an agent yet** ([Q-023](open-questions.md#for-the-team-before-or-during-stage-3)). The four existing threads do not run these definitions and keep all their tools, so the limits apply to them as instructions.
+Of the 30 agents from §10.1, **`bakas-design-review` is `VALIDATED` and the other 29 are `DEFINED`**. Their definitions are in [`.amp/plugins/bakas-agents/`](../../.amp/plugins/bakas-agents/index.ts), which holds each agent's full responsibilities, limits, skills and tools. Amp's model list does not show them, so the Project Manager starts an approved one with the plugin's `start_bakas_agent` tool; see the [Delegation Guide](delegation.md).
+
+The evidence for `bakas-design-review` is a [read-only review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189) that it completed on 27 Dec 2026:
+
+- **Model and effort:** Amp's record of the thread names the agent's definition, Claude Opus 5.6 and High, as assigned.
+- **Removed tools:** the agent listed 27 tools. `painter`, `create_thread`, `manage_amp`, `create_file`, `edit_file` and `Task` were missing. The Steward's thread runs the same model without a definition and has those 27 and these six. The list is the agent's own report.
+- **Not shown:** `apply_patch` was missing too, but the Steward's thread does not have it either, so that removal is unproven. The definition also removes `start_bakas_agent`, but the agent's Orb ran a version of `main` without that tool, so this block is untested in a running agent.
+- **Still open to agents:** the shell, `code_exec` and schedules can reach some forbidden actions. Only the written instructions stop an agent from using them.
+
+[Q-023](open-questions.md#for-the-team-before-or-during-stage-3) tracks what remains untested. The four existing threads do not run these definitions and keep all their tools, so the limits apply to them as instructions.
 
 "§" sources are Joff's assignments from the master prompt. The Project Manager made the other eight on 27 Dec 2026, checked against §10.2. **Those eight are not Joff's own assignments, and he can change them.**
 

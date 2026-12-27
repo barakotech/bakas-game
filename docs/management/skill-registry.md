@@ -2,12 +2,14 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-**All 29 skills that the master prompt requires (§11) are written, and none is proven in a new thread yet.** Load the one that matches your task with the `skill` tool. If Amp does not list it, read `.agents/skills/<name>/SKILL.md` and tell the Project Manager.
+**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Three are proven in use.** On 27 Dec 2026, a [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29, then chose `bakas-project-management` without being told its name and used it to check Stage 3. The same day, the `bakas-design-review` agent used `bakas-game-design-review` and `bakas-gameplay-design` in a [design review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189). Its definition names both skills. The other 26 stay `DEFINED` until a new thread uses them.
+
+Load the one that matches your task with the `skill` tool. If Amp does not list it, read `.agents/skills/<name>/SKILL.md` and tell the Project Manager.
 
 ## Status words
 
 - `PLANNED`: named in the master prompt; no file exists.
-- `DEFINED`: `SKILL.md` is on `main` but has not been proven in a new thread.
+- `DEFINED`: `SKILL.md` is on `main`, but no new thread has used it yet. Being listed is not enough.
 - `VALIDATED`: a newly started thread listed the skill, loaded it and used it on a task. Link the evidence.
 - `RETIRED`: no longer used; keep the row.
 
@@ -17,7 +19,7 @@ The Steward owns `.agents/skills/` and wrote the first version of every skill. F
 
 | Skill | Main role | Status |
 |---|---|---|
-| [`bakas-project-management`](../../.agents/skills/bakas-project-management/SKILL.md) | Project Manager | `DEFINED` |
+| [`bakas-project-management`](../../.agents/skills/bakas-project-management/SKILL.md) | Project Manager | `VALIDATED` ([evidence](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c)) |
 | [`bakas-game-planning`](../../.agents/skills/bakas-game-planning/SKILL.md) | Game Planning Lead | `DEFINED` |
 | [`bakas-canon-management`](../../.agents/skills/bakas-canon-management/SKILL.md) | Canon and Documentation Steward | `DEFINED` |
 | [`bakas-documentation`](../../.agents/skills/bakas-documentation/SKILL.md) | Canon and Documentation Steward | `DEFINED` |
@@ -27,10 +29,10 @@ The Steward owns `.agents/skills/` and wrote the first version of every skill. F
 | [`bakas-story-orchestration`](../../.agents/skills/bakas-story-orchestration/SKILL.md) | Story Orchestrator | `DEFINED` |
 | [`bakas-narrative-continuity`](../../.agents/skills/bakas-narrative-continuity/SKILL.md) | Story Orchestrator | `DEFINED` |
 | [`bakas-cutscene-design`](../../.agents/skills/bakas-cutscene-design/SKILL.md) | Cutscene Director | `DEFINED` |
-| [`bakas-gameplay-design`](../../.agents/skills/bakas-gameplay-design/SKILL.md) | Gameplay Designer | `DEFINED` |
+| [`bakas-gameplay-design`](../../.agents/skills/bakas-gameplay-design/SKILL.md) | Gameplay Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189)) |
 | [`bakas-level-design`](../../.agents/skills/bakas-level-design/SKILL.md) | Gameplay Designer | `DEFINED` |
 | [`bakas-hidden-object-design`](../../.agents/skills/bakas-hidden-object-design/SKILL.md) | Hidden-Object Scene Designer | `DEFINED` |
-| [`bakas-game-design-review`](../../.agents/skills/bakas-game-design-review/SKILL.md) | Game Design Expert | `DEFINED` |
+| [`bakas-game-design-review`](../../.agents/skills/bakas-game-design-review/SKILL.md) | Game Design Expert | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189)) |
 | [`bakas-mystery-and-puzzle-review`](../../.agents/skills/bakas-mystery-and-puzzle-review/SKILL.md) | Mystery and Puzzle Expert | `DEFINED` |
 | [`bakas-creative-quality-review`](../../.agents/skills/bakas-creative-quality-review/SKILL.md) | Creative Quality Director | `DEFINED` |
 | [`bakas-art-direction`](../../.agents/skills/bakas-art-direction/SKILL.md) | Art Director | `DEFINED` |

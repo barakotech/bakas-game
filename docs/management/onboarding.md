@@ -63,9 +63,9 @@ Stage 1 checked Amp on 27 Dec 2026, and later stages confirmed a few more items.
 | Copying one file between Orbs | Observed | `download_thread_file` copied five planning drafts between Orbs. |
 | Copying all of a thread's changes | Failed | The Project Manager tried `download_thread_changes` on two threads and got "This thread has no Changes capture." Send file paths instead. |
 | Model and effort for each role | Observed | The three Stage 2 threads run on their assigned model and effort. |
-| Project skills in a new thread | Documentation only | Amp listed all 29 in the Orb where they were written, which does not prove a new thread will see them (Q-023). |
-| Custom agents in a new thread | Documentation only | The plugin loads in the Project Manager's Orb, but Amp's model list did not show the agents there (Q-023). |
-| `AGENTS.md` loading by itself | Documentation only | The new-thread check will show it (Q-023). |
+| Project skills in a new thread | Observed | A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29, then chose and used `bakas-project-management` without being told its name. Three skills have been used so far; see the [Skill Registry](skill-registry.md). |
+| Custom agents in a new thread | Observed for one of 30 | `bakas-design-review` [completed a review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189) on its assigned model and effort. Amp's model list shows none of the agents, so the Project Manager starts them with `start_bakas_agent`. The other 29 have not run (Q-023). |
+| `AGENTS.md` loading by itself | Observed | The new thread in the skills row had read it before its first reply. |
 | Image creation | Observed | The Painter tool makes the image, whichever model the thread uses. It exposes no seed, so record the prompt, references and tool. The agent definitions remove this tool until Joff approves image work (Q-003). |
 | Image inspection by Astra at High | Observed in one small test | It found four planted changes in one image pair and reported none in a control pair. Each pair used one camera angle. Matching a character or place across angles and lighting is not tested (Q-022). |
 | Music and sound generation | None found | Treat audio as direction only for now (Q-017). |
