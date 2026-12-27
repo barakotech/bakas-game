@@ -6,7 +6,7 @@ BAKAS is still being planned. Your work now is to research, propose, review or d
 
 **Art and asset design are the top priority** ([D-035](decision-register.md#d-035-put-art-and-asset-design-first)). For now that means written plans and reviews, because nobody may make an image until Joff approves it (Q-003).
 
-**Plan for desktop first, then web, then mobile** ([D-037](decision-register.md#d-037-put-desktop-first-then-web-then-mobile)). Joff has not chosen an operating system, store or release date. Some pages still describe phones first and are being revised. Use their phone figures as evidence for the mobile version only.
+**Plan for desktop first, then web, then mobile** ([D-037](decision-register.md#d-037-put-desktop-first-then-web-then-mobile)). Joff has not chosen an operating system, store or release date. The planning pages put desktop first. Use the phone figures they keep as evidence for the mobile version only.
 
 This page is for an agent or person joining the project, or returning after a break. It covers what to read, how to tell a fact from a proposal, how to ask for a decision and what the tools can do.
 

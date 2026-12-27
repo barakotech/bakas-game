@@ -2,7 +2,7 @@
 
 **Owner:** Research Lead · Pre-production, 27 Dec 2026 · Revised after independent review; independently reviewed 27 Dec 2026
 
-**The draft rules match what works in calm hidden-object games: a clear list, no timer, no penalty for wrong taps and hints that refill.** The weak point is length, because we found no measured pace. Our times assume about 36 seconds for each find, while other games run from under 12 seconds to over a minute. By our rough calculation, a case could take an experienced player 22 to 36 minutes and a newcomer 58 to 87. The newcomer figure rests on one game maker's guess, not a measurement. **Do not set a budget around a length until it is tested.**
+**The draft rules match what works in calm hidden-object games: a clear list, no timer, no penalty for wrong taps and hints that refill.** The weak point is length, because we found no measured pace. Our times assume about 36 seconds for each find, while other games run from under 12 seconds to over a minute. By our rough calculation, a case could take an experienced player 22 to 36 minutes and a newcomer 58 to 87. The newcomer figure rests on one game maker's guess, not a measurement. **Do not set a budget around a length until it is tested.** **These case totals use an older count of 76 finds. Use the 28 to 80 minutes in the [level progression](../design/gameplay/level-progression.md#case-length) instead. It assumes 10 listed objects in every level on desktop, and is also untested.**
 
 This report informs Q-012 (rules) and Q-013 (case length) in [Open Questions](../management/open-questions.md), and tests the numbers in the [Game Design Document](../design/game-design-document.md). It draws on developer interviews, reviews and search studies. We did not play the games. `SRC-` links open the source; the [source registry](source-registry.md) records its date and reliability. Recommendations are **PROPOSED**.
 
@@ -10,7 +10,7 @@ This report informs Q-012 (rules) and Q-013 (case length) in [Open Questions](..
 
 | Draft rule | Result | Strongest alternative |
 |---|---|---|
-| 10–14 listed objects | Supported as a range players accept | 8–10, if phones make scenes crowded |
+| 10–14 listed objects | Supported as a range players accept | 8–10 for the mobile version, if phones make scenes crowded. The desktop plan is 10 in every level (`PROPOSED`) |
 | No timer | Supported for this mood, although popular rivals use time pressure | Optional timed replay |
 | No wrong-tap penalty | Supported, with one open risk | Short pause after many rapid wrong taps |
 | Unlimited hints, about 30 seconds apart | Common, and fits players who want to relax | No wait at all |
@@ -87,11 +87,14 @@ We multiplied these paces by the draft's 76 finds and added its 7 to 10.5 minute
 | Newcomer | 40–60 seconds (one game maker's guess) | **About 58–87 minutes** |
 | Draft | | 45–65 minutes |
 
-The draft sits mostly between the two groups, so it may promise too much to one and too little to the other. Only timing both in a finished level on a phone can settle this.
+**These case totals use an older count of 76 finds. Use the 28 to 80 minutes in the [level progression](../design/gameplay/level-progression.md#case-length) instead. It assumes 10 listed objects in every level on desktop, and is also untested.**
+
+The draft sits mostly between the two groups, so it may promise too much to one and too little to the other. Only timing both in a finished level can settle this, on desktop first and later on a phone for the mobile version.
 
 ### How long should a case be?
 
-- **A level fits a phone session.** The median puzzle session on phones was about 5.6 minutes in 2024 (GameAnalytics, [SRC-062](https://www.gameanalytics.com/reports/2025-mobile-gaming-benchmarks)). Levels of 6 to 9 minutes would run past it, so saving in the middle of a level, already in the draft, is essential. Filipino players of online games report much longer sittings: 44% usually play for 1 to 2 hours and 26% for under an hour (Rakuten Insight, Apr 2025, [SRC-006](https://insight.rakuten.com/wordpress/wp-content/uploads/RI-Online-gaming.pdf), p. 18). That survey covers all devices and types of game, and people estimated their own time.
+- **We found no session length for desktop players of this genre.** Filipino players of online games report long sittings: 44% usually play for 1 to 2 hours and 26% for under an hour (Rakuten Insight, Apr 2025, [SRC-006](https://insight.rakuten.com/wordpress/wp-content/uploads/RI-Online-gaming.pdf), p. 18). That survey covers all devices and types of game, and people estimated their own time.
+- **For the mobile version, plan for short sessions.** The median puzzle session on phones was about 5.6 minutes in 2024 (GameAnalytics, [SRC-062](https://www.gameanalytics.com/reports/2025-mobile-gaming-benchmarks)). Levels of 6 to 9 minutes would run past it, so saving in the middle of a level, already in the draft, is essential there. Keep it on desktop and web too.
 - **One case is short for a paid game.** *Enigmatis: The Ghosts of Maple Creek* takes a median of 4 hours 20 minutes ([SRC-063](https://howlongtobeat.com/game/18240)). *The Case of the Golden Idol* takes 6 hours for 12 deaths, or about 30 minutes each ([SRC-064](https://howlongtobeat.com/game/108252)). Both are player reports.
 - **Short works only if the story lands.** Sources disagree on the length of *Wind Peaks*: one review counts 10 scenes in under an hour, another 15 levels in about 90 minutes (Mar 2021, [SRC-103](https://www.thumbculture.co.uk/wind-peaks-review)), and nine players report a median of 1 hour 26 minutes ([SRC-102](https://howlongtobeat.com/game/83483)). The first review said it "ends right before it really gets going" and felt like a first episode (Aug 2020, [SRC-065](https://goldplatedgames.com/2020/08/20/review-wind-peaks)). The most common complaint about the first *Drawn* was its abrupt ending, which was designed eight days before launch (SRC-052).
 
@@ -107,11 +110,11 @@ In our draft a cutscene of 60 to 90 seconds follows every level. By our calculat
 
 1. Test every object name in both languages for one clear match.
 2. Try a friendlier word than "hint", in Filipino and English.
-3. Set a limit on darkness and clutter for each scene, and test it on a 720-pixel-wide phone.
+3. Set a limit on darkness and clutter for each scene, and test it on the smallest desktop screen we choose to support. For the mobile version, test it again on a 720-pixel-wide phone.
 
 **Strongest alternative:** let players leave a level after finding most of the list and the trace. Choose it if tests show that the last one or two objects are where people quit.
 
-**PROPOSED case length (Q-013):** Keep 6 levels. Do not promise a length, or plan a budget around 45 to 65 minutes. A paper test may show that our estimates are wrong, but cannot show that they are right. Planning the length of a whole case needs both kinds of player timed in a finished level on a phone. Both tests need Joff's agreement, and a new test picture may also need his answer to Q-003. Give each case its own complete ending. If tests come in short, add story and changed scenes rather than more objects, because longer lists make phone scenes more crowded. If newcomers need well over an hour, shorten the lists first.
+**PROPOSED case length (Q-013):** Keep 6 levels. Do not promise a length, or plan a budget around 45 to 65 minutes. A paper test may show that our estimates are wrong, but cannot show that they are right. Planning the length of a whole case needs both kinds of player timed in a finished level on desktop, and again on a phone before the mobile version. Both tests need Joff's agreement, and a new test picture may also need his answer to Q-003. Give each case its own complete ending. If tests come in short, add story and changed scenes rather than more objects, because longer lists make scenes more crowded, and phones suffer most. If newcomers need well over an hour, shorten the lists first.
 
 **Strongest alternative:** a longer case of 8 to 10 levels. It gives a paid game more value, but costs more environments and cutscenes before we know that one case works.
 

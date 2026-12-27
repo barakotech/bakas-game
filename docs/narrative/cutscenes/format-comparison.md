@@ -1,6 +1,6 @@
 # How should BAKAS tell its story between levels?
 
-**Owner:** Cutscene Director. **Topic 7 · PROPOSED · Version 0.10, 27 Dec 2026.** Version 0.2 passed its design recheck with minor fixes. The later wording on the paper count and the two-person slice also passed independent review with minor fixes, which version 0.6 applies. That review did not recount the draft case. Version 0.7 corrects how two sentences describe the object description pictures. It passed independent review with minor fixes, which version 0.8 applies. Version 0.9 changes the number of object description pictures in the first playable level from 12 to 10. That edit passed independent review with minor fixes, which version 0.10 applies ([review history](#review-history)). Joff has approved nothing here. The format stays `OPEN` ([Q-015](../../management/open-questions.md#for-joff-after-stage-4-research)).
+**Owner:** Cutscene Director. **Topic 7 · PROPOSED · Version 0.13, 27 Dec 2026.** Version 0.2 passed its design recheck with minor fixes. The later wording on the paper count and the two-person slice also passed independent review with minor fixes, which version 0.6 applies. That review did not recount the draft case. Version 0.7 corrects how two sentences describe the object description pictures. It passed independent review with minor fixes, which version 0.8 applies. Version 0.9 changes the number of object description pictures in the first playable level from 12 to 10. That edit passed independent review with minor fixes, which version 0.10 applies. Version 0.11 rewrites the lines that assumed a phone, because Joff chose [desktop first, then web, then mobile](../../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile). The Project Manager checked that edit and found no problems. Version 0.12 updates two lines to the desktop picture size from the engine review. Version 0.13 changes the number of object description pictures in a generic case from 68 to 60. **No reviewer has checked versions 0.12 and 0.13 yet** ([review history](#review-history)). Joff has approved nothing here. The format stays `OPEN` ([Q-015](../../management/open-questions.md#for-joff-after-stage-4-research)).
 
 **Recommendation (PROPOSED): illustrated dialogue, with one new view of each new place and extra full pictures only for the opening and the ending.**
 
@@ -16,7 +16,7 @@ We propose a **provisional** limit of 28 pieces for a case. One unpublished draf
 
 **What the player would see (PROPOSED)**
 
-- **Recommended:** the case opens on full pictures of the place and a person. After that, people talk in front of each place, which gets one new view when the story first goes there, and their poses and faces change as the player taps through the lines. Discoveries reuse the level's own pictures. The ending fills the screen with new pictures again, sometimes with slight movement.
+- **Recommended:** the case opens on full pictures of the place and a person. After that, people talk in front of each place, which gets one new view when the story first goes there, and their poses and faces change as the player moves through the lines. Discoveries reuse the level's own pictures. The ending uses new full pictures again, sometimes with slight movement.
 - **Dialogue alone:** the same conversations and discoveries, but the opening has one new view and the ending is told through faces and words.
 - **Combination:** the recommended version, plus a new full picture at up to three discoveries. This was the recommendation in version 0.1.
 
@@ -94,7 +94,7 @@ We propose that the cap cover **everything newly drawn**, not only full pictures
 | Crop | A closer frame of an approved picture, with nothing redrawn | No |
 | Reused view | An approved picture or combination shown again | No |
 
-The six level scenes, six trace close views, open containers, any container views and character reference sheets are made anyway and stay outside this count. So are the object description pictures. A generic case needs 68 of them either way, whether Joff chooses clear drawings or silhouettes ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are also outside it, and they need their own limit in any image or spending approval.
+The six level scenes, six trace close views, open containers, any container views and character reference sheets are made anyway and stay outside this count. So are the object description pictures. At 10 objects a level (`PROPOSED`), a generic case needs 60 of them either way, whether Joff chooses clear drawings or silhouettes ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are also outside it, and they need their own limit in any image or spending approval.
 
 **Splitting a picture into moving layers is also work.** Record it separately. Allow none for dialogue alone, two a case for the recommended option (one in the opening, one in the ending) and seven for the combination. If a split exposes an area that must be painted in, that counts as a changed layer.
 
@@ -114,7 +114,7 @@ The cutscenes follow the reviewed [level map](../../design/gameplay/level-progre
 | **By type** | **4 / 9 / 2** | **9 / 9 / 3** | **12 / 9 / 3** |
 | **Total** | **15** | **21** | **24** |
 
-Every option needs a first wide view of each of the four places, because phone levels show only [a counter, a shelf or a bench](../../design/gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone). The other angles are stills for key moments: none, five or eight.
+Every option still needs a first wide view of each of the four places. Desktop scenes can show more of a place than phone scenes, which hold only [a counter, a shelf or a bench](../../design/gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone). We still expect most scenes to show only part of a place. The wide view also opens the place without giving away the search, and gives the talking figures a background. If a level's own scene shows the whole place, check whether that place still needs a separate view, and count again. The other angles are stills for key moments: none, five or eight.
 
 **Poses are the tightest part of every option.** Nine poses give three speakers three each for the whole case. A fourth speaker, a visible protagonist, a change of clothes, a creature or a pose repainted for new light must come from the reserve. At the limit of 28, dialogue alone keeps 13 pieces in reserve, the recommended option seven and the combination four. The reserve is for poses and changed layers. A new view beyond the option's plan needs a reason from the script, recorded as a change to the plan. Otherwise one option could quietly become another.
 
@@ -168,8 +168,8 @@ The level scene, the trace's close view, the open container, its container view 
 
 - **Reuse saves drawing, not checking.** Every use needs the state record in the [consistency strategy](../../art/consistency-strategy.md#give-each-shot-a-reference-and-a-state-proposed): story time, light, weather, props and what changed. Compare with the original reference and the picture before it.
 - **A flaw spreads.** If an approved view is repaired, recheck every pose, crop and changed layer that depends on it.
-- **Do not show a level's scene or trace before its level.** That would give away the search. An early wide view must match the level's layout without making a find or the trace readable.
-- **Crops have a limit.** At the [assumed sizes](../../architecture/engine-comparison.md#memory-and-download-size), a cutscene picture is 2,640 pixels wide and a level scene 4,320. A crop narrower than 61% of the scene would have to be enlarged. A finished 2,640-pixel still has no pixels to spare, so paint a view larger if we plan to crop it.
+- **Do not show a level's scene or trace before its level.** That would give away the search. An early wide view must match the level's layout without making a find or the trace readable. **On a desktop, being far away may not hide an object that a phone would make too small to see.** Keep it out of view or covered instead.
+- **Crops have a limit.** At the [assumed sizes](../../architecture/engine-comparison.md#memory-and-download-size), a cutscene picture is 2,640 pixels wide and a level scene 3,840. On a 1920 × 1080 desktop, the picture is 1,536 pixels wide, so a crop stays sharp down to about 58% of the width of a cutscene picture, or 40% of a level scene. Sharper screens need larger originals: a 4K screen would have to enlarge even the whole 2,640-pixel picture. Paint a view larger if we plan to crop it closely.
 - **Never flip a picture.** It swaps the sides of rooms, vehicles and scars.
 - **Poses must sit in the light of the place.** If a pose has to be repainted for a new light, count it again.
 
@@ -185,14 +185,23 @@ The level scene, the trace's close view, the open container, its container view 
 
 These apply to every option. Most come from the reviewed [interface](../../ui/interface-direction.md#pause-read-and-recover) and [accessibility](../../ui/accessibility.md) proposals. The interface page has not yet designed cutscene replay, text versions or the caption switch.
 
-- **Subtitles** are on by default, name the speaker and sit in a solid band outside the picture. Never paint dialogue into the art. Give any sign or letter that matters as text (AX-10).
-- **The picture gets small.** On the iPhone SE at the default reading size, a name and two lines take about 220 of the 750 pixels of screen height, before gaps and safe margins. That leaves a picture at most about 940 pixels wide on a 1,334-pixel screen. At the interface page's 68-pixel trial size, the figures are 243 and 900. Faces and clues must read at that size, which favors dialogue framing over distant views.
-- **Large text needs its own layout.** By our estimate, 40 characters only just fit on one line there, and this is untested. **At 200% text size, two full lines leave no room for a picture.** Use shorter pages, or show the text on its own page with the picture one tap away. Neither is designed yet.
-- **Reading aloud** (AX-12) covers the speaker's name, every line, the skip question and the summary. Each line plays, then waits. Players can repeat or stop it, and it never talks over the phone's own screen reader. Pictures are described only in the text version. Spoken descriptions are left for later (AX-32).
-- **Captions for sounds** have their own switch (AX-14) and need space in the text band.
+- **Subtitles** are on by default, name the speaker and sit in a solid band below the picture, never over it. Never paint dialogue into the art. Give any sign or letter that matters as text (AX-10).
+- **On desktop, a cutscene picture is the same size as the search picture.** The object list goes away, and the text band uses the height below. A finished level scene can then be reused without changing size, and no art is hidden. All sizes here are calculated for full screen and untested:
+
+| Screen | Picture | Text band | Subtitle letters, top of "b" to bottom of "g" |
+|---|---:|---:|---:|
+| 24-inch, 1920 × 1080, viewed at 70 cm | 1536 × 864 | 216 px high | 46 px, about 12.7 mm |
+| 14-inch laptop, 1366 × 768, viewed at 50 cm | 1088 × 612 | 156 px high | 33 px, about 7.5 mm |
+
+- **Pause, Next and Skip stay visible outside the picture,** in the margin beside it. So the picture does not fill the screen, even when nobody speaks. The strongest alternative fills the screen every time, with a solid text panel over the bottom fifth. The picture is then about 56% larger in area, but every picture must keep that fifth free of anything that matters.
+- **Larger subtitles keep the picture at full size.** Offer at least 150%, which is 69 px on the 24-inch screen and 50 px on the laptop. At that size, show the name and one line on each page. Never cut a word, and never turn a page on a timer.
+- **In a small browser window,** the whole picture scales down to fit. Nobody searches it, so it never needs panning. Subtitles shrink with the window's height, at about 4.3% of it, but never below 25 CSS px at the normal setting.
+- **For the mobile version later:** on the iPhone SE at the default reading size, a name and two lines take about 220 of the 750 pixels of screen height, before gaps and safe margins. That leaves a picture at most about 940 pixels wide on a 1,334-pixel screen. At the interface page's 68-pixel trial size, the figures are 243 and 900. By our estimate, 40 characters only just fit on one line there, and at 200% text size two full lines leave no room for a picture. Mobile may need shorter pages, text on its own page, or closer crops. None of this is designed or tested.
+- **Reading aloud** (AX-12) covers the speaker's name, every line, the skip question and the summary. Each line plays, then waits. Players can repeat or stop it, and it never talks over the device's own screen reader. Pictures are described only in the text version. Spoken descriptions are left for later (AX-32).
+- **Captions for sounds** have their own switch (AX-14) and share the text band, with three lines as the maximum. A caption may replace the name only while the same person keeps speaking. Mark it with more than color, such as square brackets.
 - **Pause** freezes the picture, movement, sound and line.
 - **Skip** asks once, stops the sound, saves a summary and goes where the full cutscene would. The summary must hold every fact the next level needs, without graphic detail.
-- **Reduced motion** replaces movement with cuts or fades (AX-27). Prefer a fade where the movement told the player something, such as moving closer within one place. It follows the phone's own setting. Each moving picture needs a still version that tells the same story.
+- **Reduced motion** replaces movement with cuts or fades (AX-27). Prefer a fade where the movement told the player something, such as moving closer within one place. It follows the device's own setting. Each moving picture needs a still version that tells the same story.
 - **Flashing** stays within AX-26 in every cutscene, whatever the settings.
 - **Replay from the case file** shows the pictures as they were at that point in the story, not a place's later version. It also offers a text version that describes the pictures (AX-23).
 
@@ -228,8 +237,8 @@ The [architecture proposal](../../architecture/architecture-options.md#cutscenes
 | Recommended | All of that. If its two moving pictures are kept, also split layers, movement and a still version of each |
 | Combination | All of that, for up to seven moving pictures |
 
-- **Memory:** if a cutscene uses five full-screen layers, which is an assumption, the handover from a level needs about 181 MB with a 4,320-pixel level scene or 251 MB with a 6,480-pixel one, by the [engine page's](../../architecture/engine-comparison.md#memory-and-download-size) calculation. The engine, sound and system need more.
-- **Phone test:** one moving picture is part of proposed test T4, which is not authorized. If it fails, the engine page proposes making cutscenes in the engine's own editor, which weakens Flutter. The other choice is to drop movement and keep dialogue and stills, which would [strengthen Flutter](../../architecture/engine-comparison.md#what-would-change-this-recommendation). Joff would decide.
+- **Memory:** if a cutscene uses five full-screen layers, which is an assumption, the handover from a level needs about 170 MB with a 3,840-pixel level scene or 189 MB with a 4,608-pixel one, by the [engine page's](../../architecture/engine-comparison.md#memory-and-download-size) calculation. **For the later phone and tablet version,** the figures are about 181 MB with a 4,320-pixel scene or 251 MB with a 6,480-pixel one. The engine, sound and system need more in every case.
+- **Movement test:** one moving picture is part of proposed test T4, which is not authorized. If it fails, the engine page proposes making cutscenes in the engine's own editor, which weakens Flutter. The other choice is to drop movement and keep dialogue and stills, which would [strengthen Flutter](../../architecture/engine-comparison.md#what-would-change-this-recommendation). Joff would decide.
 
 ## What would change this
 
@@ -253,7 +262,7 @@ Neither answer would allow images, spending or production.
 
 ## What we could not verify
 
-- We made and viewed no images, built nothing and tested no player or phone.
+- We made and viewed no images, built nothing, and tested no player or screen.
 - Three speaking people, three poses each and the number of key stills are assumptions. A real case may need others.
 - The pose counts assume that one drawing can be tinted to suit several places. If the chosen art direction needs each pose repainted for each light, the reserve may not cover it.
 - Joff has not approved the slice plan, the six levels, the four places or the running time that these counts use.
@@ -271,6 +280,9 @@ Neither answer would allow images, spending or production.
 - **Version 0.8:** applies the minor fixes from an independent review of version 0.7.
 - **Version 0.9:** gives the first playable level 10 object description pictures instead of 12, to match its proposed object list. The cutscene counts did not change. It passed independent review with minor fixes.
 - **Version 0.10:** adds container views to the pictures outside the limit. The cutscene counts did not change.
+- **Version 0.11:** puts desktop first in the lines on wide views, crops, subtitles and picture size, and keeps the phone figures for the mobile version. No count and no recommendation changed. The Project Manager checked this edit and found no problems.
+- **Version 0.12:** changes the level scene from 4,320 to 3,840 pixels wide in the line on crops, and gives desktop memory figures in the technical needs, with the earlier figures kept for phones and tablets. No count and no recommendation changed. No reviewer has checked this edit yet.
+- **Version 0.13:** gives a generic case 60 object description pictures instead of 68, to match the proposed 10 objects in every level. The cutscene counts did not change. No reviewer has checked this edit yet.
 
 A passed review is not Joff's approval.
 

@@ -8,7 +8,7 @@ Joff is the project owner. Only he approves major creative, narrative, gameplay,
 
 **Art comes first.** Joff's standing priority is "Design of assets and all images and art is our top most priority" (D-035). The Space reads this as putting visual quality and consistency first while other pre-production work continues in parallel. It does not approve a style, making or publishing assets, spending or production.
 
-**Desktop comes first, then web, then mobile.** Joff's words are "Ok primary platform is desktop, web, then mobile" (D-037). He has not chosen an operating system, store or release date. By the Space's instruction, phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. Pages that still describe phones first are being revised, so follow D-037 where they disagree.
+**Desktop comes first, then web, then mobile.** Joff's words are "Ok primary platform is desktop, web, then mobile" (D-037). He has not chosen an operating system, store or release date. By the Space's instruction, phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. If a page disagrees with this order, follow D-037 and tell the Steward.
 
 ## Before you start work
 

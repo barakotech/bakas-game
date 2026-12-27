@@ -1,6 +1,6 @@
 # What should players hear while they search?
 
-Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · Reviewed research, `PROPOSED`. The 10-object revision passed independent review. The container view additions passed independent review with minor fixes, now applied. Joff has not chosen a direction.
+Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · `PROPOSED`. The 10-object and container view examples passed independent review after minor fixes. The desktop revision passed independent review with minor fixes, now applied. Joff has not chosen an audio direction.
 
 **PROPOSED for Stage 5: let players hear the place during search. Save original music for the cutscenes. The first playable level has two.** Give the trace, the discovery that changes what the player knows, its own quiet sound. A player should be able to finish with sound off.
 
@@ -10,7 +10,9 @@ Acting means performed characters. A reader speaks the game's text for players w
 
 The [confirmed direction](../management/decision-register.md) (D-001–007) puts hidden objects first and carries Philippine folklore and story across levels, cutscenes and episodes. **PROPOSED:** Keep feedback recognizable across cases; change the surroundings with the art.
 
-**OPEN:** year and town (Q-005), languages (Q-009), audio, platform and engine. Late-1990s rural Central Visayas, Filipino and English text, iPhone and Godot 4.8 are assumptions for comparison only. No audio was made, obtained or heard. No rights, devices, voices, loops or mixes have been tested or cleared.
+**APPROVED (D-037):** desktop first, web second, mobile third. **OPEN:** release order, operating systems, stores, dates, budget, web scope, supported phones, year and town (Q-005), languages (Q-009), audio and engine. Late-1990s rural Central Visayas, Filipino and English text and Godot 4.8 are comparison assumptions. No audio was made, obtained or heard. No rights, devices, voices, loops or mixes have been tested or cleared.
+
+**PROPOSED:** share the picture and sound between desktop and web. Keep separate recordings of each layer for closer mobile views or shorter lists later. This may mean new hints, counts and sound perspectives. Fitting phones first would save revisions but constrain desktop art. Delaying mobile risks reaching fewer Filipino players: [RB-01](../research/players-and-platforms.md) reports 95% for phones versus 28–49% for PC in two surveys, not a forecast for this game.
 
 ## Two directions for the same pictures
 
@@ -19,14 +21,14 @@ The [confirmed direction](../management/decision-register.md) (D-001–007) puts
 | A. Listen to the place (recommended) | Steady background layers, near details and occasional distant activity. No music. Let one expected layer fade out when the trace is explained, never at an ordinary find or an early trace tap. Keep a faint background so playback never seems broken. Then let the layer return slowly. Caption the change if it matters to the story or mood. | A short original acoustic phrase that starts gently returns in a changed form after search. Let the surroundings carry across the cut. A repeated background or weak local detail will stand out. **OPEN:** what makes the music recognizably BAKAS. Propose instruments only after a cultural check. |
 | B. Follow a musical thread | Keep the same place sounds. Bring in short, widely spaced variations on the cutscene music during search, with longer gaps than passages of music. Rest the music entirely for hints and the trace explanation. | The returning sound ties episodes together even in a very quiet location. It needs more variations and can compete with speech, tire a slow searcher or imply danger where none exists. |
 
-**Why A:** it leaves the most room for reading and speech, and is least likely to suggest danger. This is design reasoning, not evidence. B is the strongest alternative. By [untested estimates](../design/gameplay/level-progression.md), one level takes experienced players 4 to 5 minutes and newcomers 9 to 13, so either direction must stay comfortable for at least 13 minutes.
+**Why A:** it leaves the most room for reading and speech, and is least likely to suggest danger. This is design reasoning, not evidence. B is the strongest alternative. By [untested estimates](../design/gameplay/level-progression.md), one level takes experienced players about 3.5 to 5 minutes and newcomers 8 to 12, so either direction must stay comfortable for at least 12 minutes.
 
 **PROPOSED test, only if later authorized:** compare the same long search both ways, including a revisit. Ask what felt repetitive, where players expected danger and whether they missed a spoken name. Prefer B if A repeatedly feels stalled and B improves continuity without masking words or suggesting answers. Neither direction treats a region, a belief or ordinary rural life as a warning sound.
 
 ## Decisions reserved for Joff
 
 1. **Q-017:** choose A or B and how much acting to include. We recommend A with no character acting. B adds an estimated two or three short musical variations for search in the first playable level.
-2. **Q-005/009:** choose the community, period and languages before casting. We recommend a recorded reader for all text, including Filipino on iPhone. Only Joff can accept a gap in reading aloud.
+2. **Q-005/009:** choose the community, period and languages before casting. We recommend recorded coverage for all text wherever players cannot rely on their own reader. The accessibility page [proposes](../ui/accessibility.md#filipino-speech-is-a-gap-on-most-devices) that no version in Filipino is released, on any platform, until the game can read its Filipino text aloud. Only Joff can accept a gap in reading aloud.
 3. **Sources and Q-027:** we recommend local recordings for places, effects with verified reuse rights and original music written for the cutscenes. Decide separately what may appear in the public repository. Approving a direction does not authorize recording, generation, spending, outreach, asset publication or implementation.
 
 ## What could make those sounds?
@@ -62,6 +64,8 @@ Do not use an infant's cry without the content note and the off or replace setti
 
 **PROPOSED for both directions**, following the [rules](../design/gameplay/hidden-object-rules.md) and [audio needs](../design/game-design-document.md#audio-needs). Use one family of small, dry paper and wood sounds, separate from the location. These are interface sounds, never evidence of something in the room.
 
+Here a tap also means a mouse click or keyboard activation. Moving focus or hovering never counts as a search attempt. No cue requires hover, a right click or stereo hearing.
+
 Keep place sounds clearly different from this family. No place sound may come from, point to or change near an unfound object, container or trace. Everyday activity should sound ordinary and unhurried. Avoid unexplained creaks, footsteps or movement that suggest someone is hiding nearby, unless the story needs them.
 
 | Event | Sound | With sound off |
@@ -76,7 +80,7 @@ Keep place sounds clearly different from this family. No place sound may come fr
 
 Reuse the [interface direction](../ui/interface-direction.md#feedback-still-works-with-sound-off) sounds for finds, wrong taps and hints in the view. A wrong tap leaves the view open. For a hint targeting the contents, the first step frames the visible picture and shows “It is in here.” The second outlines the object.
 
-Rotate variants without immediate repeats. Stagger long background loops with different lengths and irregular rests. Never stack wrong taps over a find. Speech comes first. Lower music, ambience and effects under it, including under the phone's own screen reader, and bring them back gradually. When effects compete, play trace, find, hint, then miss.
+Rotate variants without immediate repeats. Stagger long background loops with different lengths and irregular rests. Never stack wrong taps over a find. Speech comes first. Lower music, ambience and effects under it, including under the system screen reader, and bring them back gradually. Where the game cannot tell when that reader speaks, offer a persistent quieter mix. When effects compete, play trace, find, hint, then miss.
 
 Never drop a spoken find, trace or hint message: show it at once, and read it when the current line ends. A new press, or a change of focus made by the player, stops the current line. A change of focus that the game makes when a container view opens or closes never does, so the found object's name and the return message are always finished. Keep pending messages available. Finish a description before announcing an offer of help. Avoid simultaneous reader and actor delivery.
 
@@ -100,9 +104,11 @@ For the assumed region, a Cebuano speaker from the selected community should che
 
 Skill in one language is no evidence of skill in another. Some Bohol pronunciation differs from Cebu City's. Southern Leyte shares these features ([SRC-190, Wolff 1972](https://www.gutenberg.org/cache/epub/40074/pg40074.txt), §§3.0, 5.213, 5.24). A Cebuano speaker from elsewhere may not be able to judge a Boholano voice. Local dialogue would need its own casting, review and translations. **OPEN:** which language characters speak, independent of the text selector.
 
-### Filipino on iPhone
+### Filipino reading on desktop and web (PROPOSED)
 
-**PROPOSED:** use the same recordings on iPhone and Android for the game's reader so Filipino works offline even without a built-in voice. A voice that creates speech on the phone could handle new text immediately, but the example we found is much larger, and nobody on the team has listened to it. Neither option solves a separate problem: if the phone's screen reader cannot reach the buttons, the player is stuck.
+**Record the reader for all text, and use it wherever the player's own screen reader is not in use.** Give players who use a working screen reader their familiar voice and controls first. [Accessibility’s check](../ui/accessibility.md) on 27 Dec 2026 found no Filipino voice listed for Narrator, NVDA’s bundled eSpeak NG or VoiceOver on Mac. That does not rule out installed alternatives. A listed voice on one system does not establish that a browser can use it, that it works offline or that the player can reach every button. Never silently substitute English.
+
+**Alternative:** rely on system speech alone. It saves the download and handles changed text immediately. On today's evidence it would leave Filipino unread on many desktop computers, so it would need Joff's exception to AX-12. The strongest alternative is a voice shipped with the game, [compared below](#recorded-speech-and-offline-synthesis-proposed). Drop the recorded set for a target only after [Accessibility](../ui/accessibility.md) verifies both languages from launch through completion there, including names, numbers, focus, interruption, replay and no overlapping speech. Test desktop offline and web after a network loss. A recording cannot fix an unreachable control.
 
 ## Where the sound could come from (PROPOSED)
 
@@ -112,38 +118,72 @@ Record locally to capture distance and weather. Use libraries for ordinary effec
 
 ### Accessibility details (PROPOSED)
 
-**AX-12/30:** support the active screen reader from the first screen without talking over it. Otherwise, only two recorded lines may play before settings. Show both as text when spoken. Ask the quiet opening question in each launch language, starting again 10 seconds after the last language ends, until answered. Any press stops the question at once.
+**AX-12/30, desktop.** If the game detects a screen reader, skip the question and play nothing. Otherwise, including when detection is uncertain, focus “Read aloud” on the top half of the screen. The bottom button says “Continue without reading aloud”. Where detection is uncertain, add “I use a screen reader” in a strip along the bottom edge. It skips the question and leaves game speech off. Ask quietly in each launch language: “To have this game read aloud, press the space bar, or click the top half of the screen.” Repeat 10 seconds after the last language finishes until answered. Test for overlapping voices when detection is uncertain.
 
-Tapping the top half enables reading. After a tap on the bottom half, the game says once in each language: “Reading aloud is off. To hear this question again, close the game now and open it.” The player can continue without waiting for it to finish. Only the player's next choice interrupts this second line. A stray tap does not. On iPhone both lines obey the silent switch. Once reading aloud is on, speech plays even with that switch on. Test what this does to music and effects.
+Tab or Shift+Tab moves focus, stops the question and speaks the focused button’s name. Choose on release with Space, Enter, click or tap. Ignore keys already held when the screen opens. After a choice, ignore input for half a second and require release before another action. Read the language choices in their own voices when enabled. Let players skip setup and keep their other choices.
 
-With the phone's screen reader off, [ask the speech question again on each launch or return from another app or a locked phone](../ui/accessibility.md#turning-on-speech-without-reading) while reading aloud is off, until the player first presses Start to begin a search. Read language choices in their own voices. Let players skip setup, remember their other choices and expose controls before music or effects. Test both paths with the screen covered, offline, on each target phone. If a screen reader is on but cannot reach the controls, that phone fails the test. Staying silent there would leave the player with nothing.
+**Web first step.** Do not assume screen reader detection. Focus “Turn on sound” first. Enter or Space on that button, or a click outside the second button, requests sound. On success open the two choices above without selecting either. Offer “I use a screen reader” only if the web export works with one. It skips the question and leaves game speech off. Otherwise disclose the limitation. Both controls and the explanation are text only, exposed to assistive technology. A player who cannot read or see the page and has no screen reader gets no spoken help before activation. This gap remains **OPEN**.
+
+**Six launch clips per language for desktop and web:** the question, both reading button names, “Reading aloud is off.”, “To turn it on at any time, press R.” and “Reading aloud is on.” If a desktop game cannot detect a screen reader, add a seventh for the button “I use a screen reader”. Show every line as text. Before settings, play only these clips unless the player enables reading. **PROPOSED:** R turns reading aloud on or off. Allow changing it or switching it off, and ignore it while the player types. If the player has changed it or switched it off, leave out the key instruction. Never speak a binding that no longer applies. Filipino needs native review.
+
+If a screen reader is detected or declared, keep game speech off unless explicitly enabled. Leave labels accessible even then. The player may need to quiet one voice. Test both paths with the screen covered before music or effects start.
 
 **AX-13–15:** speaker-labeled subtitles default on, two lines maximum, up to 40 characters each, in both languages. The reader says the speaker's name whenever the speaker changes. Mirror reader text visibly. Separately switch captions for meaningful sounds or absences, including mood. Describe the event without interpreting it. Show required changes in the picture or text even with captions off. Complete muted; if two or more of five players answer a caption's question wrongly, it fails: rewrite it and test it with new players.
 
 **AX-16/28:** independent music, effects, ambience, acting and reading volumes; offer a mono setting and test it in either ear. Separate vibration off. At default levels log the highest momentary loudness and true peak of one normal unraised reader line, not the quiet first-launch invitation.
 
-If no recording exists, we propose fixed ceilings of −23 LUFS momentary and −6 dBTP. **Both numbers are our own judgment, not from AX-28 or a standard.** [SRC-186, EBU R 128](https://tech.ebu.ch/publications/r128) (v5, Nov 2023) covers broadcasting. Its −23 LUFS target is for the average loudness of a whole programme. It also sets a separate true peak limit and points to R 128 s2 for streaming. None of these prescribes a momentary ceiling for games. Our ceiling may be too quiet on a phone speaker, so check it by listening.
+If no recording exists, we propose fixed ceilings of −23 LUFS momentary and −6 dBTP. **Both numbers are our own judgment, not from AX-28 or a standard.** [SRC-186, EBU R 128](https://tech.ebu.ch/publications/r128) (v5, Nov 2023) covers broadcasting. Its −23 LUFS target is for the average loudness of a whole programme. It also sets a separate true peak limit and points to R 128 s2 for streaming. None of these prescribes a momentary ceiling for games.
 
 With softening on, any sound whose momentary loudness rises by more than 6 LU within one second must not be louder than the reference. If it lasts under 0.4 seconds, its true peak must not exceed the reference either. These are proposed mix checks, not measured results. When the layer that faded for the trace explanation returns, it should rise less than 6 LU in any second.
 
-### Reading aloud on iPhone (PROPOSED)
+**Keep those limits for the first desktop and web listening checks.** They compare signals inside the game. They cannot predict volume at the ear or guarantee safe headphone listening. Check the decoded mix with softening on and off. Set a comfortable speech level once per device, then leave the volume alone through a search and both cuts.
+
+| Listen on | What would make us revise the mix |
+|---|---|
+| Desktop speakers at the desk | Room noise masks a word, or the place competes with the find. Lower the competing layer before raising speech. |
+| Small laptop speakers | The short cues become indistinguishable without bass. Change their rhythm and texture before raising peaks. |
+| Headphones, then mono in either ear | The first prompt startles, repeated misses fatigue, a cue disappears or one side gives away an object. Soften attacks, reduce repetition or recenter the cue. |
+
+### Web: get permission and keep the words available (PROPOSED)
+
+**Evidence checked 27 Dec 2026.** [SRC-198, MDN’s autoplay guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay) covers both media playback and Web Audio. A browser can block sound before interaction and can still refuse after it. Request playback or resume audio directly from the player’s activation. If refused, keep the sound control available, explain the block in text and expose the message to the screen reader. Offer a way to continue without sound. Never show sound as on just because someone clicked.
+
+**Files.** Try MP3 for the reader first because of broad browser support. [SRC-199, MDN’s codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs) lists 64 kb/s for MP3. Using that rate for mono speech is our estimate, not its recommendation. Compare lower-rate Opus in WebM only where tested. The guide lists that pairing but its Safari note mentions only CAF for the audio element. We have not verified current Safari support.
+
+[SRC-200, MDN’s canPlayType](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canPlayType) rules out a format with an empty answer. Neither “maybe” nor “probably” guarantees playback. Verify actual decoding, the first syllable, joined numbers and loop boundaries in each target browser and game export. Keep lossless masters separate. Fetch one working format, never both by default. Clear web delivery and caching rights first.
+
+**Download.** Keep both languages’ launch and failure lines with the opening page. Fetch the selected reader’s shared controls and next section ahead of use. Do not require both complete languages before play. For the 10-object example at 64 kb/s mono, budget **4.2–9.0 MB Filipino or 3.9–7.1 MB English** with joined numbers, **5.1–10.6 MB or 4.5–8.2 MB** with whole phrases. Those are full speech sets before overhead, not the first download, decoded memory or the whole game. Measure first visit, repeat visit and language switch separately, including new launch and error lines.
+
+**No silent text failure.** With reading enabled, show the text immediately. If a clip is late, show and announce “Loading speech” once. Keep the line available for replay. Do not advance past it automatically or hold a timed picture open. If the player moves on, never interrupt the new line with a stale download.
+
+On timeout, missing file or decode failure, use a verified voice in the same language if available. Otherwise show “Speech unavailable” with Retry and a choice to continue without speech. Expose the notice and controls to the screen reader. If no reader is speaking and playback works, play the local failure line, independent of the failed download. Keep the text and place through retry. If neither voice can deliver the notice, leave it visible and accessible and mark the nonvisual test failed. Test blocked sound, a slow connection, a missing clip, a broken file and a lost connection during a hint and a cutscene.
+
+### Mobile evidence for later: reading aloud on iPhone (PROPOSED)
+
+If iPhone and Android are supported, reuse the recordings for offline Filipino. A voice generated on the phone could handle new text immediately, but the bundled example below is much larger and unheard. Check whether the fallback ceiling is too quiet on phone speakers. These tests gate the relevant mobile version only.
+
+**Mobile launch.** Keep the [sideways phone question](../ui/accessibility.md) and the separate reminder to close and reopen the game. Tap the top half to enable reading. After a bottom tap, say once per language: “Reading aloud is off. To hear this question again, close the game now and open it.” Only the player’s next choice interrupts that message. While both readers are off, ask again at launch or on return from another app or a locked phone until the first search starts. On iPhone the opening lines obey the silent switch. Once enabled, speech plays even on silent. Test music and effects too, and try both paths offline with the screen covered.
 
 The [AX-12 gap](../ui/accessibility.md#filipino-speech-on-iphone-is-a-gap) records no Filipino listing for VoiceOver in Apple's iOS 27 list as checked 27 Dec 2026. That does not rule out every installed speech voice. A Godot speech interface cannot guarantee one. **Recorded clips give the game's own reading mode a Filipino voice. They do not make VoiceOver speak Filipino or let it reach a control.** Three cases need separate answers:
 
 - **VoiceOver off:** clips can read everything, but a player who cannot see also needs a way to hear a control's name before pressing it. The interface page has not designed this.
 - **VoiceOver on, controls reachable:** VoiceOver may read a Filipino label in another language's voice while a clip plays. Decide which one speaks. [SRC-185, Apple WWDC23 session 10036](https://developer.apple.com/videos/play/wwdc2023/10036) (8:00–11:08) shows how SwiftUI and UIKit can keep VoiceOver silent on a direct-touch area. The Technical Architect's source review (27 Dec 2026) found that neither Godot 4.8 nor Flutter 3.50 exposes both controls needed for this approach without custom native iOS work. Overlap with recorded Filipino speech remains untested. Check that players can still explore controls safely before activating them.
-- **VoiceOver on, controls unreachable:** no recording helps, and the player is stuck. [SRC-188, Godot issue 126385](https://github.com/godotengine/godot/issues/126385) is one user's report about Godot 4.8, filed 12 Dec 2026 and still open on 27 Dec. The [engine comparison](../architecture/engine-comparison.md) documents conflicting evidence. If controls remain unreachable, this blocks release on iPhone.
+- **VoiceOver on, controls unreachable:** no recording helps, and the player is stuck. [SRC-188, Godot issue 126385](https://github.com/godotengine/godot/issues/126385) is one user's report about Godot 4.8, filed 12 Dec 2026 and still open on 27 Dec. It also says that accesskit-c 0.24.0, a newer version of a library that Godot includes, fixes the fault. We have not tested that. The [engine comparison](../architecture/engine-comparison.md) documents conflicting evidence. If controls remain unreachable, this blocks release on iPhone.
 
-Test all three on a real iPhone, offline, in both languages, as part of test T1 in the [engine comparison](../architecture/engine-comparison.md#what-only-a-prototype-can-answer).
+Test all three on a real iPhone, offline, in both languages, when revisiting phone test P1 in the [engine comparison](../architecture/engine-comparison.md).
+
+### Recorded speech and offline synthesis (PROPOSED)
+
+The size comparison uses the original 10-object example with two launch lines. The [clip count](#how-much-sound-would-one-slice-need) below adjusts for the desktop and web choices. Recalculate bytes from the final translated inventory.
 
 | PROPOSED route | Size and revisions | Rights and confidence |
 |---|---|---|
 | Human reader, bundled clips (recommended) | For one level and both cutscenes, assume 110–135 words per minute, 0.35 seconds between clips and no retakes. Sizes assume the gaps are stored at 64 kb/s mono (8 kB/s), before file overhead. **Join numbers to phrases:** Filipino 1,034–1,945 words, about 528–1,128 seconds (4.2–9.0 MB). English adds 942–1,497 words, about 486–888 seconds (3.9–7.1 MB). **Record each numbered phrase whole:** Filipino 1,244–2,275 words, about 636–1,320 seconds (5.1–10.6 MB). English adds 1,092–1,737 words, about 564–1,026 seconds (4.5–8.2 MB). New text needs pickups. | Contract for recorded performance, editing, interactive reuse and distribution. No cloning or public stems. Do not commit clips to the public repository unless cleared. Native Filipino speakers can check every line before release, and a reader from the chosen community can check local names. Script length and encoding quality untested. |
 | Bundled offline synthesis | Handles revised text. [SRC-178, Asis/QnSub, QnVoice Filipino model card](https://huggingface.co/CholoAsis/qnvoice-filipino-voxcpm2-gguf/raw/main/README.md), file table: two weights plus synthetic reference total 2,080,258,482 bytes, about 2.08 GB before runtime. This is one example, not a minimum. | Maker lists Apache 2.0 weights and commercial reference/output use with mandatory Asis (2026) paper citation for in-app synthesis with that reference. Preserve license and applicable notices. Verify runtime, reference redistribution and provenance separately. Short phrases only in maker tests; listener ratings and Taglish evaluation pending. [SRC-179, Meta MMS Tagalog](https://huggingface.co/facebook/mms-tts-tgl/raw/main/README.md) is CC BY-NC 4.0, so exclude commercial bundling absent other permission. |
 
-**PROPOSED:** inventory menus, settings, instructions, labels, descriptions, both hints, trace, captions, dialogue and case file by language. Also list the restart notice, the Na-update / Updated label, the offer of help and "Not now", save and loading messages, skip confirmation and summaries, the return summary, spoken names for symbol buttons, speaker names, and any health or content notice. Decide whether numbers such as "3 sa 10" and "12 s" are joined from clips or recorded whole, and have local listeners check them. Include every reachable count, status and combined phrase. Test stop, replay, long Filipino lines, mixed names and changes of focus.
+**PROPOSED:** inventory menus, settings, instructions, labels, descriptions, both hints, trace, captions, dialogue and case file by language. Also list the restart notice, the Na-update / Updated label, the offer of help and "Not now", save and loading messages, skip confirmation and summaries, the return summary, spoken names for symbol buttons, speaker names, and any health or content notice. For the proposed keyboard grid and small-window notice, add the positions of the grid parts, “Undo step”, “Select here”, the notice and its choices. The clip counts below exclude these items and the three spoken save messages, “Saving…”, “Not saved” and “Saved”. Decide whether numbers such as "3 sa 10" and "12 s" are joined from clips or recorded whole, and have local listeners check them. Include every reachable count, status and combined phrase. Test stop, replay, long Filipino lines, mixed names and changes of focus.
 
-**Recording is our recommendation for now, not the ideal.** [SRC-187, Microsoft XAG 106](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-106-screen-narration) prefers the platform screen reader, then a speech synthesizer. It treats recordings as a fallback and asks for adjustable pace and pitch. We propose that fallback because we cannot count on a Filipino voice offline. Test whether clips stay clear when sped up. No text ships without its clip, and a missing clip must never be silent: use the phone's voice, or a recorded line saying that the text cannot be read.
+**Recording is our recommendation for now, not the ideal.** [SRC-187, Microsoft XAG 106](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-106-screen-narration) prefers the platform screen reader, then a speech synthesizer. It treats recordings as a fallback and asks for adjustable pace and pitch. Test whether clips stay clear when sped up. Check every text entry against its recording before release, including the failure notices.
 
 Reconsider synthesis if text becomes too variable for complete recorded coverage and a cleared smaller model passes device memory, response time, battery and native listening checks. English-only reading leaves AX-12 unmet and requires Joff's explicit exception.
 
@@ -165,7 +205,7 @@ Reconsider synthesis if text becomes too variable for complete recorded coverage
 
 ### How much sound would one slice need?
 
-**PROPOSED planning estimate for A**, based on the [one-level comparison](../planning/pre-production-plan.md): one environment, 10 listed objects, one container, counted here as one that opens in a container view, although that is not decided, one separate trace and two cutscenes. The trace brings the total to 11 finds. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
+**PROPOSED planning estimate for A.** The desktop plan uses 10 listed objects in every level. The [one-level comparison](../planning/pre-production-plan.md) assumes one environment, one container that opens in a separate view, one separate trace and two cutscenes. The trace brings the example to 11 finds. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
 
 | Type | Level | Both cutscenes together, additional |
 |---|---:|---:|
@@ -175,9 +215,18 @@ Reconsider synthesis if text becomes too variable for complete recorded coverage
 | Handling and movement matched to pictures | 0 | 2–4 |
 | Original music | A: 0. B: 2–3 short variations | 2 related short pieces, about one minute total. Each piece ends cleanly, and the place continues while the player reads. |
 | Acted dialogue | 0 | 0 recommended. For comparison, allow 2–4 lines for partial acting or 8–16 for full acting. These are totals per spoken language across both cutscenes, not per person. |
-| Reader clips per language | About 189 if numbers are joined to phrases, or 219 if recorded whole, including shared settings, two first-launch lines and one container view | Allow 11 more clips per language, one per spoken card in the two draft cutscenes. Include the speaker’s name when the speaker changes. That brings the total to about 200 or 230 clips per language. |
+| Desktop and web reader clips per language | About 193 if numbers are joined to phrases, or 223 if recorded whole, including shared settings, six launch clips and one container view | Allow 11 more clips per language, one per spoken card in the two draft cutscenes. Include the speaker’s name when the speaker changes. That brings the total to about 204 or 234 clips per language. |
 
-Reader allowance per language: 20 clips for the 10 listed objects (one name and one description each), about 23 hint lines (two each for the 10 objects and the trace, plus one for the contents of the container), about 111 other prompts and states including both first-launch lines, and five extra container view clips. That gives 159 before numbers. With 30 or 60 number clips, the totals before cutscenes are 159 + 30 = 189 or 159 + 60 = 219.
+The original 10-object download estimate used 20 names and descriptions, 23 hints (two per object and trace plus one for the contents), 111 other prompts including two launch lines, and five container view clips. That gave 159 before numbers, 189 or 219 with 30 or 60 number clips, then 200 or 230 with the cutscenes. Replacing two launch clips with six adds four, assuming no label reuse. The possible seventh adds one more. Reserve the shortcut line, but omit it if unconfirmed. Check loading, failure and retry lines against the shared prompts before adding any new ones.
+
+**Adjust per ordinary listed object, per language (PROPOSED).** Add or subtract a name, description and two hints. Allow 2–3, 8–15 and twice 5–10 English words respectively, or 20–38 total. Estimate Filipino at 1.1–1.3 times that, rounded to 22–50 words. Use 110–135 words per minute and 0.35 seconds per added gap. Hold the trace, container, cutscenes and shared controls fixed.
+
+| Progress speech | Change in clips | English minutes | Filipino minutes |
+|---|---:|---:|---:|
+| Join existing number clips to phrases | 4 | 0.17–0.37 | 0.19–0.48 |
+| Record one more whole progress phrase (3–5 English or 4–7 Filipino words) | 5 | 0.20–0.42 | 0.22–0.55 |
+
+For a shorter list, subtract the same allowances. Joined counts assume the number bank covers the new total. Whole counts assume one set from zero through the total. Changing “of ten” to “of eleven” also requires replacing every old total in that set, even though the net increase is one. Count any new numeral, extra count pattern, launch instruction, error notice or change to the container separately. The 10-object example predates desktop and web wording.
 
 **PROPOSED five extra clips:** “[Container name] is open” (one line), “Choose Back to the scene to return” (instruction), “Back to the scene” (control label), “It is in here” (first hint inside the view, distinct from the existing contents outline hint) and “You are back in the scene.” Opening never names or locates the hidden object. Reuse the same clips on repeat visits.
 

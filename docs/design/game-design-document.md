@@ -1,10 +1,25 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.16, 27 Dec 2026. **Review:** version 0.10 passed independent review with minor fixes, which version 0.11 made. Version 0.12 covers the pictures in object descriptions and reduced motion. It passed independent review with minor fixes, which version 0.13 made. Version 0.14 covers how many objects may fit in a level. It passed independent review with minor fixes, which version 0.15 makes. Version 0.15 also adds the container view, and that wording passed independent review with minor fixes, which version 0.16 makes. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.18, 27 Dec 2026. **Review:** version 0.17 put desktop first, as Joff decided. It passed independent review with minor fixes, which version 0.18 applies. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
-The numbers are starting points for discussion, and no prototype or playtest supports them yet. This document gives the outline. The Gameplay Designer's [hidden-object rules](gameplay/hidden-object-rules.md) give the exact behavior, and the [level progression](gameplay/level-progression.md) gives the full level map. Both passed independent design review, and Joff has approved neither.
+The numbers are starting points for discussion, and no prototype or playtest supports them yet. This document gives the outline. The Gameplay Designer's [hidden-object rules](gameplay/hidden-object-rules.md) give the exact behavior, and the [level progression](gameplay/level-progression.md) gives the full level map. Earlier versions of both passed independent design review, and each page gives the state of its desktop changes. Joff has approved neither.
+
+## Platforms and controls
+
+**APPROVED ([D-037](../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)), the platform order:** "Ok primary platform is desktop, web, then mobile" (Joff, 27 December 2026). The [pre-production plan](../planning/pre-production-plan.md#decided-the-platform-order) lists what is still open, including the release order, operating system and store.
+
+These points are **PROPOSED**:
+
+- Design comes first for a mouse. Everything also works with a keyboard alone, without holding a key, and players can change the keys by launch. In the first playable level, a fixed 3 × 3 grid over the picture is the only way to point by keyboard.
+- The game is designed for two screens: 24 inches at 1920 × 1080, and a laptop of about 14 inches at 1366 × 768. It also works in a window.
+- Touch still works, for touch laptops, browsers and later phones. Nothing in the picture reacts to the pointer before a click, and nothing depends on a right-click.
+- "Web" means a version that runs in a browser. We recommend starting with one free opening level there, which leads to the desktop game. It uses the same pictures and content as desktop.
+- We recommend framing scenes for desktop now and keeping the original art in layers. Mobile would come later, with closer views or shorter lists. The alternative is to make every scene fit a phone from the start. Joff decides this, and whether the web version is a free opening level or the whole game.
+- Closing the game or the browser tab never loses anything the player has seen confirmed, unless storage is blocked, full or unavailable. No real build has proven this yet.
+
+In this document, "tap" means a click, a touch, or a press of Enter or Space.
 
 ## Core loop
 
@@ -21,15 +36,17 @@ The loop comes from section 4.1 of the master prompt (**BRIEF**):
 
 ## One level
 
-The original target was 6 to 9 minutes on a first play. Untested estimates are about 4 to 5 minutes for experienced players and 9 to 13 for newcomers, without cutscenes. Level length is **OPEN**.
+The original target was 6 to 9 minutes on a first play. Untested estimates are about 3.5 to 5 minutes for experienced players and 8 to 12 for newcomers, without cutscenes. Level length is **OPEN**.
 
 1. **Arrive.** One or two lines say where we are and why we are looking.
-2. **Search.** The player finds 10 to 12 listed objects in any order.
+2. **Search.** The player finds 10 listed objects in any order.
 3. **Find the trace.** One sentence asks for the story-critical discovery.
 4. **Understand.** A close view shows the trace and what it means.
 5. **Continue.** The trace joins the case file, and the next cutscene begins.
 
-**The range of 10 to 12 objects depends on the smallest phone we support, which is OPEN** ([Q-008](../management/open-questions.md)). It assumes a phone as small as the iPhone SE and tap areas of 9 mm. If the smallest phone is closer to the Galaxy A07, there is room for up to 14 simple test shapes in most scenes. If every tap area had to be 14 mm, a level would hold only about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07. The rules page shows [how many fit](gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone). Ordinary objects at real sizes can need more room than those shapes, so each scene needs a measured layout before its count is final, whichever phone Joff chooses.
+**We plan on 10 listed objects in every level, and the number is provisional.** An independent check of the team's box model, which uses guessed sizes, found that 10 can fit, even with every object 10% larger. Twelve can also fit, but more tightly, and no layout was found with objects 10% larger. We choose 10 for that margin, not because 12 is impossible. No scene has been drawn. The alternative for a first level is 8, if newcomers tire or a drawn scene looks crowded. Each scene needs a measured layout before its count is final.
+
+**The phone results stay as evidence for the mobile version.** On a Galaxy A07, there is room for up to 14 simple test shapes in most scenes. If every tap area had to be 14 mm, a level would hold only about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07. The rules page shows [how many fit](gameplay/hidden-object-rules.md#do-the-objects-fit-on-a-phone). Ordinary objects at real sizes can need more room than those shapes.
 
 ### The trace
 
@@ -58,8 +75,8 @@ Contextual puzzles are optional. Use at most one or two in a case, only when the
 
 - It belongs in that place, region and period, and the scene brief says why.
 - Its name matches one object only. If two slippers are visible, either the name separates them or either one completes the entry.
-- It is recognizable without zoom on the smallest supported screen.
-- Its tap area is its visible shape plus a square centered on it. The [object size study](../ui/object-size.md) tests squares of 9 mm and 14 mm.
+- It is recognizable without zoom on the smallest supported screen. For desktop we propose original pictures of 3,840 × 2,160 pixels, where the smallest object is 142 pixels across its short side and the target is 177. This is calculated, and no person has tested it.
+- Its tap area is its visible shape plus a square centered on it. On desktop and web, the square is 154 units wide in a picture 3,840 units wide, with a gap of at least 35 units between tap areas. The [object size study](../ui/object-size.md) gives the phone sizes and a larger setting.
 - Difficulty comes from position, overlap and context. Overlap means that an unlisted prop covers part of a find. Finds never cover each other.
 - Difficulty never comes from small size, blur, extreme darkness, near-invisible color or trick names.
 
@@ -67,7 +84,7 @@ Contextual puzzles are optional. Use at most one or two in a case, only when the
 
 Object names affect fairness. A player cannot search for a *bilao* without knowing it is a flat woven tray.
 
-The proposal is to keep the Filipino name when it is the natural one. The player can tap any list entry to see a short description and a picture of the object, with no penalty. Whether that picture is a clear drawing or a silhouette is **OPEN** ([Q-029](../management/open-questions.md#for-joff-after-stage-4-research)). We expect a clear drawing to help players who find shapes hard to read, but nobody has tested this. A generic case needs 68 description pictures either way, and clear drawings would replace the silhouettes there. The 5 list entries that show a silhouette instead of a name need their silhouettes either way. With silhouettes, those 5 can serve both places, so a generic case needs 68 pictures in all. With clear drawings, it needs 73. The launch languages are **OPEN**, and the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff) asks for that choice early.
+The proposal is to keep the Filipino name when it is the natural one. The player can tap any list entry to see a short description and a picture of the object, with no penalty. Whether that picture is a clear drawing or a silhouette is **OPEN** ([Q-029](../management/open-questions.md#for-joff-after-stage-4-research)). We expect a clear drawing to help players who find shapes hard to read, but nobody has tested this. A generic case needs 60 description pictures either way, and clear drawings would replace the silhouettes there. The 5 list entries that show a silhouette instead of a name need their silhouettes either way. With silhouettes, those 5 can serve both places, so a generic case needs 60 pictures in all. With clear drawings, it needs 65. The launch languages are **OPEN**, and the [pre-production plan](../planning/pre-production-plan.md#decisions-for-joff) asks for that choice early.
 
 ## Mistakes, hints and scoring
 
@@ -75,7 +92,7 @@ The proposal is to keep the Filipino name when it is the natural one. The player
 |---|---|---|
 | Time limit | None | Optional timed replay after launch |
 | Wrong tap | Small, quiet feedback and no penalty | Short pause after many rapid taps, which would punish players with tremor first; score loss |
-| Repeated taps | For half a second after a control, object or container reacts, more taps there do nothing. When a container view opens or closes, this covers the whole picture. The buttons that move the view, list paging and volume steps are exempt, unless a proposed setting for 14 mm tap areas is on | No guard |
+| Repeated taps | For half a second after a control, object or container reacts, more taps there do nothing. When a container view opens or closes, this covers the whole picture. The buttons that move the view, list paging, volume steps and the digits of the keyboard grid are exempt, unless a proposed setting for 14 mm tap areas is on | No guard |
 | Found object | Stays in the picture with an outline and a small check mark | Disappears, which clears the view |
 | Finishing the list | Every listed object is required | A "Move on" button when one or two objects remain |
 | Hint supply | Unlimited, with a recharge of about 30 seconds. One is ready when the level starts and one when the game asks for the trace | Recharge of 45 seconds; fixed number per level; hints earned by finding objects |
@@ -89,7 +106,7 @@ Unlimited hints mean nobody gets stuck, so a level can require every listed obje
 
 **Blind tapping is OPEN.** A patient player could clear a level by tapping everywhere. A pause after rapid wrong taps would not stop that. If a software test shows people tapping instead of looking, first try offering help earlier, then review the scene.
 
-**Collecting with the hint button is Joff's choice.** A setting could let the hint button collect an object that it has already outlined, so that players who cannot aim at a spot in the picture can finish a level. With it on, someone could finish a level without looking at the picture, because hints are unlimited. For 12 objects that takes at least 5.7 minutes at Standard speed, or under a minute with No wait. The gameplay and accessibility pages both recommend offering it, off by default. The rules page [compares the options](gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button). Unless Joff agrees, the setting is not part of this design.
+**Collecting with the hint button is Joff's choice.** A setting could let the hint button collect an object that it has already outlined, which helps players who cannot see the mark and people who use a single switch. On a desktop the case for it is weaker, because a keyboard can reach any spot in the picture in a few presses. With it on, someone could finish a level without looking at the picture, because hints are unlimited. For 10 objects that takes at least 4.7 minutes at Standard speed, or under a minute with No wait. The gameplay and accessibility pages both recommend offering it, off by default. The rules page [compares the options](gameplay/hidden-object-rules.md#collecting-a-hinted-object-with-the-button). Unless Joff agrees, the setting is not part of this design.
 
 ### How hints work
 
@@ -110,10 +127,10 @@ Every rule and number here is **PROPOSED**.
 
 | Listed objects | 30 seconds (proposed) | 45 seconds (alternative) |
 |---|---|---|
-| 10 (levels 1 and 6) | 4.5 minutes | 6.75 minutes |
-| 12 (levels 2 to 5) | 5.5 minutes | 8.25 minutes |
+| 10 (every level) | 4.5 minutes | 6.75 minutes |
+| 8 (alternative) | 3.5 minutes | 5.25 minutes |
 
-The pause adds about 10 seconds to each total, because no recharge follows the last two hints. If each step had its own recharge, the 30-second totals would be about 10 to 12 minutes, so we propose sharing one.
+The pause adds about 10 seconds to each total, because no recharge follows the last two hints. If each step had its own recharge, the 30-second total for 10 objects would be about 10 minutes, so we propose sharing one.
 
 One review of *Enigmatis: The Ghosts of Maple Creek* reports [30 seconds on normal and 60 on expert](https://cogconnected.com/review/enigmatis-the-ghosts-of-maple-creek-review). That shows 30 seconds has been used in this genre, not that it is right for BAKAS.
 
@@ -126,15 +143,15 @@ A case would have **6 levels in 4 environments**. Two environments return later 
 | Level | Environment | Listed objects | New kind of search | Story job |
 |---|---|---|---|---|
 | 1 | A | 10 | Search, hint and trace | Show ordinary life and the first wrong detail |
-| 2 | B | 12 | Hard finds | Establish the person or place at risk |
-| 3 | C | 12 | Silhouettes | Give a believable first explanation |
-| 4 | A, changed | 12 | Containers | Break that explanation |
-| 5 | D | 12 | None: silhouettes and containers together | Bring human and supernatural causes together |
+| 2 | B | 10 | Hard finds | Establish the person or place at risk |
+| 3 | C | 10 | Silhouettes | Give a believable first explanation |
+| 4 | A, changed | 10 | Containers | Break that explanation |
+| 5 | D | 10 | None: silhouettes and containers together | Bring human and supernatural causes together |
 | 6 | B, changed | 10 | None | Deliver the final discovery |
 
-This makes 68 listed objects and 6 traces, or **74 authored finds in a case**. These counts assume a phone as small as the iPhone SE and 9 mm tap areas. The four levels with 12 objects may not all fit. If all four dropped to 10, a case would have 60 listed objects and 66 finds. By the same untested paces, it would take about 28 to 40 minutes for experienced players and 56 to 80 for newcomers, instead of 30 to 42 and 61 to 88. Keep 68 as a provisional planning figure until the scenes have measured layouts.
+This makes 60 listed objects and 6 traces, or **66 authored finds in a case**. Keep 60 as a provisional planning figure until the scenes have measured layouts.
 
-**Difficulty rises through how objects are hidden,** because a small phone has little room for more of them. Level 5 is the hardest, so players learn containers in level 4 before the hardest search. Level 6 is easier on purpose so that a hard search does not stall the ending. The strongest alternative keeps the peak in level 4, which gives a longer rest before the ending. The [level map](gameplay/level-progression.md#level-map) counts the easy, medium and hard finds in each level.
+**Difficulty rises through how objects are hidden,** not through longer lists. Level 5 is the hardest, so players learn containers in level 4 before the hardest search. Level 6 is easier on purpose so that a hard search does not stall the ending. The strongest alternative keeps the peak in level 4, which gives a longer rest before the ending. The [level map](gameplay/level-progression.md#level-map) counts the easy, medium and hard finds in each level.
 
 We propose a small, lit indoor place for the first level. The [comparison with an outdoor scene](gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level) used written layouts only, and no picture exists.
 
@@ -157,7 +174,7 @@ A 6-level case needs 7 cutscenes: an opening, five between levels, and a resolut
 
 **We propose a limit of 28 new pieces for a case.** It is provisional until a finished script has been counted and a finished level shows how hard matching pictures is. A first paper count of one unpublished draft case left almost no reserve at 28, so that case may need about 30. These numbers count accepted pieces and rest on assumptions, so do not turn them into a budget.
 
-**Some pictures are outside that limit.** A case also needs 6 level scenes, because two of its 4 environments return in a changed version. It needs 6 close views of traces, 4 pictures of open containers, one more full picture for each container that opens in a separate view, and a reference sheet for each character. It also needs 68 description pictures, whether Joff chooses clear drawings or silhouettes. With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are not counted either, so any approval for images or spending needs its own limit on attempts.
+**Some pictures are outside that limit.** A case also needs 6 level scenes, because two of its 4 environments return in a changed version. It needs 6 close views of traces, 4 pictures of open containers, one more full picture for each container that opens in a separate view, and a reference sheet for each character. It also needs 60 description pictures, whether Joff chooses clear drawings or silhouettes. With clear drawings, it needs 5 silhouettes for list entries as well. Rejected attempts are not counted either, so any approval for images or spending needs its own limit on attempts.
 
 Every cutscene can be paused and skipped, and it has subtitles. A skipped cutscene leaves a short summary in the case file, so the next level still makes sense.
 
@@ -165,16 +182,16 @@ Every cutscene can be paused and skipped, and it has subtitles. A skipped cutsce
 
 Everything here is **PROPOSED**.
 
-**No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 30 to 42 minutes and a newcomer about 61 to 88. Both are untested.
+**No case length is set. The earlier 45 to 65 minutes was a planning target, and no player has tested it.** By our calculation, six levels would take an experienced player about 28 to 40 minutes and a newcomer about 56 to 80. Both are untested.
 
-Do not promise a length or set scope, budget or price from these numbers. A paper test may show that they are wrong, but cannot show that they are right. Planning the length of a whole case needs both kinds of player timed in a finished level on a phone. Both tests need Joff's permission.
+Do not promise a length or set scope, budget or price from these numbers. A paper test may show that they are wrong, but cannot show that they are right. Planning the length of a whole case needs both kinds of player timed in a finished level on a computer. Both tests need Joff's permission.
 
 | Part of six levels | Experienced player | Newcomer |
 |---|---|---|
-| 68 listed objects | 12 to 20 seconds each: about 14 to 23 minutes | 40 to 60 seconds each: about 45 to 68 minutes |
+| 60 listed objects | 12 to 20 seconds each: about 12 to 20 minutes | 40 to 60 seconds each: about 40 to 60 minutes |
 | Arrival, trace and close view, 6 × 1.5 minutes | 9 minutes | 9 minutes |
 | Cutscenes, 7 × 60 to 90 seconds | 7 to 10.5 minutes | 7 to 10.5 minutes |
-| **Total** | **About 30 to 42 minutes** | **About 61 to 88 minutes** |
+| **Total** | **About 28 to 40 minutes** | **About 56 to 80 minutes** |
 
 The seconds for each object come from thin evidence in the reviewed research on [other hidden-object games](../research/hidden-object-games.md) (RB-02). The newcomer pace rests on one game maker's guess. RB-02's own totals count 76 finds and leave out arrivals, so use the totals here. The level progression [compares 4, 5, 6 and 10 levels](gameplay/level-progression.md#case-length). Five is the strongest alternative.
 
@@ -199,20 +216,23 @@ The list and controls must never cover a required object. The case file is a rea
 These are the proposed minimums for the first playable slice. The reviewed [accessibility requirements](../ui/accessibility.md) give the numbers and a check for each one. That page proposes 19 of its 30 requirements for the slice, one of them only if Joff agrees to the collect setting. It leaves separate volumes and softer sudden sounds for launch, but we keep both here.
 
 - Text size can be changed, and all text meets the size and contrast limits in AX-08 and AX-09.
-- All text can be read aloud in each launch language.
+- All text can be read aloud in each launch language, on every platform. The game does the reading itself, because we found no Filipino voice in the desktop screen readers we checked. We recommend releasing no Filipino version on any platform until the game can read its Filipino text aloud. An English-only version would not wait.
 - Subtitles are on by default, name the speaker, and use at most 40 characters a line and two lines at a time (AX-13).
 - Color is never the only clue, and no required information is given by sound alone.
 - Single taps or clicks can do everything, including zooming and moving the view.
 - Controls and objects meet the tap sizes and gaps in AX-18, including its setting for 14 mm tap areas.
-- The game works with the phone's own switch, voice and pointer tools, and the pointer never jumps between hidden objects (AX-21).
+- On a computer, the game works with a keyboard alone, and no key ever has to be held. By launch, players can change every game key except those a browser keeps for itself. The game also works with the system's own switch, voice and pointer tools, on a computer and later on a phone. The pointer never jumps between hidden objects (AX-21).
 - Flashing, flicker and bold stripes stay within the limits in AX-26, whatever the settings. A setting to turn unsafe flashing off would come too late for someone's first seizure.
 - One setting replaces shake, parallax, animated zoom and sudden movement with fades or cuts, and follows the device's own reduced-motion setting (AX-27). In the slice, it also stops all scene movement, such as rain, mist, swaying plants, smoke or a moving curtain.
 - Sudden loud sounds can be turned off.
 - Music, effects, ambience, voice and reading aloud have separate volume controls.
 - Hint speed can be set to No wait.
+- Searching in the slice needs a window of at least 1024 × 576 after screen scaling and browser zoom. That shuts out some players who enlarge their screen or page, so we would test a smaller layout before setting the limit for launch.
 - The first launch offers every choice in AX-30, including hint speed. It offers the collect setting only if Joff agrees.
 
 Hidden-object games depend on sight. Zoom, strong hints and reading aloud should let many players with low vision finish a case, but some people with very little sight may still be unable to search. **A blind player cannot play the search**, and we should say so before anyone buys the game. The accessibility page proposes [what we can offer instead](../ui/accessibility.md#what-we-can-offer-blind-players).
+
+**Screen readers in a browser are an open risk.** The engine we would test first lists no support for them there. We would test a layer added to the web page. If it fails, the Technical Architect compares other engines before Joff chooses.
 
 ## Audio needs
 
@@ -223,15 +243,20 @@ The reviewed [audio research](../audio/audio-research.md) recommends the followi
 - During the search, the player hears the place and no music. Original music plays only in the cutscenes. The strongest alternative adds short pieces of that music to the search.
 - Characters are not acted. A recorded reader speaks all game text, including Filipino.
 
-**The audio direction is OPEN** until Joff chooses one ([Q-017](../management/open-questions.md#for-joff-after-stage-4-research)). Nothing has been recorded or listened to. Rights for each sound, Filipino reading on iPhone and what makes the music recognizably BAKAS are also **OPEN**.
+**The audio direction is OPEN** until Joff chooses one ([Q-017](../management/open-questions.md#for-joff-after-stage-4-research)). Nothing has been recorded or listened to. Rights for each sound, Filipino reading on each platform and what makes the music recognizably BAKAS are also **OPEN**.
+
+**In a browser, sound starts only after the player presses a button.** A player who cannot see and has no screen reader gets no spoken help before that.
 
 ## States the design must handle
 
 | Situation | Proposed behavior |
 |---|---|
-| The player leaves in the middle of a level | Every find and opened container, the recharge and pause time left, and any hint in use are saved. The level resumes in the scene, at the starting zoom and with any container view closed. **PROPOSED** exception: if an update changes a level's items or trace, an unfinished search in that level [starts again](gameplay/hidden-object-rules.md#11-leaving-and-replaying) |
+| The player leaves in the middle of a level | The game saves every find and opened container, the chosen entry, any name the player has revealed, whether they dismissed the offer of help, the recharge and pause time left, and any hint in use. The level resumes in the scene, at the starting zoom and with any container view closed. **PROPOSED** exception: if an update changes a level's items or trace, an unfinished search in that level [starts again](gameplay/hidden-object-rules.md#11-leaving-and-replaying) |
+| The player closes the game or the browser tab | Everything the player has seen confirmed is kept, unless the device's storage is blocked, full or unavailable. Safari can delete a site's saves after seven days of browser use in which the player does not use that site, so the web version warns players. If Joff agrees, it also offers a save file to download |
+| A save is slow | The game shows a result only after its save has finished. After one second, a small "Saving…" sign appears. The player can still zoom, move the view, use the list and pause |
+| A save fails, or gives no answer within five seconds | The game carries on as it does when storage is unavailable. A fault in the game itself never counts as unavailable storage. The result shows with a steady "Not saved" sign, which stays until the latest progress is saved. Neither sign excuses losing progress. Only storage that is blocked, full or unavailable does, and only if the game has said so |
 | The player taps an object already found | Nothing happens, and it does not count as a mistake |
-| A tap could belong to two objects | Only things still unfound or unopened count. The one whose visible shape contains the tap reacts. If there is none, and the tap is inside more than one tap area, the one with the nearest square center reacts. At 9 mm, a scene passes only if the tap areas of things still unfound or unopened do not overlap. The rules page gives the [full order](gameplay/hidden-object-rules.md#2-a-tap-has-one-result) |
+| A tap could belong to two objects | Only things still unfound or unopened count. The one whose visible shape contains the tap reacts. If there is none, and the tap is inside more than one tap area, the one with the nearest square center reacts. A scene passes only if, at the normal tap size, the tap areas of things still unfound or unopened do not overlap. On desktop and web, they also need a gap of at least 35 units. The rules page gives the [full order](gameplay/hidden-object-rules.md#2-a-tap-has-one-result) |
 | A hint is used while the scene is zoomed in | The view centers on the hint circle and zooms out only as far as needed to show the part inside the picture. One press of a separate return control goes back to the place and zoom the player last chose. The second step uses the zoom the player last chose, centers on the object, and zooms out only if its outline does not fit. If the whole circle, or the whole outline at the zoom the player last chose, is already in view, nothing moves |
 | The hinted object is in a closed container | Step two marks the container, then the object once it is open. With a container view, the mark is on the container in the scene and on the object in the view |
 | The recharge ends while a hint is still in use | The hint button finishes the current hint first |
@@ -241,7 +266,7 @@ The reviewed [audio research](../audio/audio-research.md) recommends the followi
 ## Questions for playtests
 
 1. Is asking for a trace after the list exciting, or does it feel like a delay?
-2. Do 10 to 12 objects hold attention for a whole level? The first playable slice can answer this only for 10.
+2. Do 10 objects hold attention for a whole level, and do newcomers tire?
 3. Is returning to a changed place satisfying, or does it feel reused?
 4. Do name descriptions help players without making the search too easy?
 5. Do players remember the case after a break of several days?

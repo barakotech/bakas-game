@@ -1,12 +1,68 @@
 # How small can a find be? (RB-03)
 
-**Owner:** UI/UX Designer · Pre-production, 27 Dec 2026 · Earlier version passed independent review. The container-view edits passed independent review. Still PROPOSED.
+**Owner:** UI/UX Designer · Pre-production, 27 Dec 2026 · Desktop revision PROPOSED. Independent reviews asked for changes, their fixes are applied, and the Project Manager checked the diff. Every size is calculated, and none has been tested on a real screen or player. A last joint check of the six desktop pages then made small edits. The UI/UX Designer accepted them, and nobody else has checked them.
 
-**PROPOSED:** Test the **short side** of the visible identifying shape at **5–6 mm on a phone, 6–7.5 mm on a tablet and 10–12.5 mm on a desk display** at the starting view. Favor the larger end when framing. Separately compare **9 mm and 14 mm square** selection areas. All BAKAS sizes and checks below are proposals.
+**APPROVED (D-037):** desktop, then web, then mobile. **PROPOSED:** In a picture 3,840 px wide, the smallest find is at least 142 px across its visible short side. At full screen that is about 1.6 cm on the 24-inch example and 0.9 cm on the laptop. In a 1280-unit window it is about 1 cm and 0.8 cm. On a [denser 14-inch laptop](#third-check-a-denser-laptop) that window makes it only about 0.6 cm, which is too small. Frame for desktop and check the same art on a small laptop before adding detail. Favor the larger visible size. Give each find a click square of 154 of the picture's 3,840 units, which is at least 9 mm on both examples. Never shrink it for a closer seat.
+
+## Desktop and web at the starting view
+
+**Trial assumptions:** Native full screen, square pixels, no insets. Both [layouts](interface-direction.md#give-the-picture-its-own-rectangle) keep the same picture at normal and 200% text. These are examples, not hardware requirements. Distance and diagonal are assumptions, not survey results.
+
+| Display and distance | Picture at normal text | Picture at 200% | Physical picture at either size | Right column |
+|---|---:|---:|---:|---:|
+| 24-inch 1920 × 1080, 70 cm | 1536 × 864 px | 1536 × 864 px | 425.05 × 239.09 mm | 384 px |
+| 14-inch 1366 × 768, 50 cm | 1088 × 612 px | 1088 × 612 px | 246.89 × 138.87 mm | 278 px |
+
+| Display | Visible short side at 1×, viewing floor / aim | Same low trial at 2× | Low trial cue at 1× | Click square on screen at every zoom, normal / larger setting | Gap |
+|---|---|---:|---:|---:|---:|
+| 24-inch | 10 / 12.5 mm → 37 / 46 px | 73 px | 8 px | 62 px (17.0 mm) / 95 px (26.3 mm) | 14 px (3.9 mm) |
+| 14-inch | 7.14 / 8.93 mm → 32 / 40 px | 63 px | 7 px | 44 px (9.9 mm) / 67 px (15.3 mm) | 10 px (2.3 mm) |
+
+**Calculation:** Divide diagonal pixels by diagonal inches for 91.79 and 111.94 pixels per inch. Divide by 25.4 for pixels per mm. Divide picture pixels by that density for physical size. Multiply the desk visual trials by 50/70 on the laptop to preserve viewing angle. For example, 10 × 50/70 × 4.4069 = 31.48 px, or 62.96 at 2×. For a control outside the picture, 9 × 4.4069 = 39.66 px. Controls keep that trial: 40 px, or 62 px at 14 mm, on the laptop, and 33 or 51 px on the 24-inch example. Round requirements up only after scaling. Click squares inside the picture are shares of it: 154 × 1088 ÷ 3840 = 43.6 px. Their screen sizes here are rounded to the nearest pixel. Doubling an already rounded 32 px raster instead gives 64 px. Keep the whole visible shape selectable in addition to the square.
+
+**Art floor and aim (PROPOSED).** These are for a picture 3840 px wide, and they set the visible short side only.
+
+- **Floor: 142 px.** The strictest example decides: the 24-inch viewing floor of 37 px, in a 1280-unit window where the picture is 1002 px wide. 37 × 3840 ÷ 1002 = 141.8, rounded up. At full screen the same find is about 57 px (15.7 mm) on the 24-inch and 40 px (9.1 mm) on the laptop.
+- **Aim: 177 px.** The same sum with the 24-inch viewing aim of 46 px: 46 × 3840 ÷ 1002 = 176.3, rounded up. At full screen that is about 71 px (19.6 mm) and 50 px (11.4 mm).
+- **Real objects:** in an example place 2.1 m across, measured at the object's depth, 142 px is about 7.8 cm and 177 px about 9.7 cm. An object with a 10 cm visible short side meets the floor in a place up to 2.70 m across, and the aim up to 2.16 m.
+
+**The other needs are separate.** Meeting the size floor does not meet them. All are for a picture shown 1002 px wide, using the stricter example:
+
+| Need | On screen | Source px |
+|---|---|---:|
+| Visible short side, floor / aim | 37 / 46 px, 24-inch | 142 / 177 |
+| Cue that tells the object apart, floor / aim | 8 / 10 px, 24-inch | 31 / 39 |
+| Click square, normal / larger setting. It may extend past the object. | 40 / 62 px, or 9.1 / 14.1 mm on the laptop | 154 / 238 |
+| Gap between click areas | 9 px, or 2.1 mm on the laptop | 35 |
+| Centers of two click squares aligned sideways or up and down, normal / larger setting | 49 / 71 px | at least 189 / 273 |
+
+**The click square and gap are shares of the picture (PROPOSED).** One unit is 1/3,840 of its width, whatever the size of the original. They grow and shrink with the picture, and zoom keeps their 1× screen size. A game cannot measure a screen reliably, so it cannot apply a rule in millimeters. There is no separate pixel minimum: at a scene's stored minimum width the picture stops shrinking and pans. That width is never under 998 px, where the square is 40 px and the gap 9 px. Use the actual fitted output to judge edges. Below a scene's [stored minimum width](interface-direction.md#web-and-windowed-desktop), the window needs movement or more room, not automatic shrinkage. Check spacing once, in picture units, because it holds at every width. **These numbers cover the two example screens only.** The [third check](#third-check-a-denser-laptop) shows where they fail.
+
+**Container:** Open in place first. Try a larger prop and turn the opening toward the player. Only if the contents still protrude, remain concealed or fall below the 142 px source floor, compare a dedicated view against moving the object elsewhere. A separate view uses the same frame with a larger depiction, costs another picture and interrupts the search. Its click square is 154 units of its own picture, or 238 with the larger setting. Reject either placement if the cue, contrast, click area or gap fails. Zoom never excuses a failed placement.
 
 **Who may still be excluded:** The visual trials assume typical corrected vision. Even 2× zoom may leave a find unreadable for someone with low vision. A 9 mm square is likely too small for some people with tremor or limited dexterity. Even 14 mm may fall short. Larger tap areas cannot make a shape recognizable, and neither trial provides a nonvisual search method.
 
-**OPEN:** Can a phone carry the same composition as a PC? [RB-03](../planning/pre-production-plan.md) informs Q-008, Q-012 and Q-014 in [Open Questions](../management/open-questions.md). No supported screen, viewing distance, zoom range or object count is settled.
+**OPEN:** Can a phone carry the same composition as a PC? [RB-03](../planning/pre-production-plan.md) informs Q-008, Q-012 and Q-014 in [Open Questions](../management/open-questions.md). No supported screen, viewing distance, zoom range or object count is settled. A grid of click areas cannot establish how many recognizable objects belong in a place.
+
+### Third check: a denser laptop
+
+**PROPOSED, calculated only.** A 14-inch 1920 × 1080 laptop at 100% scaling has 157.35 pixels per inch. It is viewed from 50 cm, like the other laptop, so it needs the same millimeters.
+
+| On that laptop | Full screen, picture 1536 px wide | 1280 × 720 window, picture 1002 px wide | Trial size |
+|---|---:|---:|---:|
+| 142 px find, the floor | 9.17 mm | **5.98 mm** | 7.14 mm |
+| 177 px find, the aim | 11.43 mm | 7.46 mm | 7.14 mm |
+| Click square, 154 units | 62 px, 9.94 mm | **40 px, 6.49 mm** | 9 mm |
+| Gap, 35 units | 14 px, 2.26 mm | **9 px, 1.47 mm** | 2 mm |
+| Click square, 238 units | 95 px, 15.37 mm | **62 px, 10.02 mm** | 14 mm |
+
+**The limit:** full screen passes. In a 1280 × 720 window, finds at the floor, click squares and gaps are all too small. The 177 px aim rescues the find, but not its click square. Zoom enlarges the find, but its square stays the same size. The game cannot reliably tell that it is on such a screen.
+
+**OPEN: what should the game do?** We propose the first. None of these is chosen or tested:
+
+- **A suggestion to use full screen (PROPOSED),** shown once in a window, in a message that the player can dismiss. Show it when the picture is under about 1,220 output px wide, or about 1,430 to cover click squares and gaps too. It costs least and blocks nobody. Players on larger screens would see it too.
+- **The larger click setting.** It gives 10 mm squares there, but centers in the same row or column need to be at least 273 units apart, so fewer may fit. It does not make a find easier to see.
+- **A larger stored width.** A 142 px find needs about 1,220 px. The click square and gap need about 1,430. The game cannot tell screens apart, so every scene would then pan on the 1366 × 768 laptop, even in full screen.
 
 ## What the published guidance covers
 
@@ -27,13 +83,13 @@ Sources opened 27 Dec 2026. No source below establishes a recognition threshold 
 
 ## Proposed checks for a scene brief
 
-For each screen trial the scene brief names **one shape short side and one selection square side in mm for the whole scene**. Record both sizes with every result, including failures. A different size pair starts a new trial, never an exception for one awkward find.
+For each screen trial the scene brief names **one shape short side in mm and one click square for the whole scene**. On desktop and web the square is 154 picture units, or 238 for the larger setting. On phones it is in mm. Record both sizes with every result, including failures. The brief also gives the smallest find in source pixels and the narrowest picture width at which every check passes. A different size pair starts a new trial, never an exception for one awkward find.
 
-**Design judgment:** The three distances, including 42 cm for tablet, the one-fifth cue, 2 mm gap, 2× zoom and sampling procedure are trial choices. The gap leaves an inactive strip for near misses without costing a full extra target width in a dense scene. No study here establishes 2 mm as optimal.
+**Design judgment:** The distances, the one-fifth cue, the 154-unit click square, the gap (35 units on desktop and web, 2 mm on phones), 2× zoom and sampling procedure are trial choices. The gap leaves an inactive strip for near misses without costing a full extra target width in a dense scene. No study here establishes 2 mm as optimal.
 
 ### 1. Set the viewing distance
 
-At 35, 42 and 70 cm, the low-end short sides of 5, 6 and 10 mm each subtend about 0.82°. Compare 6, 7.5 and 12.5 mm respectively (about 0.98°, 1.02° and 1.02°). For another distance, multiply the trial size by the new distance divided by the original distance. At 90 cm the low-end desk trial becomes about 13 mm.
+At 70 and 50 cm the desktop viewing floors each subtend about 0.82° and the viewing aims about 1.02°. For another distance, multiply the trial size by the new distance divided by the original distance. At 90 cm the low-end desk trial becomes about 13 mm. At 70 cm on the laptop it becomes 10 mm (45 px), so check posture before relying on the closer trial. At full screen there, the 142 px art floor gives 40 px and misses that size. The 177 px aim gives 50 px and meets it.
 
 ### 2. Tell it apart
 
@@ -52,20 +108,22 @@ At 35, 42 and 70 cm, the low-end short sides of 5, 6 and 10 mm each subtend abou
 ### 4. Select it
 
 - **Measure:** After scaling and safe insets, take the midpoint of the rectangle in check 2. If it falls outside the piece, use the nearest visible pixel on that piece and record the chosen point. Center a screen-aligned square there. The selection area includes the square and the visible object. Measure the shortest edge-to-edge gap between selection areas active **at the same time**. Include an early trace. Check the closed container first. If it opens in place, deactivate its opening target and check the contents against other live scene targets. If it opens a [container view](../design/gameplay/hidden-object-rules.md#the-container-view), check the contents there as the only find. Keep the entire selection area clear of Back to the scene and all other controls, including at the largest text size with 14 mm controls. In the scene the open container hides its contents and stays live until the find. Recheck its open shape, square, spacing and hint circle. It must cover no other find.
-- **Pass:** The entire square fits. Use the larger of the trial side (9 or 14 mm) and platform default above, with at least 24 CSS px on web. Keep the same placement budget for mouse. Leave at least 2 mm between simultaneous targets for different actions, or 8 dp on Android if larger. Marks that all complete the same find, such as several footprints for one trace, may share space because the outcome is identical. Check their combined area against every other active target. Check Apple control padding separately.
+- **Pass:** The entire square fits. On desktop and web use 154 picture units, or 238 for the larger setting, for mouse and touch alike. Leave at least 35 units between simultaneous targets for different actions. On phones use the larger of the trial side (9 or 14 mm) and platform default above, and leave at least 2 mm, or 8 dp on Android if larger. Marks that all complete the same find, such as several footprints for one trace, may share space because the outcome is identical. Check their combined area against every other active target. Check Apple control padding separately.
 - **If it fails:** Reframe, move the finds or separate their views. Never clip padding or let it take a neighbor's pixels. Record which trial failed.
 
-**A larger setting needs its own placement check.** Two aligned 9 mm squares with a 2 mm gap have centers 11 mm apart. At 14 mm they overlap by 3 mm. To keep the gap they need centers 16 mm apart. Do not promise a 14 mm setting on a 9 mm layout without rechecking the scene at both sizes.
+**A larger setting needs its own placement check.** On desktop and web, two 154-unit squares with a 35-unit gap have centers 189 units apart sideways or up and down. At an angle, measure the shortest gap between the squares. It must still be at least 35 units. A diagonal center distance of 189 units does not guarantee that gap. In the aligned example, enlarging the squares to 238 units makes them overlap by 49 units. To keep the gap at 1× they need centers 273 units apart. Squares keep their screen size under zoom, so in the aligned 189-unit example the larger squares also fit with their gap from about 1.45× zoom. On phones, two 9 mm squares with a 2 mm gap have centers 11 mm apart, overlap by 3 mm at 14 mm, and need 16 mm. Do not promise the larger setting on a normal layout without rechecking the scene at both sizes.
 
 **PROPOSED (Q-012):** Only live items in the current picture count, including an already open container that can still reopen its view. A tap inside a visible shape selects that live item. If no live shape contains the tap and several live tap areas contain it, the item with the nearest square center reacts. The scene must still pass the spacing check.
 
-## Calculated examples, not device tests
+## Later mobile evidence and desktop comparisons
+
+At 35, 42 and 70 cm, the low-end short sides of 5, 6 and 10 mm on phone, tablet and desk each subtend about 0.82°. Compare 6, 7.5 and 12.5 mm respectively (about 0.98°, 1.02° and 1.02°). The following earlier calculations use unrounded physical trials throughout, unlike the conservative source allowance above.
 
 Apple's **Display** sections below supply native resolution and nominal pixels per inch (ppi). The last row is hypothetical. Assume landscape, square pixels and native output. Use actual on-screen dimensions after OS scaling, letterboxing and interface space, not texture pixels.
 
-**RB-01 comparison (in review):** The iPhone SE is a small physical stress case, not a typical Filipino phone. The low-cost Galaxy A07 tests fewer pixels per mm. Following RB-01, divide its diagonal pixel count by Samsung's nominal 6.7 inches for about 261.87 ppi. This is approximate: Samsung also lists 171.3 mm for the full rectangle, and cutouts reduce usable space. Check actual scaling before applying the Android control floor.
+**RB-01 comparison:** The iPhone SE is a small physical stress case, not a typical Filipino phone. The low-cost Galaxy A07 tests fewer pixels per mm. Following RB-01, divide its diagonal pixel count by Samsung's nominal 6.7 inches for about 261.87 ppi. This is approximate: Samsung also lists 171.3 mm for the full rectangle, and cutouts reduce usable space. Check actual scaling before applying the Android control floor.
 
-Multiply mm by ppi and divide by 25.4. Round each requirement **up** at the end. The visual columns use the low end of each trial. At 2× scene zoom the same artwork doubles in each dimension. **1× if inspection at 2×** shows only the arithmetic of doubling the same artwork. It is not a placement allowance in either picture.
+Multiply mm by ppi and divide by 25.4. Round each requirement **up** at the end. The visual columns use the low end of each trial. At 2× scene zoom the same artwork doubles in each dimension. **1× if inspection at 2×** shows only the arithmetic of doubling the same artwork. It is not a placement allowance in either picture. The 9 mm column only converts millimeters. On desktop and web the click square is now a share of the picture instead.
 
 | Display | Native px, ppi | Short side at 1× | Same art at 2× | 1× if inspection at 2× | Second cue at 1× | 9 mm square side at either zoom |
 |---|---|---:|---:|---:|---:|---:|
@@ -91,6 +149,6 @@ A 100 px shape passes only the lower desk trial and reaches just 28.3 px on the 
 
 **Selection tradeoff:** With 26 px gaps, the phone picture fits **7 × 4** squares at 9 mm (116 px) but **5 × 3** at 14 mm (14 × 326 ÷ 25.4, rounded up to 180 px). Five larger squares and four gaps use 1004 px across. Three rows and two gaps use 592 px vertically. This is ideal packing, not a recommended count. Three 116 px squares need 400 px on a 360 px shelf. Moving one off the shelf resolves that collision. If extended to controls, 180 px targets would also need a different layout than the example 138 px strip.
 
-**PROPOSED:** No half-size budget applies in the scene or the container view. Check every live item at 1× where the player taps it, including both live shapes of a container. The signposted inspection is a separate 16:9 container view, reached by one tap on an openable container. At 1× there, the whole object must be visible, at least 5 mm across its short side on the smallest phone, with its own 9 mm selection area. Aim for 6 mm. Repeat the cue, contrast and sharpness checks at the actual fitted size. For a 3840 px source on the SE, the 5 mm trial needs 227 source px in the scene. The [container view](interface-direction.md#container-view-on-phones) needs 328 at 752 px wide with 9 mm controls and 497 at 496 px wide with 14 mm controls. Use the stricter result if one picture serves both. The [GDD](../design/game-design-document.md) trial of 10 to 12 finds plus a trace assumes a phone as small as the iPhone SE and 9 mm tap areas. If that forces collisions, reduce density or compare PC-first rather than shrinking the targets. A close view loses environmental context, so reserve wide views for story beats if needed.
+**PROPOSED:** No half-size budget applies in the scene or the container view. Check every live item at 1× where the player taps it, including both live shapes of a container. The signposted inspection is a separate 16:9 container view, reached by one tap on an openable container. At 1× there, the whole object must be visible, at least 5 mm across its short side on the smallest phone, with its own 9 mm selection area. Aim for 6 mm. Repeat the cue, contrast and sharpness checks at the actual fitted size. For a 3840 px source on the SE, the 5 mm trial needs 227 source px in the scene. The [container view](interface-direction.md#container-view-on-phones) needs 328 at 752 px wide with 9 mm controls and 497 at 496 px wide with 14 mm controls. Use the stricter result if one picture serves both. The earlier 10 to 12 finds plus a trace assumed an SE and 9 mm targets. That count does not carry over. The 14 mm phone scene remains OPEN for mobile only. Preserve layered originals for closer views or shorter lists later. Close views lose environmental context, so retain wider story views where needed.
 
-**OPEN validation:** After permission, compare both visual trials on the smallest candidate devices at normal and enlarged text, with and without zoom. Ask players including people with low vision and limited dexterity to name a pointed-out object, then separately select a known one. Test a 14 mm selection option against 9 mm, varying which comes first across players. Record confusions, misses, neighbor hits and forced zoom by device, language and distance. Revise failures before treating any size as a minimum. No scene, hardware, player or accessibility result is claimed.
+**OPEN validation:** After permission, compare both visual trials on the smallest candidate devices at normal and enlarged text, with and without zoom. Ask players including people with low vision and limited dexterity to name a pointed-out object, then separately select a known one. Test a 14 mm selection option against 9 mm (238 against 154 units on desktop and web), varying which comes first across players. Record confusions, misses, neighbor hits and forced zoom by device, language and distance. Revise failures before treating any size as a minimum. No scene, hardware, player or accessibility result is claimed.

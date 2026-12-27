@@ -1,14 +1,14 @@
 # Hidden-object rules
 
-**Owner:** Gameplay Designer. **Version:** 0.22, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Version 0.17 added the container view in section 5 and an untested estimate about real object sizes. Both passed independent review with minor fixes, which version 0.18 applies. The review did not reproduce the estimate. Version 0.19 adds points about the container view from the accessibility check, and a limit of the size estimate. They passed independent review with minor fixes, which version 0.20 applies. Version 0.21 says that the Size, Room and Hint circles checks cover every layout the game offers. That wording passed independent review with minor fixes, which are included. Version 0.22 makes two small edits from the independent reviewer. Joff has not approved this page.
+**Owner:** Gameplay Designer. **Version:** 0.24, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Version 0.17 added the container view in section 5 and an untested estimate about real object sizes. Both passed independent review with minor fixes, which version 0.18 applies. The review did not reproduce the estimate. Version 0.19 adds points about the container view from the accessibility check, and a limit of the size estimate. They passed independent review with minor fixes, which version 0.20 applies. Version 0.21 says that the Size, Room and Hint circles checks cover every layout the game offers. That wording passed independent review with minor fixes, which are included. Version 0.22 makes two small edits from the independent reviewer. Version 0.23 plans for desktop first ([D-037](../../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)), sets 10 objects a level, and rewrites when the game saves and what happens if saving fails. The independent review asked for changes. Version 0.24 makes them, uses the independent check of the layout trial, and includes the changes from a second independent review of the text on saving and the keyboard grid. It also adds later rulings on saving. The same reviewer then checked the changes to that text. Joff has not approved this page.
 
-**Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. Try 10 to 12 listed objects and the trace if a phone as small as the iPhone SE is supported. That range depends on 9 mm tap areas and comes from small abstract shapes, so 12 ordinary objects may not fit every scene. A larger phone has room for more.
+**Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. List 10 objects and the trace in each level on desktop. Eight is the strongest alternative for a first level. Twelve is an option only where a measured layout shows room for it.
 
 This page gives the exact rules, the requirements every scene must meet and a paper test. It builds on the [Game Design Document](../game-design-document.md) (GDD), which explains the loop, the trace and the hint rule. The [level progression](level-progression.md) covers case length and the level map. Joff decides the rule set ([Q-012](../../management/open-questions.md)).
 
-**Every rule and number here is PROPOSED and untested** unless a line says otherwise. The working assumption is a phone held sideways, because platforms are `OPEN` (Q-008). Two other pages inform this one: [object sizes](../../ui/object-size.md) (RB-03) and [comparable games](../../research/hidden-object-games.md) (RB-02). RB-10 is the accessibility draft.
+**Every rule and number here is PROPOSED and untested** unless a line says otherwise. The working assumption is a desktop computer with a mouse, a touchpad or a keyboard, then the same game in a web browser. Mobile comes later (D-037), and the phone results on this page are evidence for that version only. On this page, a **tap** also means a click of the main mouse button. Three other pages inform this one: [object sizes](../../ui/object-size.md) (RB-03), [comparable games](../../research/hidden-object-games.md) (RB-02) and the [accessibility requirements](../../ui/accessibility.md) (RB-10).
 
-**The size trial used here** is the low end of RB-03 on a phone: a visible shape at least 5 mm across its short side, and a tap area at least 9 mm square. RB-03 also trials 6 mm shapes and 14 mm areas. Where they, or the choice of phone, change a result, this page says so.
+**The sizes used here** come from the UI/UX Designer. In an original picture 3,840 pixels wide, the visible short side of every find is **at least 142 pixels, with a target of 177**. By calculation, the minimum still works in a 1280 × 720 window on both example screens. It fails in that window on a denser 14-inch 1920 × 1080 laptop, and the remedy is `OPEN`. A find's tap area is at least a square 154 pixels wide in that picture, with at least 35 pixels between tap areas. For phones, the page keeps RB-03's trial: a shape at least 5 mm across its short side and a 9 mm tap area, with 6 mm and 14 mm also on trial.
 
 ## The choice for Joff
 
@@ -17,7 +17,7 @@ All three options use the same picture, objects and trace, and all three end by 
 | | A. List, then trace (recommended) | B. Evidence on the list | C. Trace question from the start |
 |---|---|---|---|
 | What the player does | Finds the list, then answers one question | Finds the list, which includes the evidence | Sees the list and the question together, and works in any order |
-| The search for the evidence | Has a moment of its own, with nothing else left to find | Is one of 11 to 13 similar searches | Competes with the list for attention |
+| The search for the evidence | Has a moment of its own, with nothing else left to find | Is one of 11 similar searches | Competes with the list for attention |
 | Strength | The question gets the player's full attention | Simplest to explain and build | The search has a purpose from the first second |
 | Weakness | One more search when the player may feel finished | The key find feels like any other | An early find leaves only chores |
 | Choose it if | Players remember what the trace showed | Players ignore or dislike the extra step | Players like the question but find it late |
@@ -31,9 +31,9 @@ All three options use the same picture, objects and trace, and all three end by 
 - **Live item:** an item that can still react. A found object, a found trace and a container that has opened in place are **spent**. A container with a container view is spent only when its object is found.
 - **Container view:** a separate, larger picture of one open container. It is part of the search, unlike the close view that explains the trace.
 - **Unlisted prop:** anything else in the picture. It never reacts.
-- **Selection area:** the item's visible shape plus a 9 mm square centred on it, as RB-03 defines. The square keeps its size on screen at every zoom.
+- **Selection area:** the item's visible shape plus a square centred on it, as RB-03 defines. On desktop and web the square is 154 pixels wide in the 3,840-pixel picture. On phones it is 9 mm. The square keeps its size on screen at every zoom.
 - **Chosen entry:** the one unfound list entry that the next hint is for.
-- **Level clock:** drives the hint recharge and pause. It runs in Search and Ask, including while the list, a description or a container view is open. It stops for the pause menu, settings, case file, the trace's close view and cutscenes, and when the game is in the background.
+- **Level clock:** drives the hint recharge and pause. It runs in Search and Ask, including while the list, a description or a container view is open. It stops for the pause menu, settings, case file, the trace's close view and cutscenes, while the game waits for a save before showing a result, and when the game is in the background.
 
 ## Rules
 
@@ -44,7 +44,7 @@ All three options use the same picture, objects and trace, and all three end by 
 | Arrive | One or two lines appear over the picture. Taps on the picture do nothing | The player presses Start |
 | Search | The level clock runs. The trace and every listed object are live, except objects in closed containers and objects that can be collected only in a [container view](#the-container-view). A hint is ready | The last listed object is found |
 | Ask | One sentence replaces the list and asks for the trace. The level clock runs. A hint is ready | The trace is found |
-| Understand | A close view shows the trace with one or two sentences. The level is saved as complete when this opens | The player presses Continue |
+| Understand | A close view shows the trace with one or two sentences. The game saves the level as complete before this opens. If that save [fails](#if-saving-fails), it opens anyway | The player presses Continue |
 | Done | The trace joins the case file. The cutscene plays | |
 
 If the player already found the trace, Search goes straight to Understand. After the find that ends Search or Ask, the game waits 1 second so the player can see it. During that second the level clock stops, the picture and every button ignore input, and nothing counts as a wrong tap. **Nothing has a time limit.**
@@ -55,8 +55,12 @@ Options B and C change this table and the first point of rule 6. In B, the evide
 
 A tap is one finger or the main mouse button, pressed and released. How long it is held does not matter, and a second finger cancels it.
 
+**With the keyboard alone,** the player chooses a point with a fixed 3 × 3 grid over the visible part of the picture. Each key from 1 to 9 picks a part, and the grid shrinks to it. The fourth digit puts a marker at the center of the last part. A separate press of Enter or Space then taps at the marker. Before the fourth digit, Enter and Space do nothing. Digits, and undoing them, never count as a wrong tap. The grid looks, sounds and behaves the same whatever a part holds, and a hint never places the marker. In the first playable level, this is the only way to point with a keyboard. The [interface page](../../ui/interface-direction.md) covers the keys, undo and when the grid starts again.
+
+**Nothing depends on hovering or on the right button.** Nothing in the picture reacts when the pointer passes over it. The pointer, picture, sound and any shown or spoken text stay the same. Nothing reacts to a press until the tap is complete. Otherwise, a player could find objects by sweeping the mouse, or by pressing and then dragging away. Controls outside the picture may react to hovering.
+
 - **On a control,** a tap counts only if the press starts and ends on that control. Movement in between does not matter.
-- **In the picture,** a tap counts if it starts there and moves less than 3 mm. The point where the press began decides the result. A longer movement is a drag, not a mistake.
+- **In the picture,** a tap counts if it starts there and moves less than the limit. On phones that is 3 mm, with 4.5 mm also on trial. On desktop and web the limit is `OPEN`, because the game cannot measure millimeters reliably and a mouse or touchpad needs its own value. The point where the press began decides the result. A longer movement is a drag, not a mistake.
 
 Check these in order and stop at the first match:
 
@@ -67,9 +71,9 @@ Check these in order and stop at the first match:
 5. **A spent item's selection area** contains the point. Nothing happens.
 6. **Anything else** is a wrong tap.
 
-**The half-second guard.** For half a second after a control or item reacts, taps within the area of the control or item that reacted do nothing, even if something else has replaced it there. This keeps a shaky double tap from doing two things. The time runs from the reaction, and an ignored tap does not restart it. Three kinds of control are exempt, because people press them repeatedly on purpose: the buttons that move the view, list paging and volume steps. With the larger tap setting on, the guard covers these too.
+**The half-second guard.** For half a second after a control or item reacts, taps within the area of the control or item that reacted do nothing, even if something else has replaced it there. This keeps a shaky double tap from doing two things. The time runs from the reaction, and an ignored tap does not restart it. Four kinds of control are exempt, because people press them repeatedly on purpose: the buttons that move the view, list paging, volume steps and the digits of the keyboard grid. A corner of the grid needs the same digit four times. With the larger tap setting on, the guard covers all four too, so the same digit then counts again after half a second.
 
-At 9 mm, a scene passes only if the selection areas of live items do not overlap. The nearest-centre rule is a fallback that keeps one answer if a setting enlarges the areas and two of them meet. A larger setting still needs [its own placement check](#do-the-objects-fit-on-a-phone).
+A scene passes only if the selection areas of live items do not overlap. The nearest-centre rule is a fallback that keeps one answer if a setting enlarges the areas and two of them meet. A larger setting still needs [its own placement check](#do-the-objects-fit-on-a-phone).
 
 ### 3. Finding an object
 
@@ -81,12 +85,12 @@ At 9 mm, a scene passes only if the selection areas of live items do not overlap
 ### 4. The list and the chosen entry
 
 - The scene brief sets the order, and it never changes during play. The first two entries are easy finds in different parts of the picture.
-- **The name on screen is the hint target.** A phone strip shows the chosen entry. A longer list marks it with a word or shape, not color alone.
+- **The name on screen is the hint target.** On desktop, the list beside the picture marks the chosen entry with a word or shape, not color alone. On a phone, a strip shows it.
 - At the start, the first entry is chosen. Opening the description of an unfound entry chooses it, and it stays chosen when the description closes.
 - When the chosen object is found, the first unfound entry on the list becomes chosen. When another object is found, the choice stays.
 - While a hint is in use, the choice is locked to its target. Other descriptions can be read, and they say which hint is in use.
 - A description shows the full name, a short text and a picture of the object. It is free. Whether that picture is a clear drawing or a silhouette is `OPEN` and Joff's choice ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). RB-10 recommends the clear drawing.
-- A **silhouette entry** shows a shape in place of the name. Opening it reveals the name, which then stays on the strip and list for the rest of the level. Reading aloud always gives the name.
+- A **silhouette entry** shows a shape in place of the name. Opening it reveals the name, which then stays on screen and in the list for the rest of the level. Reading aloud always gives the name.
 - A **contained object's** entry carries an "inside something" sign, with text or a symbol, because every other entry promises something already visible.
 
 ### 5. Containers
@@ -95,9 +99,9 @@ At 9 mm, a scene passes only if the selection areas of live items do not overlap
 - Only containers that open look openable, for example a drawer left ajar.
 - A tap that opens a container counts as neither a find nor a wrong tap, and the container stays drawn open in the scene.
 
-**A container opens in place by default.** Its contents become live half a second after the opening tap. With reading aloud on, the game says the container's name and that it is open, but never what is inside.
+**A container opens in place by default.** Its contents become live half a second after the container is shown open. With reading aloud on, the game says the container's name and that it is open, but never what is inside.
 
-**It opens a container view only if its object fails a measured check in the scene.** Measure at 1× on the smallest supported phone, in the layout that shows the scene smallest. The object fails if any part of it lies outside the opening or is hidden by the container, or if it is under 5 mm across its short side. Missing the 6 mm aim is not a reason. First try a larger object, then a container that opens toward the player. The scene brief says how each container opens and, for a view, records the measurement and what was tried.
+**It opens a container view only if its object fails a measured check in the scene.** Measure at 1×. The object fails if any part of it lies outside the opening or is hidden by the container, or if its short side is under 142 pixels in a 3,840-pixel picture. Missing the 177-pixel target is not a reason. The mobile version repeats the check on its smallest supported phone, where the limit is 5 mm. First try a larger object, then a container that opens toward the player. The scene brief says how each container opens and, for a view, records the measurement and what was tried.
 
 #### The container view
 
@@ -133,7 +137,7 @@ At 9 mm, a scene passes only if the selection areas of live items do not overlap
 
 A small ring appears at the point and fades within half a second, with a quiet sound. There is no message, count or penalty.
 
-**Blind tapping is `OPEN`.** On a 9 mm grid, 45 taps can hit everything on an iPhone SE, and 72 on a Galaxy A07. We removed the pause after rapid wrong taps that an earlier draft held in reserve. It would not stop a patient tapper, it would punish players with tremor first (RB-10), and there is no score to protect. If a software test shows that people clear scenes this way instead of looking, first try showing the offer of help earlier, then review the scene itself.
+**Blind tapping is `OPEN`.** With a tap area this size, about 336 clicks can hit everything on desktop. On a phone with 9 mm areas, it takes 45 taps on an iPhone SE and 72 on a Galaxy A07. At two or three clicks a second, that is about 2 to 3 minutes, which may be quicker than searching. So blind tapping needs a test on desktop too. We removed the pause after rapid wrong taps that an earlier draft held in reserve. It would not stop a patient tapper, it would punish players with tremor first (RB-10), and there is no score to protect. If a software test shows that people clear scenes this way instead of looking, first try showing the offer of help earlier, then review the scene itself.
 
 ### 8. Hints
 
@@ -168,14 +172,14 @@ The [GDD](../game-design-document.md#how-hints-work) owns the rule: two steps, o
 
 The circle often cannot fit at the player's zoom. With a 2 mm line, it fits up to these zooms:
 
-| Circle | iPhone SE | Galaxy A07 |
-|---|---|---|
-| Standard, for 9 mm areas | 1.84× | 1.88× |
-| Sized for compact 14 mm areas | 1.40× | 1.85× |
+| Circle | 14-inch laptop | 24-inch desktop | iPhone SE | Galaxy A07 |
+|---|---|---|---|---|
+| Standard areas | 1.95× | 1.97× | 1.84× | 1.88× |
+| Sized for compact larger areas | 1.95× | 1.97× | 1.40× | 1.85× |
 
 So a player at 2× sees a small step out, and one at 3× always sees a larger one.
 
-**The circle.** It is at least 28% of the picture width across, about 24 mm on the iPhone SE and 31 mm on the Galaxy A07. Near an edge, part of it may fall outside the picture. It contains the target's whole selection area, and **its centre lies outside that area**, so tapping the middle does not find the object. It grows when both cannot fit. On the SE that means just over 24 mm for a 16 mm long object, and 31 mm if areas are 14 mm. Check it at the largest selection area the game offers. The scene brief sets each position.
+**The circle.** It is at least 28% of the picture width across, about 69 mm on the laptop example and 119 mm on the 24-inch one. On phones it is about 24 mm on the iPhone SE and 31 mm on the Galaxy A07. Near an edge, part of it may fall outside the picture. It contains the target's whole selection area, and **its centre lies outside that area**, so tapping the middle does not find the object. It grows when both cannot fit. On the laptop that means a larger circle for any object bigger than about 30 × 30 mm on screen. On the SE it means just over 24 mm for a 16 mm long object, and 31 mm if areas are 14 mm. Check it at the largest selection area the game offers. The scene brief sets each position.
 
 #### Why the recharge starts at 30 seconds
 
@@ -184,26 +188,54 @@ So a player at 2× sees a small step out, and one at 3× always sees a larger on
 - **Newcomers** may take 40 to 60 seconds a find. At 30 seconds, a hint is usually ready again before they need it. At 45, some would wait.
 - **Experienced players** may take 12 to 20 seconds a find. A hint is ready only every second or third find, so hints cannot replace most of the search.
 
-A player who uses a hint for every object waits 5.5 minutes in a 12-object level, or 8.25 minutes at 45 seconds. With arrival and the trace, that makes about 7 or 10 minutes. **This is the case for 45:** at 30 seconds, hinting everything may be quicker than searching for a newcomer, who would take about 9.5 to 13.5 minutes. At 45 seconds, hinting everything is still quicker for anyone who needs more than about 42 seconds a find, so 45 weakens this shortcut and does not remove it. Test both. Try 45 if newcomers use hints instead of looking, and keep it only if they then search more and do not find the wait unfair.
+A player who uses a hint for every object waits 4.5 minutes in a 10-object level, or 6.75 minutes at 45 seconds. With arrival and the trace, that makes about 6 or 8.3 minutes. **This is the case for 45:** at 30 seconds, hinting everything may be quicker than searching for a newcomer, who would take about 8 to 11.5 minutes. At 45 seconds, hinting everything is still quicker for anyone who needs more than about 41 seconds a find, so 45 weakens this shortcut and does not remove it. Test both. Try 45 if newcomers use hints instead of looking, and keep it only if they then search more and do not find the wait unfair.
 
 ### 9. Offering help
 
-After 90 seconds without a find, a newly opened container or a hint press, the hint button changes shape once and shows "Need a hand?" **The 90 seconds count only while the picture accepts taps.** Reading the list or a description on a phone pauses the count and does not restart it. On a wide screen, a list that is always visible does not pause it. The offer uses no hint and blocks nothing. It waits until a hint or second step is ready. It never covers the list or a description, and never appears while either has replaced the picture. It stays until the player presses Back or its on-screen equivalent, makes a find, opens a new container or presses Hint. Wrong taps, moving or zooming the view, and reading or choosing entries do not dismiss it. It is hidden while the list or a description covers the picture, and returns afterwards. Dismissing it does not change the chosen entry. The 90 seconds start again only after the next find, newly opened container or hint press. Opening a container view again does not count, and neither restarts the time nor dismisses the offer. In a container view, the time runs and the offer can appear. Back returns to the scene there and leaves the offer showing. Closing a description, even with Back, turning its pages, and stopping or repeating its speech do not dismiss the offer; with reading aloud on, the offer waits for the current text to finish and is then spoken. A setting turns it off.
+After 90 seconds without a find, a newly opened container or a hint press, the hint button changes shape once and shows "Need a hand?" **The 90 seconds count only while the picture accepts taps, and never while the game waits for a save.** On desktop, a list that is always visible beside the picture does not pause the count. On a phone, reading the list or a description pauses it and does not restart it. The offer uses no hint and blocks nothing. It waits until a hint or second step is ready. It never covers the list or a description, and never appears while either has replaced the picture. It stays until the player presses Back or its on-screen equivalent, makes a find, opens a new container or presses Hint. Wrong taps, moving or zooming the view, and reading or choosing entries do not dismiss it. It is hidden while the list or a description covers the picture, and returns afterwards. Dismissing it does not change the chosen entry. The 90 seconds start again only after the next find, newly opened container or hint press. Opening a container view again does not count, and neither restarts the time nor dismisses the offer. In a container view, the time runs and the offer can appear. Back returns to the scene there and leaves the offer showing. Closing a description, even with Back, turning its pages, and stopping or repeating its speech do not dismiss the offer; with reading aloud on, the offer waits for the current text to finish and is then spoken. A setting turns it off.
 
 ### 10. Zoom
 
 - Buttons zoom between 1× and 2× around the centre of the view. When zoomed in, **four buttons move the view** half a screen at a time, so nobody has to drag. Dragging, pinching and the mouse wheel are optional extras.
 - The view can move slightly past the edge of the picture, by a margin the interface sets, so that no find is stuck under a control.
 - **Zoom is a comfort and is never needed to find anything.** There is no double-tap zoom, because the first tap could count as a wrong tap.
+- On desktop, the mouse wheel and keys may also zoom, but the buttons are always there.
 - The maximum is `OPEN`: this page plans for 2×, and RB-10 leaves 2× or 3× to a test. The rules work at either.
 
 ### 11. Leaving and replaying
 
-- The game saves after every find, opened container, hint press and state change, and when the player leaves or the game goes to the background. If the game closes during the 1 second after a find, the find is kept. If that find ended Search or Ask, the level resumes in the state that follows.
+- **The game saves each of these:** a find, an opened container, a hint press that starts or changes a hint, a newly chosen entry, a revealed name, a dismissed offer of help and a state change. It also saves when the player pauses or leaves, or when the game goes to the background. Pausing never waits for its save.
+- **It finishes the save before it shows, sounds or announces the result,** unless the save [fails or gives no answer within 5 seconds](#if-saving-fails). If the game closes before the player sees or hears the result, the action may be kept or missing. Once the player has seen or heard it, closing the game must never undo it. The only exception is storage that is blocked, full or unavailable, where the game has said so. This promise does not cover a loss of power.
+- **One press makes one save.** Opening a silhouette entry both chooses it and reveals its name. A find also chooses the next entry. The find that ends Search or Ask also saves the state that follows, and the level's completion if that state is Understand. If the game closes during the 1 second after that find, the level resumes in the state that follows.
+- **While the game waits for a save,** which is at most 5 seconds, the level clock and the time toward the offer of help stop. A slow save therefore never uses up a waiting time or triggers the offer. After 1 second, a small "Saving…" sign appears. It confirms nothing about the tap.
+- **During that wait, the player can still** zoom, move the view, page through the list, point with the keyboard grid and pause. Stopping speech, turning reading aloud on or off, and changing the volume also work, because they need no level save. Other presses, including Hint and opening a description, do nothing until the result appears. If the player pauses, the result appears when they return. The 5 seconds keep running, and a "Not saved" sign does not wait.
+- **The game remembers one tap during that wait:** the first one on another live item. It counts as soon as the first result appears, if that item is still live, and then has its own save. Every other tap on the picture is ignored. The game drops the remembered tap if the first result ends Search or Ask, or opens or closes a container view. No tap made during the wait is ever a wrong tap.
+- **The digits of the keyboard grid clear when the game counts a find or an opened container,** as its save starts or, if an older save is still running, joins the queue. Other saves leave them alone. Digits typed during the wait stay, unless the view changes. When the remembered tap counts, the digits clear only if they are still the ones that placed it. The digits clear silently. Neither that nor the "Saving…" sign is a result, so the action may still be missing after a sudden close.
+- The half-second guard starts when the result appears.
+- **The waits are the one exception.** The recharge, the pause and the time toward the offer of help keep running between saves. After a sudden close, they resume from the last save, so a wait may be longer than the player last saw, but never shorter. There are two exceptions. If storage failed and the game said so, the last save may be older than a hint press or a find. An update that restarts the level also clears the waits.
+- Wrong taps, zooming, moving the view and rereading an entry save nothing.
 - It saves the state, found objects, opened containers, trace, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, and whether the offer was dismissed, so a resumed level does not show it again. It also saves the ID, type, container and completed entry of every item in the level, including the trace, and whether the [restart message](#when-an-update-changes-an-unfinished-level) is still waiting to be shown. For each completed level, it keeps a trace ID for the "updated" mark, explained below. The level resumes at 1× with descriptions closed, unless [an update forces a restart](#when-an-update-changes-an-unfinished-level).
 - A player who leaves during Understand returns to Understand.
 - **A replay** starts at Arrive with the same objects and trace, and plays no cutscene. Continue in Understand returns to the screen where the replay was started.
 - A replay has its own save. The screen where replays start offers Resume or Start again for it. Finishing it, or starting another replay, removes it. It never changes a level in progress, case progress, unlocks or the case file.
+
+#### If saving fails
+
+A save can fail or stall during a level, for example because the browser's storage is full.
+
+- **If a save fails, or gives no answer within 5 seconds,** the game carries on as it does when storage is unavailable. A fault in the game itself never counts as unavailable storage. The game shows the result and says at once that progress is not being kept. While the "Not saved" sign shows, later results appear without waiting. No message blocks the picture, and nobody has to choose anything.
+- **"Not saved" is a warning, not an excuse.** If a save finishes within 5 seconds, nothing that the player has seen may be lost. Unavailable storage excuses a loss only from the moment the game shows the sign until the sign clears.
+- **A steady "Not saved" sign stays on screen,** through pauses and cutscenes too, until the latest state is saved. Where it goes in cutscenes, menus and reading pages is `OPEN`, but it must never cover captions. It gives the reason, such as full storage, only if the game knows it.
+- **After a failed save, the game tries again within 10 seconds (a first value) and at each later save.** Each try saves everything so far, not only the last action. Only one save runs at a time. While one has given no answer, the game waits for it and cannot start another. If it never answers, the sign stays until the game restarts. It does not repeat the result. A save that finishes late never undoes or repeats anything, and never replaces a newer save. When a save finishes and nothing newer is waiting, the sign says "Saved" and disappears.
+- **When the player leaves with unsaved progress,** the game tries the save once more, for up to 5 seconds in all. If a save is still running, even one whose result has not appeared, the game waits for it within that time instead of starting another. If the latest state is still not saved, it asks the player to confirm, and says that progress since the last save will be lost if the game closes now. Going to Home does not close the game. It keeps the progress and the sign, and goes on trying. It asks at no other time. When a browser tab is closed, the game cannot wait for a save or ask. It can only request the browser's own warning, which may not appear.
+- **With reading aloud on,** the sign is read once when it appears and once when it clears. A result that comes with it is read first.
+- **In a browser, the game would also offer a save file,** which the player keeps and loads later. This is `OPEN`, because Joff has not agreed to that feature.
+
+Closing a browser tab or a crash may give no warning. So while the sign shows, a player can lose everything since the last save.
+
+**The strongest alternative stops the game with a message** that offers Retry, Keep playing without saving, and Leave. It makes sure that the player knows, but it interrupts a search and asks them to solve a technical problem. Choose it if testers do not notice the sign. The UI/UX Designer owns the wording and layout.
+
+**Nobody has measured how long a save takes on a real player's computer.** The 5 seconds is a judgment. Engine test T5 would record how often a working save takes longer than 0.1, 1 and 5 seconds, and its result can change the limit. If saves often take close to 1 second, players would notice the delay. Then change the way of saving, because losing an action that the player has seen is not an option.
 
 #### When an update changes an unfinished level
 
@@ -220,7 +252,7 @@ This rule does not cover adding, removing or reordering levels. Do not ship such
 
 **A new meaning needs a new ID.** The game cannot notice that a redrawn object or a reworded trace now means something else. If an object now needs a name for a different thing, or a trace now tells the player something different, give it a new ID. A new ID must never match any ID from any earlier release, because a player who skipped updates may still have the old one in a save. Anything that is still the same thing keeps its ID. Before an update ships, a person compares every changed level with the last released version and confirms the IDs, and each new ID is checked against every earlier release. If a trace was replaced, they also check that later levels, cutscenes and the ending still agree with it. If the place returns in another level, they also check that no object is asked for twice. A tool can list the changes, but it cannot judge the meaning.
 
-**The strongest alternative keeps all progress, matched by ID,** even when items change. It is kinder to the player. It also needs separate rules for a missing chosen entry, hint target, container or trace, and it could mix finds from the old scene with a trace from the new one. A restart costs one unfinished search, by our untested estimates about 4 to 5 minutes for an experienced player and 9 to 13 for a newcomer if the level was nearly finished. Some players, including those with low vision, may lose much more. Avoid updates that force a restart unless a level is broken or unfair.
+**The strongest alternative keeps all progress, matched by ID,** even when items change. It is kinder to the player. It also needs separate rules for a missing chosen entry, hint target, container or trace, and it could mix finds from the old scene with a trace from the new one. A restart costs one unfinished search, by our untested estimates about 3.5 to 5 minutes for an experienced player and 8 to 12 for a newcomer if the level was nearly finished. Some players, including those with low vision, may lose much more. Avoid updates that force a restart unless a level is broken or unfair.
 
 ### 12. Puzzles and scores
 
@@ -232,7 +264,7 @@ The first case has no contextual puzzles and no score. Finding objects already c
 
 RB-10 proposes a setting that lets a player collect an outlined object with the hint button instead of tapping it. **This is Joff's choice, because it affects what finishing a level means.**
 
-After "Show me", the outline has already given the answer, so the button removes a movement and not a discovery. With the setting on, 39 presses of one button, plus one for each container, would finish a 12-object level without looking at the picture. On Standard that takes at least 5.7 minutes, of which 5.5 are recharges. With No wait it takes under a minute.
+After "Show me", the outline has already given the answer, so the button removes a movement and not a discovery. With the setting on, 33 presses of one button, plus one for each container, would finish a 10-object level without looking at the picture. On Standard that takes at least 4.7 minutes, of which 4.5 are recharges. With No wait it takes under a minute.
 
 | Option | Effect |
 |---|---|
@@ -259,13 +291,13 @@ Watch for this in every test. If players stop or complain with one or two object
 
 ## A level traced on paper
 
-This is a check of the text, not a test. The level has 12 listed objects, one of them in a drawer.
+This is a check of the text, not a test. The level has 10 listed objects, one of them in a drawer.
 
-1. The player presses Start, finds 7 objects and taps the trace by chance. It is saved without explanation.
-2. The player opens the entry for the object in the drawer, closes it and zooms in elsewhere. The strip still shows that name. They press Hint. The view centres on the circle around the closed drawer, zooming out just enough to show it, and the recharge starts.
+1. The player presses Start, finds 5 objects and taps the trace by chance. It is saved without explanation.
+2. The player opens the entry for the object in the drawer, closes it and zooms in elsewhere. The list still marks that entry. They press Hint. The view centres on the circle around the closed drawer, zooming out just enough to show it, and the recharge starts.
 3. They look elsewhere and press again after 2 seconds, and the view returns to the circle. After 5 seconds the button shows "Show me", and a press outlines the drawer at the zoom the player last chose. A shaky double tap opens it and does nothing more. The object inside is outlined, and the player finds it.
-4. The first unfound entry is now chosen. The player finds 3 more and leaves with 11 seconds of recharge left. On return, 11 seconds remain and 11 objects are marked.
-5. The twelfth is found. For one second nothing reacts. The trace is already saved, so Understand opens and the level is complete.
+4. The first unfound entry is now chosen. The player finds 3 more and leaves with 11 seconds of recharge left. On return, 11 seconds remain and 9 objects are marked.
+5. The tenth is found. For one second nothing reacts. The trace is already saved, so Understand opens and the level is complete.
 6. **Without step 1's early find,** Ask opens with a hint ready. The player presses Hint, the clock runs for 5 seconds, and "Show me" outlines the trace.
 
 **The same level with a container view instead of the drawer:**
@@ -284,7 +316,7 @@ This is a check of the text, not a test. The level has 12 listed objects, one of
 | Trace after the list | Gives the trace its own final search | Option C, asked from the start | The paper test's C row, then a software test |
 | Every object required | One clear ending, and story objects are always seen | "Move on" with one or two left | Players stop at the last one or two objects |
 | All objects live from the start | Noticing early is never punished | A short list that refills, which suits small screens | Players lose track of a list that does not fit on screen |
-| 10 to 12 listed objects | With small shapes, leaves room for sensible placement at 9 mm on a phone as small as the iPhone SE. Real objects at 12 may be cramped | 8 to 10 (RB-02), or up to 14 if the smallest supported phone is like the Galaxy A07 | Joff's choice of smallest phone; then scene briefs that pass, or fail, every requirement below |
+| 10 listed objects | On desktop, leaves natural places, fair light and quiet space, and keeps a level short enough for a newcomer | 8, for a shorter first level; or 12 where a measured layout shows room | Scene briefs that fit 12 comfortably, or testers who find 10 sparse, crowded or tiring |
 | Hint follows the name on screen | The player always knows what a hint is for | Ask which object after each press | Players get hints for the wrong object |
 | The clock runs while reading | Slow readers do not wait longer | Stop it for descriptions on every device | Players sit in the list to pass the time |
 | Found objects stay | The place stays believable, and no hidden background must be painted | Objects vanish, which clears the view | Players search the same found objects again |
@@ -295,16 +327,44 @@ This is a check of the text, not a test. The level has 12 listed objects, one of
 | Two-step hint | The first step still leaves something to find | One step that shows the object | The paper test's hint rows |
 | 30-second recharge | Shorter than a newcomer's likely find, longer than an experienced player's | 45 seconds | Newcomers use hints instead of looking. Keep 45 only if they then search more and do not find the wait unfair |
 | No time limits | Searching needs calm, and timers shut people out | Optional timed replay | Finishers ask for a challenge after launch |
-| Zoom never needed | A phone player sees the same clues as anyone else | Small finds that need zoom | Testers find 1× scenes sparse or too easy |
+| Zoom never needed | Everyone sees the same clues at the starting view | Small finds that need zoom | Testers find 1× scenes sparse or too easy |
 | No score | Hints stay free of shame | A completion record | Players say finishing a case feels unrewarded |
 | An update restarts an unfinished level only if it changes which items there are, their type, container or entry, or the trace | Few cases to build and test, and no mix of old finds and a new trace | Keep all progress, matched by ID | Such updates turn out to be common, or tests show that players with access needs take much longer to finish a level |
 | No puzzles in the first case | Protects the hidden-object core (D-003, D-009) | One or two skippable puzzles | A case outline has a key action that no search can show |
 
+## How many objects fit on desktop
+
+**Ten, in a picture about 2 to 2.5 m wide.** A desktop picture is larger than a phone's, but each object still needs a natural place, fair light and quiet space around it.
+
+- **Places and light.** In a private trial, a computer searched for layouts of one indoor scene about 2.4 m wide. It used plain boxes with guessed real sizes, half as many props, modelled light, and the sizes and gaps on this page. An independent reviewer then checked the model and searched it with a second method. Ten objects fit, and still fit with every object 10% larger, but neither found a layout at 20% larger. Twelve can also fit, but more tightly, and no layout was found at 10% larger. **So we choose 10 for its margin, not because 12 is impossible.** A failed search does not prove that a skilled designer cannot do it. The sampled layouts also crowded toward one side, so a designer must balance the scene by hand. This page leaves out the details, so nobody can repeat the trial from it.
+- **Quiet space.** In that trial, finds, props and fixed things covered about a quarter of the picture.
+- **Search time.** At RB-02's untested paces, 10 objects make a level of about 3.5 to 5 minutes for experienced players and 8 to 12 for newcomers. Two more add 0.4 to 0.7 and 1.3 to 2 minutes.
+- **Work.** Each extra object needs its own drawing, a description, a description picture, a hint circle and checks. Every two objects also need one more prop.
+
+**Eight is the strongest alternative for a first level.** It leaves the scene designer much more freedom and makes a shorter level, of about 3 to 4 minutes for experienced players and 7 to 9.5 for newcomers. Choose it if newcomers tire, or if a drawn scene looks crowded. First try swapping an awkward object or moving the furniture. Never shrink the objects or the quiet space.
+
+**How much of a place to show.** This table gives the smallest visible short side that passes, at the object's own distance from the viewer. Things further back need to be larger.
+
+| Real width shown at that distance | Minimum, 142 pixels | Target, 177 pixels |
+|---|---|---|
+| 1 m | 3.7 cm | 4.6 cm |
+| 1.5 m | 5.5 cm | 6.9 cm |
+| 2 m | 7.4 cm | 9.2 cm |
+| 2.5 m | 9.2 cm | 11.5 cm |
+| 3 m | 11.1 cm | 13.8 cm |
+| 4 m | 14.8 cm | 18.4 cm |
+
+A slipper about 10 cm wide passes in a picture up to 2.7 m wide at that distance, and reaches the target up to 2.1 m.
+
+**Spacing.** Keep the centers of small finds at least 189 pixels apart, sideways or up and down, in the 3,840-pixel picture: 154 for the tap area and 35 for the gap. A straight line of 189 pixels at an angle is not enough, because the tap areas can overlap. Larger finds need more. The larger tap setting needs its own check, as on phones.
+
 ## Do the objects fit on a phone?
 
-**With small abstract shapes on an iPhone SE, 10 fit easily, 12 fit in a well-planned indoor scene and 14 rarely fit. On a Galaxy A07, 14 of these shapes fit in most scenes.** Ordinary objects at real sizes often need more room. So 10 to 12 is the range to try if a phone as small as the SE is supported, and 12 needs a measured layout first. This is geometry with assumed shapes. It says nothing about fun, fairness or what a skilled designer can arrange.
+**This section is evidence for the mobile version only.** It no longer limits the desktop scenes. It supports giving mobile its own closer views or shorter lists: an object that just passes in a 2 m wide desktop picture is 7.4 cm, but needs 11.8 cm on an iPhone SE and 9.1 cm on a Galaxy A07. Shorter lists alone do not make an object larger, so a wide scene will need closer views.
 
-**Real objects need their own check.** "Fit easily" comes from small abstract shapes. Many ordinary objects take more room at their real sizes, so every scene brief must check its own objects, at the size they appear in its picture, on the smallest supported phone. **An untested estimate:** in three trial levels, with pictures about 1.7 or 2 m wide, guessed real sizes and two large objects each, 10 objects and the trace fit in 52% to 92% of random layouts on the iPhone SE, and 12 in 13% to 52%. On the Galaxy A07, 12 fit in 65% to 99%. The layouts are random, so a low share means a cramped scene, not an impossible one. The shares leave out lamps and other fixed things, which also take room. In one of the three levels, adding a lamp cut the share for 10 objects on the SE from about 52% to between 27% and 47%. This page does not list the sizes, usable share or number of runs, so nobody can repeat the estimate from it. Use it only as a reason to measure each scene.
+**With small abstract shapes on an iPhone SE, 10 fit easily, 12 fit in a well-planned indoor scene and 14 rarely fit. On a Galaxy A07, 14 of these shapes fit in most scenes.** Ordinary objects at real sizes often need more room. So on a phone as small as the SE, 10 to 12 is the range to try, and 12 needs a measured layout first. This is geometry with assumed shapes. It says nothing about fun, fairness or what a skilled designer can arrange.
+
+**Real objects need their own check.** "Fit easily" comes from small abstract shapes. Many ordinary objects take more room at their real sizes, so every mobile scene must check its own objects, at the size they appear in its picture, on the smallest supported phone. **An untested estimate:** in three trial levels, with pictures about 1.7 or 2 m wide, guessed real sizes and two large objects each, 10 objects and the trace fit in 52% to 92% of random layouts on the iPhone SE, and 12 in 13% to 52%. On the Galaxy A07, 12 fit in 65% to 99%. The layouts are random, so a low share means a cramped scene, not an impossible one. The shares leave out lamps and other fixed things, which also take room. In one of the three levels, adding a lamp cut the share for 10 objects on the SE from about 52% to between 27% and 47%. This page does not list the sizes, usable share or number of runs, so nobody can repeat the estimate from it. Use it only as a reason to measure each scene.
 
 RB-03 calls the iPhone SE a small stress case, not a typical Filipino phone. It adds the low-cost Galaxy A07 as a comparison. The table shows how often a random layout had room for every listed object and the trace.
 
@@ -328,7 +388,7 @@ RB-03 calls the iPhone SE a small stress case, not a typical Filipino phone. It 
 
 **Method.** The pictures are about 85 × 48 mm on the SE and 110 × 62 mm on the A07, from RB-03 and the interface draft, before cutouts. The tables use the normal picture size. A setting that makes the scene smaller, such as the largest text on the A07, leaves less room than they show, and needs slightly larger objects. Each result is 1,000 random layouts, or 4,000 for the SE rows with props. Areas are placed largest first, turned either way, fully inside the picture and 2 mm apart, with up to 400 tries each. "Usable" is modelled by blocking one connected patch on an 8 × 5 grid, which no area's centre may enter. Props are 5 × 10 mm and stay off every area. The 14 mm trial uses two 14 × 14 areas for each 14 × 16. A repeat run can differ by about 3 points.
 
-**Scale limits the scene too.** If objects keep their real size, a phone picture can show only a small piece of a place. This table gives the smallest real short side that passes.
+**Scale limits the scene too.** If objects keep their real size, a phone picture can show only a small piece of a place. This table gives the smallest real short side that passes. Its desk column uses RB-03's earlier large display, so use the [desktop table](#how-many-objects-fit-on-desktop) for desktop scenes.
 
 | Real width shown, at the object's distance | iPhone SE, 5 mm trial (6 mm) | Galaxy A07, 5 mm trial (6 mm) | Tablet, 6 mm, full width (side column) | Desk display, 10 mm |
 |---|---|---|---|---|
@@ -342,26 +402,28 @@ A slipper about 10 cm wide needs a picture no wider than 1.7 m at that distance 
 
 ## Requirements for every scene
 
-These apply to artists and scene designers. The object rules in the [GDD](../game-design-document.md#rules-for-every-object) and the size, contrast and spacing checks in the [object-size draft](../../ui/object-size.md) also apply. Measure on the smallest supported screen with the whole picture visible. **The Size, Room and Hint circles checks in the table below must pass in every layout the game offers,** including the largest text size and the larger tap setting. Keep the scene picture as close to its normal size as possible with every setting, about 85 × 48 mm on the iPhone SE. Where a setting makes it smaller on the smallest supported phone, as the largest text does on the Galaxy A07, make all three checks at that smaller size too. Tap areas keep their size when the picture shrinks, so the gaps between them shrink as well. **With the larger tap setting on, the Room check at the starting zoom still uses 9 mm areas.** Check 14 mm areas and their gaps at full zoom. The scene layout for that setting is still `OPEN`, so do not offer the setting until every scene passes in it. A container view may be shown smaller than the scene, but its object must still pass at the smallest size the view is shown.
+These apply to artists and scene designers. The object rules in the [GDD](../game-design-document.md#rules-for-every-object) and the size, contrast and spacing checks in the [object-size draft](../../ui/object-size.md) also apply. **Measure in the original picture, 3,840 × 2,160 pixels, with the whole picture visible.** The picture keeps its size at normal and enlarged text on desktop, by the UI/UX Designer's calculation, so one measurement covers both. **The Size, Room and Hint circles checks in the table below must pass in every layout the game offers,** including the smallest supported window and the larger tap setting. **With the larger tap setting on, the Room check at the starting zoom still uses the normal areas.** Check the larger areas and their gaps at full zoom: 238 of the picture's 3,840 pixels on desktop and web, and 14 mm on phones. The scene layout for that setting is still `OPEN`, so do not offer the setting until every scene passes in it. A container view may be shown smaller than the scene, but its object must still pass at the smallest size the view is shown.
+
+**The mobile version repeats these checks on its smallest supported phone,** with RB-03's 5 mm minimum, 6 mm aim, 9 mm areas and 2 mm gap. On phones, some settings make the picture smaller, as the largest text does on the Galaxy A07, so check at that size too. Keep the picture as close to its normal size as possible, about 85 × 48 mm on the iPhone SE. Tap areas keep their size when the picture shrinks, so the gaps between them shrink.
 
 | Requirement | Pass condition |
 |---|---|
-| Frame | A 16:9 picture of a place about 1 to 2 m wide where most finds sit. The real size of each find passes the scale table |
-| Count | 10 to 12 listed objects, exactly 1 trace and at most 2 containers, as the level map says |
+| Frame | A 16:9 picture of a place about 2 to 2.5 m wide where most finds sit. A closer view, down to about 1.7 m, is allowed if the scene brief gives the reason. The real size of each find passes the [desktop scale table](#how-many-objects-fit-on-desktop) at its own distance |
+| Count | 10 listed objects, exactly 1 trace and at most 2 containers, as the level map says |
 | Spread | Divide the picture into 3 columns and 2 rows. Each part holds 1 to 4 finds. Near, middle and far depth each hold at least 2 |
-| Size | Every find, trace and closed container passes RB-03 at 5 mm without zoom, and so does an open container that has a container view. Aim for 6 mm where the scene allows. Measure an object in a container view in that view |
-| Room | Selection areas of 9 mm lie fully inside the picture, clear of the interface, with RB-03's gap between them |
+| Size | The visible short side of every find, trace and closed container is at least 142 pixels without zoom, and so is that of an open container that has a container view. Aim for 177 pixels where the scene allows. Measure an object in a container view in that view |
+| Room | Selection areas lie fully inside the picture and clear of the interface. On desktop and web, each is at least 154 pixels wide, with 35 pixels between them, so the centers of small finds that line up are at least 189 pixels apart |
 | Overlap | Finds never cover each other. An unlisted prop may cover up to a third of a find, if the part that identifies it still passes the size check |
 | Thin things | Keys, cigarettes, candles and closed umbrellas usually fail the size check. Replace them or give them a broader shape |
 | Names | Each name fits one visible object in every launch language, checked separately. "Bakas" means both a trace and a footprint, so never use it alone as an object name |
 | Unlisted props | At least one recognizable prop of similar size for every two listed objects, outside every selection area, so size does not give the finds away. None fits a listed name |
 | Light | One visible, believable source lights every find. Each find can be named in a grayscale copy |
 | Containers | Closed: looks openable, passes as an item and shows nothing of its object. Open in place: its object lies fully inside the opening and passes the size check at 1×, and the open container covers no other find. Container and contents share one place in the layout |
-| Container views | A 16:9 picture of the open container. At 1×, the object is whole, at least 5 mm across its short side, and has a 9 mm selection area. That area is clear of the "Back to the scene" control at the largest text size and with the larger tap setting on. Nothing else in the view fits a listed name. The object also passes RB-03's contrast checks, and the picture passes the sharpness check below. In the scene, the open container shows nothing of the object, covers no other find, and passes the size, room and overlap checks in its open shape |
+| Container views | A 16:9 picture of the open container. At 1×, the object is whole, has a short side of at least 142 pixels in a 3,840-pixel view, and has a full selection area. That area is clear of the "Back to the scene" control at the largest text size and with the larger tap setting on. Nothing else in the view fits a listed name. The object also passes RB-03's contrast checks, and the picture passes the sharpness check below. In the scene, the open container shows nothing of the object, covers no other find, and passes the size, room and overlap checks in its open shape |
 | Trace | Has at most one hiding factor and no glow. No listed name could describe it. It is visible from the start |
 | Hint circles | Each circle contains its target's selection area, and its centre lies outside it. For a container with a view, this holds for both its closed and its open shape |
 | Difficulty | Matches the hiding factors in the [level map](level-progression.md#level-map) |
-| Sharpness | Still sharp at 2×, which takes twice the picture's width on screen: 2,176 pixels for the iPhone SE, 2,272 for the Galaxy A07, 4,320 for the example tablet in the preferred full-width layout (3,584 with a side column) and 8,192 for RB-03's desk display. At 3×, multiply those by 1.5 |
+| Sharpness | An original 3,840 × 2,160 pixels, kept in layers. That is sharp at 2× on both desktop examples, which need 3,072 and 2,176 pixels. Nobody has shown that an image tool delivers this much real detail. For other screens, 2× takes twice the picture's width on screen: 2,176 pixels for the iPhone SE, 2,272 for the Galaxy A07, 4,320 for the example tablet in the preferred full-width layout (3,584 with a side column) and 8,192 for RB-03's desk display. At 3×, multiply those by 1.5 |
 
 **Hiding factors** are how we count difficulty. A find has 0 (easy), 1 (medium) or 2 (hard), never more:
 
@@ -375,7 +437,7 @@ These match the position, overlap and context that the GDD allows. Small size is
 
 **The scene brief supplies for each item:** object ID, name, accepted names, identifying cue, description, the description's picture (a clear drawing or a silhouette, as Joff chooses), a silhouette if it is a silhouette entry, type (named, silhouette, contained, container or trace), any second object that also counts, hiding factors, visible shape, square centre and hint circle. For each container, it also says whether it opens in place or in a container view. The Technical Architect decides the file format.
 
-**Before a scene passes,** four fresh readers check the finished picture at phone size. A fresh reader has not seen the place, its layout or its list.
+**Before a scene passes,** four fresh readers check the finished picture at the size the laptop example shows it, 247 × 139 mm. A fresh reader has not seen the place, its layout or its list.
 
 1. **Without names, two readers:** we point to each item's place, and they say what it is and how they know.
 2. **With the list, two other readers:** they find every item and say whether it was visible and fairly named.
@@ -390,9 +452,11 @@ If one reader misses an object, two new readers repeat that check on the unchang
 
 | Value | Start | What would settle it |
 |---|---|---|
-| Identifying shape, short side | 5 mm phone, 6 mm tablet, 10 mm desk; 6, 7.5 and 12.5 mm also on trial (RB-03) | RB-03 device test |
-| Selection area; gap | 9 mm square or platform default if larger; 2 mm; 14 mm also on trial (RB-03) | RB-03 device test |
-| Tap movement limit in the picture | 3 mm; 4.5 mm also on trial (RB-10) | Software test, including players with limited dexterity |
+| Identifying shape, short side | Desktop and web: at least 142 pixels in a 3,840-pixel picture, target 177. Mobile, later: 5 mm phone, 6 mm tablet; 6 and 7.5 mm also on trial (RB-03) | RB-03 device test |
+| Listed objects in a level | 10; 8 as the alternative for a first level | Software test: do players tire, or find it sparse? |
+| "Saving…" sign appears; the game carries on as if storage were unavailable | 1 s; 5 s | Engine test T5, which needs Joff's permission |
+| Selection area; gap | Desktop and web: 154 and 35 pixels in a 3,840-pixel picture. Mobile, later: 9 mm square or platform default if larger; 2 mm; 14 mm also on trial (RB-03) | RB-03 device test |
+| Tap movement limit in the picture | Desktop and web: `OPEN`. Mobile, later: 3 mm; 4.5 mm also on trial (RB-10) | Software test, including players with limited dexterity |
 | Guard after a control or item reacts; before the button can open or collect | 0.5 s; 1 s | The same test |
 | Maximum zoom | 2×; 3× also on trial (RB-10) | Software test with low-vision players |
 | Recharge; pause | 30 s, with 45 s as the alternative; 5 s (GDD) | Software test with newcomers and experienced players; paper test for the pause |
@@ -412,11 +476,11 @@ If one reader misses an object, two new readers repeat that check on the unchang
 3. How long does a find take for experienced players, and how long for newcomers? The [case length estimate](level-progression.md#case-length) uses a separate pace for each group.
 4. Which objects in the two drawings are hidden or named unfairly?
 
-**Materials.** Two hand-drawn line scenes marked "TEST ONLY, NOT CANON", one set indoors and one outdoors. The Hidden-Object Scene Designer writes both briefs to the requirements above. Do not use an image generator (Q-003). Each scene has 10 listed objects (4 easy, 4 medium and 2 hard) and a trace. One of the easy or medium objects is in a paper-flap container. Draw them large, then print them 85 × 48 mm, the iPhone SE size, with an A4 copy for the interview. Also prepare list cards, description cards, the trace question, a close-view card, clear hint rings 24 mm wide, two stopwatches and an observation sheet with each object and its difficulty already printed.
+**Materials.** Two hand-drawn line scenes marked "TEST ONLY, NOT CANON", one set indoors and one outdoors. The Hidden-Object Scene Designer writes both briefs to the requirements above. Do not use an image generator (Q-003). Each scene has 10 listed objects (4 easy, 4 medium and 2 hard) and a trace. One of the easy or medium objects is in a paper-flap container. Draw them large, then print them 247 × 139 mm, the size the laptop example shows, on landscape A4 paper. Use the same print in the interview. Also prepare list cards, description cards, the trace question, a close-view card, clear hint rings, two stopwatches and an observation sheet with each object and its difficulty already printed. The rings are 69 mm wide, 28% of the print's width. Make a larger ring for any object bigger than about 30 × 30 mm on the print.
 
 ### Placing testers in a group
 
-Ask about experience before booking, after QA's first consent step. Describe the games first: "You search a detailed picture on a screen for the things on a list." Hidden-object scenes inside other games count. Printed puzzle books do not count as playing. Then use the first row that fits:
+Ask about experience before booking, after QA's first consent step. Describe the games first: "You search a detailed picture on a screen for the things on a list." Hidden-object scenes inside other games count. Printed puzzle books do not count as playing. Also ask experienced players which device they usually play on, and report it. It does not affect their group. Then use the first row that fits:
 
 | Group | Who belongs in it | Tester numbers |
 |---|---|---|
@@ -455,12 +519,12 @@ The strongest alternative drops B and gives all eight people C. Nothing would be
 ### Running a session (about 40 minutes)
 
 1. Follow QA's consent steps. Record a tester number and group, not a name. Head each round's sheet with the option, scene, order and pause.
-2. Read the same short introduction to everyone. It says: "Find the things on the list. You may also point at anything else that seems odd, even if it is not on the list. Hints are free, and you can ask for one at any time. Point at each thing as you check it, and say its name when you choose it." Seat the tester about 35 cm from the picture.
+2. Read the same short introduction to everyone. It says: "Find the things on the list. You may also point at anything else that seems odd, even if it is not on the list. Hints are free, and you can ask for one at any time. Point at each thing as you check it, and say its name when you choose it." Seat the tester about 50 cm from the picture.
 3. The tester points with a pencil. Only a named choice counts as a find or a wrong choice. The facilitator marks finds and applies the hint rule with a second stopwatch. Do not help or explain.
 4. Start the stopwatch when the tester first sees the picture and list, and let it run while they read. For **every find by every tester**, the observer marks the object on the sheet and writes the stopwatch time and whether it had a hint. They also write the time of each wrong choice, opened description, hint step and early trace, and of the trace question in option A.
 5. For each hint, the observer notes whether the tester **searched the ring**: before asking for step two, they pointed at or named at least one thing inside it. Silent looking cannot be counted reliably, so remind a tester once per round if they stop pointing.
 6. After each round ask: "What did you learn about this place?" and "How did the last part feel?" Do not say "trace" or "delay" first.
-7. After both rounds ask which one they would play again and why. Show the A4 copy and ask whether each missed object was visible and fairly named.
+7. After both rounds ask which one they would play again and why. Show the same print again and ask whether each missed object was visible and fairly named.
 
 ### Reading the result
 
@@ -498,7 +562,7 @@ For the times, work out two things:
 - **Search time for each find** runs from the listed find before it, or from the start of the round. An early trace does not restart it. If the find had a hint, stop at the request for step one and write "at least", because the tester was still looking. If the request came before the previous find, record no search time for this one. A find counts as hinted only if the hint was for that object. Use these times to compare easy, medium and hard finds.
 - **Each tester's pace** comes from their option A round: the time from the start to the last listed find, divided by 10. It includes hinted finds, because players will use hints too. State the number of hints beside it. If a tester stops early, report the time and number of finds instead of a pace, and use "Any other pattern" for that group.
 
-Report the four paces in each group separately. **Never average all eight into one "typical player".** Compare each group with the pace in our estimate: 12 to 20 seconds for experienced players, and 40 to 60 for newcomers.
+Report the four paces in each group separately, as paces "on paper at laptop size". **Never average all eight into one "typical player".** Compare each group with the pace in our estimate: 12 to 20 seconds for experienced players, and 40 to 60 for newcomers.
 
 | Result for a group | What we do |
 |---|---|
@@ -521,21 +585,36 @@ They cannot:
 - **give a precise pace.** Even with four people picked at random, a group's true middle pace would fall outside their fastest and slowest about 1 time in 8. Volunteers are not a random sample. If people's paces vary by a spread of 0.4 on a log scale (our assumption, untested), the true middle pace could be about one and a half times what we measure, or two-thirds of it.
 - **choose between 5 and 6 levels.** Our estimates for those differ by only about a fifth.
 - **describe all players.** The test leaves out people between the two groups, and it does not show how common each group is.
-- **give the time on a phone.** Pointing at everything slows people down, and a line drawing may be easier or harder to search than a finished scene. Two short rounds also miss silhouettes, cutscenes, and how people speed up or tire over six levels. In each group, two of the four paces come from a second round, after practice. Hints can make a slow player look faster: asking for one on every object takes about 27 seconds a find. A 10-object scene may also give a different pace from the 12-object scenes in most levels.
+- **give the time on a screen.** Pointing at everything slows people down, and a line drawing may be easier or harder to search than a finished scene. Two short rounds also miss silhouettes, cutscenes, and how people speed up or tire over six levels. In each group, two of the four paces come from a second round, after practice. Hints can make a slow player look faster: asking for one on every object takes about 27 seconds a find.
 
-So **case length stays `OPEN` after this test.** Timing both groups in a finished level on a phone would give the first pace worth planning with. Only a whole case, played through, shows its real length. Both need work that Joff has not approved.
+So **case length stays `OPEN` after this test.** Timing both groups in a finished level on a desktop computer would give the first pace worth planning with. Only a whole case, played through, shows its real length. Both need work that Joff has not approved.
 
 **What else paper cannot show:** tap accuracy, zoom, blind tapping, sound, whether 30 seconds feels fair or how a real screen looks. Line drawings also leave out night light and reflections, so **this test cannot compare indoor with outdoor places.** Those questions need the small software test in Q-004 or real scene images, which Joff has not approved.
 
 ## Changes to send to the Game Planning Lead
 
-Version 0.7 of the GDD and version 0.4 of the pre-production plan include the changes that follow from the split in the paper test.
+Version 0.18 of the GDD and version 0.14 of the pre-production plan include these changes. The table records what they took from this page.
+
+| Page | Place | Change |
+|---|---|---|
+| GDD | The loop, step 2, and the paragraph on the range of 10 to 12 | 10 listed objects on desktop. Keep the phone range as evidence for mobile |
+| GDD | Tap areas | Add the 142-pixel minimum and 177-pixel target |
+| GDD | Collecting with the hint button | 10 objects take at least 4.7 minutes, not 5.7 for 12 |
+| GDD | Table of recharge times | One row: 10 objects in every level, 4.5 or 6.75 minutes. If each step had its own recharge, about 10 minutes |
+| GDD | Level map, its total and the reason for rising difficulty | 10 objects in every level. 60 listed objects, 6 traces, 66 finds. Longer lists leave fewer natural places and less quiet space |
+| GDD | Case length table | 60 objects: 12 to 20 and 40 to 60 minutes. Totals about 28 to 40 and 56 to 80 minutes. Time both kinds of player on a desktop computer |
+| GDD | Description pictures | 60, or 65 with clear drawings |
+| GDD | Edge cases: the player leaves in the middle of a level | Also saves the chosen entry and revealed names. The game saves before it shows a result. Add what happens [if saving fails or stalls](#if-saving-fails) |
+| GDD | Open question on 10 to 12 objects | Ask whether 10 hold attention |
+| Plan | Smallest supported phone and screen direction | Frame for desktop. The phone choice now affects only the mobile version |
+| Plan | Case length, and the slice and MVP table | 28 to 40 and 56 to 80 minutes. 60 listed objects, and 60 or 65 description pictures |
+| Plan | Paragraphs on a 12-object level and the strongest alternative | Every level lists 10, so the slice's level has the size of every other. The strongest alternative for the slice is 8 |
 
 ## Conflicts to settle
 
-1. **Phone or PC first, and the smallest supported phone (Q-008).** The smallest phone decides the object count, the tap size and how much of a place a scene shows. At real scale, a desk display can show a place about 2.8 times wider than the iPhone SE and 2.2 times wider than the Galaxy A07. Phone first means close scenes and less of each place. This choice shapes every picture, so settle it before art direction.
-2. **The size of tap areas (RB-03).** A 14 mm layout rule would cut a level to about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07, and reopen the counts, times and case length. A 14 mm setting would keep the counts, but every scene needs a placement check at both sizes.
-3. **Zoom of 2× or 3×.** At 3×, the picture needs 3,264 pixels across on the iPhone SE, 3,408 on the Galaxy A07 and 12,288 on the desk example. The Technical Architect and Art Director should say what is affordable.
-4. **The master prompt's test road (section 17).** Its slipper, cigarette and broken mirror are too small to find in a wide road view on a phone. Use the road for art tests and cutscenes, and a closer view for play.
+1. **How the mobile version gets its pictures (Q-008).** Desktop comes first (D-037), and this decision affects every picture. **Our evidence supports framing scenes for desktop and giving mobile its own closer views or shorter lists later.** The [phone results](#do-the-objects-fit-on-a-phone) show that a scene 2 to 2.5 m wide leaves many ordinary objects too small on a small phone. The alternative is to make every scene fit a phone from the start. It saves rework later, but it limits desktop scenes to about 1 to 2 m. The order has a cost: in two surveys, phones reached 95% of Filipino gamers, and PC 28% to 49% ([RB-01](../../research/players-and-platforms.md)).
+2. **The size of tap areas (RB-03).** On phones, a 14 mm layout rule would cut a level to about 6 objects on the iPhone SE, or 8 to 10 on the Galaxy A07, and reopen the counts, times and case length. On desktop, nobody has checked a layout at 14 mm yet. A 14 mm setting would keep the counts, but every scene needs a placement check at both sizes.
+3. **Zoom of 2× or 3×.** At 3×, the picture needs 4,608 pixels across on the 24-inch desktop example, more than the 3,840 planned. For other screens, the picture needs 3,264 pixels across on the iPhone SE, 3,408 on the Galaxy A07 and 12,288 on the desk example. The Technical Architect and Art Director should say what is affordable.
+4. **The master prompt's test road (section 17).** Its slipper, cigarette and broken mirror are too small to find in a wide road view. At 4 m wide, a find needs a visible short side of 14.8 cm on desktop, and more on a phone. Use the road for art tests and cutscenes, and a closer view for play.
 5. **Tap movement of 3 or 4.5 mm.** RB-10 leaves both open. A larger limit helps players with tremor but may turn a short drag into a find.
-6. **The picture in a description.** A clear drawing or a silhouette is Joff's choice ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). RB-10 wants a clear drawing that can be enlarged, one for each listed object. We expect that to help players who find shapes hard to read, but nobody has tested it. A generic case needs 68 pictures for its descriptions either way, and clear drawings would replace the silhouettes there. The 5 silhouette entries need their silhouettes either way. With silhouettes, those 5 can serve both places, so a generic case needs 68 pictures in all. With clear drawings, it needs 73.
+6. **The picture in a description.** A clear drawing or a silhouette is Joff's choice ([Q-029](../../management/open-questions.md#for-joff-after-stage-4-research)). RB-10 wants a clear drawing that can be enlarged, one for each listed object. We expect that to help players who find shapes hard to read, but nobody has tested it. A generic case needs 60 pictures for its descriptions either way, and clear drawings would replace the silhouettes there. The 5 silhouette entries need their silhouettes either way. With silhouettes, those 5 can serve both places, so a generic case needs 60 pictures in all. With clear drawings, it needs 65.

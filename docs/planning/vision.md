@@ -1,6 +1,6 @@
 # BAKAS Project Vision
 
-**Owner:** Game Planning Lead. **Version:** 0.1, 27 Dec 2026. **Phase:** pre-production. Production is not approved.
+**Owner:** Game Planning Lead. **Version:** 0.2, 27 Dec 2026. **Phase:** pre-production. Production is not approved.
 
 BAKAS is a story-driven hidden-object game about mysteries across the Philippines. Players search illustrated places, find what was left behind, and learn through cutscenes what happened there.
 
@@ -42,6 +42,10 @@ These points are **BRIEF**:
 - BAKAS stays a hidden-object game. It does not become an RPG, an open-world adventure, a combat game or a complex detective simulator.
 - Other games in the genre, including Mystery Case Files, may be studied for general principles. BAKAS needs its own stories, characters, places, art and interface.
 
+## What Joff has decided since
+
+**APPROVED ([D-037](../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)), the platform order:** "Ok primary platform is desktop, web, then mobile" (Joff, 27 December 2026). We take "web" to mean a version that runs in a browser, as a working interpretation. The release order, operating system, store and release date are still **OPEN**.
+
 ## Proposed vision
 
 Everything in this section is **PROPOSED**.
@@ -61,10 +65,12 @@ The target audience and age rating are **OPEN**. This is the starting proposal f
 | | Proposed starting point | What it would mean |
 |---|---|---|
 | Primary audience | Filipino teens and adults, at home and abroad, who grew up hearing these stories | They will notice wrong details first, so accuracy matters more than explanation |
-| Secondary audience | Hidden-object and mystery players elsewhere | Unfamiliar objects and words need help inside the game |
+| Secondary audience | Mystery, story and hidden-object players worldwide | Unfamiliar objects and words need help inside the game |
 | Age rating | Suitable for teens | Suspense and implied danger are fine; graphic injury and cruelty are not |
 
 The main tension is between these two groups. A Filipino player knows what a *tabo* is, and another player may not be able to search for one by name. The Game Design Document proposes a way to serve both.
+
+**Desktop first makes the primary audience harder to reach.** Two surveys put phones at 95% of Filipino gamers, and PCs between 28% and 49% ([players and platforms](../research/players-and-platforms.md)). We still propose writing and testing for Filipino players first, and planning sales for mystery and story players worldwide.
 
 ## What success looks like
 
