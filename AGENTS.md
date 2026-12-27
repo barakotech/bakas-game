@@ -68,7 +68,7 @@ Not every case is supernatural, not every creature is evil and not every human i
 
 - Save lasting findings and decisions in this repository. A conversation is not a record.
 - Edit only the files your role owns, and send changes for other files to their owner. The [Agent Registry](docs/management/agent-registry.md#role-threads) lists who owns each path.
-- Other threads see only pushed work. Reviewed documents go straight to `main` without a pull request until Joff asks for one (D-022). During Stages 2 and 3, only the Project Manager pushes.
+- Other threads see only pushed work. Reviewed documents go straight to `main` without a pull request until Joff asks for one (D-022). Through Stage 5, only the Project Manager pushes.
 - Use the task brief, completion report and review verdicts in the [Delegation Guide](docs/management/delegation.md).
 - Use the models and reasoning efforts in the Agent Registry. If one is unavailable, report it and wait for direction before you substitute another.
 - Tell the Canon and Documentation Steward when Joff approves, changes or rejects something, and quote him.

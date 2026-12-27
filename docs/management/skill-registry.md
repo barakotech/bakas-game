@@ -2,16 +2,27 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Three are proven in use.** On 27 Dec 2026, a [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29, then chose `bakas-project-management` without being told its name and used it to check Stage 3. The same day, the `bakas-design-review` agent used `bakas-game-design-review` and `bakas-gameplay-design` in a [design review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189). Its definition names both skills. The other 26 stay `DEFINED` until a new thread uses them.
+**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Five are proven in use, and the other 24 stay `DEFINED`.** On 27 Dec 2026:
+
+- A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29. It then chose `bakas-project-management` without being told its name and used it to check Stage 3.
+- The `bakas-design-review` agent used `bakas-game-design-review`, which its brief named, and `bakas-gameplay-design`, which only its definition names, in a [design review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189).
+- The `bakas-visual-review` agent used `bakas-visual-consistency-review`, which its brief named, in an [image review](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5).
+- The `bakas-code-reviewer` agent used `bakas-code-review`, which its brief named, in a [code review](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79).
+
+The first thread is the evidence that a new thread lists these skills. The three agents loaded them with the `skill` tool.
+
+`bakas-visual-review` also loaded two skills that stay `DEFINED`. The image shows no character, so `bakas-character-continuity` had nothing to compare. The agent judged whether the scene was searchable, but it did not produce the scene brief or the check-by-check validation report that `bakas-hidden-object-design` asks for.
 
 Load the one that matches your task with the `skill` tool. If Amp does not list it, read `.agents/skills/<name>/SKILL.md` and tell the Project Manager.
 
 ## Status words
 
 - `PLANNED`: named in the master prompt; no file exists.
-- `DEFINED`: `SKILL.md` is on `main`, but no new thread has used it yet. Being listed is not enough.
-- `VALIDATED`: a newly started thread listed the skill, loaded it and used it on a task. Link the evidence.
+- `DEFINED`: `SKILL.md` is on `main`, but no new thread has used it yet. Being listed or loaded is not enough.
+- `VALIDATED`: a newly started thread loaded the skill and used it on a task, and the result shows the skill's own method. Link the evidence.
 - `RETIRED`: no longer used; keep the row.
+
+The Steward tightened the `VALIDATED` rule on 27 Dec 2026, because an agent can load a skill that its task does not need. It no longer requires the same thread to have listed the skill.
 
 ## Skills
 
@@ -40,12 +51,12 @@ The Steward owns `.agents/skills/` and wrote the first version of every skill. F
 | [`bakas-character-design`](../../.agents/skills/bakas-character-design/SKILL.md) | Character Design Specialist | `DEFINED` |
 | [`bakas-character-continuity`](../../.agents/skills/bakas-character-continuity/SKILL.md) | Character Continuity Specialist | `DEFINED` |
 | [`bakas-environment-design`](../../.agents/skills/bakas-environment-design/SKILL.md) | Environment Design Specialist | `DEFINED` |
-| [`bakas-visual-consistency-review`](../../.agents/skills/bakas-visual-consistency-review/SKILL.md) | Visual Consistency Reviewer | `DEFINED` |
+| [`bakas-visual-consistency-review`](../../.agents/skills/bakas-visual-consistency-review/SKILL.md) | Visual Consistency Reviewer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5)) |
 | [`bakas-ui-ux-design`](../../.agents/skills/bakas-ui-ux-design/SKILL.md) | UI/UX Designer | `DEFINED` |
 | [`bakas-audio-design`](../../.agents/skills/bakas-audio-design/SKILL.md) | Audio and Sound Designer | `DEFINED` |
 | [`bakas-technical-architecture`](../../.agents/skills/bakas-technical-architecture/SKILL.md) | Technical Architect | `DEFINED` |
 | [`bakas-engineering`](../../.agents/skills/bakas-engineering/SKILL.md) | Software Engineer | `DEFINED` |
-| [`bakas-code-review`](../../.agents/skills/bakas-code-review/SKILL.md) | Code Reviewer | `DEFINED` |
+| [`bakas-code-review`](../../.agents/skills/bakas-code-review/SKILL.md) | Code Reviewer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79)) |
 | [`bakas-game-testing`](../../.agents/skills/bakas-game-testing/SKILL.md) | QA and Playtesting | `DEFINED` |
 | [`bakas-accessibility`](../../.agents/skills/bakas-accessibility/SKILL.md) | Accessibility Specialist | `DEFINED` |
 

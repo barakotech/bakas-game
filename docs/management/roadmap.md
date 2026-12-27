@@ -1,6 +1,6 @@
 # BAKAS Roadmap
 
-**Owner:** Project Manager. **Current phase:** pre-production. Stage 2 is complete and Stage 3 is in progress. **Production is not approved.**
+**Owner:** Project Manager. **Current phase:** pre-production. Stages 2 and 3 have met their exit conditions, and Stage 4 has not started. **Production is not approved.**
 
 This roadmap orders the work from project setup to a decision on full production. It says what each stage needs, who reviews it, and what only Joff, the project owner, can approve.
 
@@ -14,7 +14,7 @@ This file tracks sequence, status and risks. The [Decision Register](decision-re
 |---|---|---|
 | Stage 1: Environment and capability check | Passed 27 Dec 2026 | Joff chose the Orb; repository, models and orchestration checked |
 | Stage 2: Management and documentation | Exit condition met 27 Dec 2026 | `AGENTS.md`, initial planning documents, Decision Register, Open Questions, Agent Registry, Skill Registry and this roadmap are independently reviewed and verified on `main` |
-| Stage 3: Agents and skills | In progress; a [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) found all 29 skills, and [another](https://ampcode.com/threads/T-891c4f06-ff4c-4b7c-a070-1a97b5b9238d) found all 30 agents without being given an ID. Two agents have run, `bakas-design-review` on [Opus](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189) and `bakas-visual-review` on [Astra](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5); the other 28 have not. One agent could still see the launcher it may not use; the launcher has since been changed, and a test in a running agent is next. Amp's model list omits all 30 | Initial agent definitions and the 29 listed skills are on `main`; a newly started agent has discovered and used them; delegation and reporting procedures and actual model assignments are documented |
+| Stage 3: Agents and skills | Exit condition met 27 Dec 2026; the Space judged that the discovery check and the first two agent runs meet the discovery and use requirement. A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) found all 29 skills, and [another](https://ampcode.com/threads/T-891c4f06-ff4c-4b7c-a070-1a97b5b9238d) found all 30 agents without being given an ID. Three agents have run: `bakas-design-review` on [Opus](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189), `bakas-visual-review` on [Astra](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) and `bakas-code-reviewer` on [Opus](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79). The other 27 have not; each is validated separately when it first completes a task. The last run did not have the agent launcher among the tools it reported, and the launcher's permission check refused it. Amp's model list omits all 30 | Initial agent definitions and the 29 listed skills are on `main`; a newly started agent has discovered and used them; delegation and reporting procedures and actual model assignments are documented |
 | Stage 4: Research and creative planning | Not started | Every topic in section 25 has sourced findings or a proposal from a named contributor, and each has passed independent review; this includes technical, interface, accessibility, audio and QA specialists |
 | Stage 5: Consolidated pre-production proposal | Not started | One proposal covers the 25 topics in section 25, passes independent review and reaches Joff |
 | Owner decision on foundations | Not started | Joff has approved the foundations, which are decisions 1 to 5 [below](#decisions-needed-from-joff-in-order), and the Decision Register records it; rejected items are revised and returned |
@@ -22,7 +22,7 @@ This file tracks sequence, status and risks. The [Decision Register](decision-re
 | Vertical-slice build | Not authorized | Joff authorizes the start; the finished slice then passes its acceptance gate |
 | Full production | Not authorized | Requires a validated slice and separate approval from Joff |
 
-The Space, a coordinating agent, decides when role threads start and advances stages. Joff can also approve a thread directly. Moving to a new stage is not Joff's approval of any proposal. The Project Manager coordinates work between the threads, reports when an exit condition is met, and reactivates the Canon and Documentation Steward when a decision needs recording.
+The Space, a coordinating agent, decides when role threads start and advances stages. Moving to a new stage is not Joff's approval of any proposal. The Project Manager coordinates work between the threads, reports when an exit condition is met, and reactivates the Canon and Documentation Steward when a decision needs recording.
 
 Stage 5 proposes an outline slice and MVP scope. The detailed slice plan follows Joff's approval of the foundations.
 
@@ -33,7 +33,7 @@ Work in the first column cannot be **approved** until the items in the second co
 | Work | Depends on | Why |
 |---|---|---|
 | Agent definitions and skills | Stage 2 documents on `main` | Other Orbs see only pushed work, and skills must point to authoritative documents |
-| Stage 4 threads | Agent definitions and skills validated | Specialists need the same rules and approval limits |
+| Stage 4 threads | Stage 3 exit condition met; this does not require all 30 agents to have run or all 29 skills to have been used | Specialists need the same rules and approval limits |
 | Setting and period | Folklore, cultural and historical research | The choice needs reliable references for the place and years |
 | Supernatural rules | Folklore research; setting and period | Traditions differ by region, and a rule set for one case binds later cases |
 | Protagonist and recurring characters | Setting and period | Time and place shape clothing, work, technology and language |
@@ -76,6 +76,8 @@ Joff said on 27 December 2026: "Save it staright to main, I will tell you later 
 
 Documents therefore go straight to `main`, and the team reviews them first as a working rule. Joff has not defined "autodev" or "good progress", so neither counts as approval to start implementation. A push to `main` publishes a document; **it does not turn a proposal inside it into an approved decision**.
 
+The Space chose the Project Manager as the only one who integrates and publishes independently reviewed pre-production work through Stages 4 and 5. That is the Space's coordination choice under Joff's instruction above, not his own decision, and it does not authorize production.
+
 ## Risks
 
 Likelihood and impact are the Project Manager's judgment, not measurements. The Project Manager holds each risk until its owner is active.
@@ -89,7 +91,7 @@ Likelihood and impact are the Project Manager's judgment, not measurements. The 
 | R-05 | No built-in music or sound generator was found in Stage 1 | High | Medium | Limit early work to audio direction; compare licensed, commissioned and generated sources | Audio and Sound Designer |
 | R-06 | Scope grows beyond a hidden-object game | Medium | High | Check additions against the pillars and send scope changes to Joff | Project Manager |
 | R-07 | Agent reviews miss what real players would notice | High | High | Plan human playtests before the slice is accepted | QA and Playtesting |
-| R-08 | Direct pushes to `main` spread mistakes to every later thread | Medium | Medium | Review first; only the Project Manager pushes during Stages 2 and 3; revert bad commits without rewriting history; name who pushes before Stage 4 starts | Project Manager |
+| R-08 | Direct pushes to `main` spread mistakes to every later thread | Medium | Medium | Review first; only the Project Manager integrates and pushes independently reviewed pre-production work through Stage 5, by the Space's choice; revert bad commits without rewriting history; name who pushes before any work after Stage 5 | Project Manager |
 | R-09 | Work left in an Orb is lost or invisible to other threads | Medium | High | Import finished work and push it promptly; an unpinned Orb is deleted after 7 idle days | Project Manager |
 | R-10 | Too many open choices reach Joff at once | Medium | Medium | Bring a few options with a recommendation, in dependency order | Project Manager |
 | R-11 | Running many threads costs more than expected | Medium | Medium | Recommend threads only when work is ready; report Orb and image costs at each stage | Project Manager |

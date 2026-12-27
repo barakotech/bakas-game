@@ -2,7 +2,7 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-**All 30 agents are written, and one has run: `bakas-design-review`.** The other 29 have not been started, and Amp's model list shows none of the 30. Three role threads and the older Assets Generator thread are active. A role marked `PLANNED` has no thread.
+**All 30 agents are written, and three have run: `bakas-design-review` and `bakas-code-reviewer` on Opus, and `bakas-visual-review` on Astra.** The other 27 have not been started, and Amp's model list shows none of the 30. Three role threads and the older Assets Generator thread are active. A role marked `PLANNED` has no thread.
 
 A thread holds ongoing work and accountability. A reusable agent carries out one specialized assignment. A skill is a reusable workflow, listed in the [Skill Registry](skill-registry.md).
 
@@ -14,7 +14,7 @@ A thread holds ongoing work and accountability. A reusable agent carries out one
 - `VALIDATED`: a newly started thread ran on the agent and completed a task, and Amp recorded the assigned model and effort. Link the evidence.
 - `RETIRED`: no longer used; keep the row.
 
-The Steward changed the `VALIDATED` rule on 27 Dec 2026. It used to say that the thread "found the agent". Amp's model list does not show the agents, so the Project Manager starts them by ID with a plugin tool, and the thread has nothing to find. `VALIDATED` does not mean that every limit in the definition has been tested.
+The Steward changed the `VALIDATED` rule on 27 Dec 2026. It used to say that the thread "found the agent". Amp's model list does not show the agents, so the Project Manager starts them by ID with a plugin tool. The new thread runs on the agent from the start and does not have to find it. `VALIDATED` does not mean that every limit in the definition has been tested.
 
 ## Role threads
 
@@ -22,7 +22,7 @@ The full responsibilities are in §9 of the [master prompt](master-prompt.md). "
 
 | Role | Assigned | Thread | Owns |
 |---|---|---|---|
-| [Project Manager](https://ampcode.com/threads/T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c) | Opus, Medium | `ACTIVE`, runs as assigned | `docs/management/roadmap.md`, `docs/management/delegation.md`, `.amp/plugins/bakas-agents/`; Stage 2 and Stage 3 pushes to `main` |
+| [Project Manager](https://ampcode.com/threads/T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c) | Opus, Medium | `ACTIVE`, runs as assigned | `docs/management/roadmap.md`, `docs/management/delegation.md`, `.amp/plugins/bakas-agents/`; all pushes to `main` through Stage 5 |
 | [Game Planning Lead](https://ampcode.com/threads/T-cf854e0c-cf96-48b3-9a30-3bed6504ff90) | Opus, High | `ACTIVE`, runs as assigned | `docs/planning/`; `docs/design/` except `gameplay/` and `scenes/` |
 | [Canon and Documentation Steward](https://ampcode.com/threads/T-01a2b588-e6f7-7414-a54b-79f5df428644) | Opus, High | `ACTIVE`, runs as assigned | `AGENTS.md`, `.agents/skills/`, the rest of `docs/management/` |
 | Story Orchestrator | Opus, High | `PLANNED` | `docs/narrative/` except `cutscenes/`; writes the cutscene scripts, which the Cutscene Director saves |
@@ -53,14 +53,34 @@ A thread works only when someone messages it. The Project Manager must message t
 
 ## Reusable agents
 
-Of the 30 agents from §10.1, **`bakas-design-review` is `VALIDATED` and the other 29 are `DEFINED`**. Their definitions are in [`.amp/plugins/bakas-agents/`](../../.amp/plugins/bakas-agents/index.ts), which holds each agent's full responsibilities, limits, skills and tools. Amp's model list does not show them, so the Project Manager starts an approved one with the plugin's `start_bakas_agent` tool; see the [Delegation Guide](delegation.md).
+Of the 30 agents from §10.1, **`bakas-design-review`, `bakas-visual-review` and `bakas-code-reviewer` are `VALIDATED`, and the other 27 are `DEFINED`**. Their definitions are in [`.amp/plugins/bakas-agents/`](../../.amp/plugins/bakas-agents/index.ts), which holds each agent's full responsibilities, limits, skills and tools. Amp's model list does not show them, so the Project Manager starts an approved one with the plugin's `start_bakas_agent` tool; see the [Delegation Guide](delegation.md).
 
-The evidence for `bakas-design-review` is a [read-only review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189) that it completed on 27 Dec 2026:
+A new thread can find the agents. On 27 Dec 2026, [one](https://ampcode.com/threads/T-891c4f06-ff4c-4b7c-a070-1a97b5b9238d) was asked which project agents it could start, without being given an ID, a tool name or a place to look. It found all 30 IDs in the plugin files and in the live tool. The launcher has changed since then, and this check has not been repeated.
 
-- **Model and effort:** Amp's record of the thread names the agent's definition, Claude Opus 5.6 and High, as assigned.
-- **Removed tools:** the agent listed 27 tools. `painter`, `create_thread`, `manage_amp`, `create_file`, `edit_file` and `Task` were missing. The Steward's thread runs the same model without a definition and has those 27 and these six. The list is the agent's own report.
-- **Not shown:** `apply_patch` was missing too, but the Steward's thread does not have it either, so that removal is unproven. The definition also removes `start_bakas_agent`, but the agent's Orb ran a version of `main` without that tool, so this block is untested in a running agent.
-- **Still open to agents:** the shell, `code_exec` and schedules can reach some forbidden actions. Only the written instructions stop an agent from using them.
+| Agent | Task completed on 27 Dec 2026 | Model and effort Amp recorded |
+|---|---|---|
+| `bakas-design-review` | [Review of the proposed hint rule](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189) | Opus, High, as assigned |
+| `bakas-visual-review` | [Review of one existing, unapproved image](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) | Astra, High, as assigned |
+| `bakas-code-reviewer` | [Review of the agent launcher's code](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79) | Opus, High, as assigned |
+
+What the runs show about the limits:
+
+- **Direct tools:** all three agents listed the same 27 tools, without `painter`, `create_thread`, `manage_amp`, `create_file`, `edit_file` or `Task`. The Steward's thread runs Opus without a definition and lists those 27 and these six. All of these lists are the threads' own reports.
+- **`apply_patch`:** it was missing from all three agents, but no comparison shows that either model would otherwise have it. That removal is unproven.
+- **Other routes:** the shell, `code_exec` and schedules can reach some forbidden actions. Only the written instructions stop an agent from using them.
+
+**Only the Project Manager's thread may use `start_bakas_agent`.** Two separate barriers keep BAKAS agents from it, and `bakas-code-reviewer` [checked both](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79) on 27 Dec 2026:
+
+- **The tool is absent.** Every definition removes it. It was not in the list of direct tools the agent reported, while the Project Manager's thread, on Opus without a definition, called it directly. That comparison supports the removal but does not prove it, because a `Task` subagent without a definition did not have the tool either. The agent also could not find the tool with `tool_search` or import it in `code_exec`, but that says nothing about removal: the launcher is now a direct tool, so no thread can import it. In the version before, `bakas-visual-review` could still [find and import it](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5), though it did not call it.
+- **Permission is refused.** The launcher's code refuses every thread except the Project Manager's, including threads on a plain model. The agent called a temporary test tool that ran the same check but could not start a thread, and it was refused. The same tool returned "allowed" in the [Project Manager's thread](https://ampcode.com/threads/T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c).
+
+Some limits are only written rules. The launcher cannot check that a thread was approved. Who may approve one is in the [Delegation Guide](delegation.md) and [Q-026](open-questions.md#q-026-should-the-guide-recognize-joffs-direct-approval-of-an-agent-thread). Threads on a plain model keep `create_thread`. The Project Manager's own `Task` subagents share its thread ID and pass the check.
+
+These points are untested:
+
+- The launcher itself has refused calls only in a mock test.
+- No plain-model thread or Astra agent has tried the current version.
+- An Orb that still has the plugin from commit 3ef595e has the older check, which refused only BAKAS agents. Nobody has checked which Orbs do.
 
 [Q-023](open-questions.md#for-the-team-before-or-during-stage-3) tracks what remains untested. The four existing threads do not run these definitions and keep all their tools, so the limits apply to them as instructions.
 
@@ -112,7 +132,7 @@ Neither exception replaces a model Joff named.
 
 ## Rules for definitions
 
-- Each definition contains the 15 fields in §10.3. Amp enforces the model, effort and removed tools. It does not enforce the written limits, so check results against them.
+- Each definition contains the 15 fields in §10.3. In all three runs so far, Amp applied the model and effort, and tools the definition removes were missing from the agent's direct tools. Amp does not enforce the written limits, so check results against them.
 - The Steward's thread runs at High (§9.3). Routine documentation tasks it delegates use Opus at Medium (§10.2).
 - Before proposing a new agent, name the need and show that no existing agent can meet it (§10.4). The Project Manager proposes it, and the Steward registers it.
 - An agent ID must not match a skill name.

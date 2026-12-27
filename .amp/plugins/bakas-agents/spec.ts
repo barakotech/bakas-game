@@ -49,7 +49,10 @@ export interface AgentSpec {
 /** Plugin tool that starts a BAKAS agent in its own thread. No BAKAS agent may use it. */
 export const START_AGENT_TOOL = 'start_bakas_agent'
 
-/** The Project Manager thread, the only one that may start agents. Change it if that role moves to a new thread. */
+/**
+ * The Project Manager thread, the only one that may start agents. Change it if that role moves to a new
+ * thread. That thread must not run a BAKAS definition, because every definition removes the launcher.
+ */
 export const LAUNCHER_THREAD = 'T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c'
 
 const EDITING_TOOLS = ['apply_patch', 'create_file', 'edit_file']
@@ -58,7 +61,7 @@ const EDITING_TOOLS = ['apply_patch', 'create_file', 'edit_file']
  * Tools removed from an agent; it keeps the rest of its model's normal tools.
  *
  * - `painter`: Joff has not approved BAKAS concept images (Q-003) or production assets.
- * - `create_thread` and `start_bakas_agent`: the Space or Joff decides when threads start.
+ * - `create_thread` and `start_bakas_agent`: the Project Manager starts agent threads, once approved.
  * - `manage_amp`: no BAKAS role changes Amp accounts or settings.
  *
  * `start_bakas_agent` also refuses every thread except `LAUNCHER_THREAD`, whatever its tools are.
@@ -80,7 +83,7 @@ const EVERY_AGENT = {
 	docs: ['decisions', 'questions', 'delegation', 'roadmap'],
 	boundaries: [
 		'Do not make decisions that belong to another role or to Joff, the project owner.',
-		'Do not start production, a prototype, asset generation or a new thread. The only exception is a scope Joff has approved, as described under Approval.',
+		'Do not start a new thread. Do not start production, a prototype or asset generation, except in a scope Joff has approved, as described under Approval.',
 	],
 	quality: ['Report only checks you ran, and say what you could not verify.'],
 	collaboration: [

@@ -94,7 +94,7 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Rationale:** he gave none for this sentence. The same message goes on to say he wants to "kick start the autodev", which he has not defined; see [Q-001](open-questions.md#q-001-how-far-may-the-team-run-without-checking-in).
 - **Alternative considered:** pull requests that Joff merges, which Stage 1 recommended.
 - **Discipline:** project management. **Affects:** `AGENTS.md`, roadmap. **Related:** D-010, D-016.
-- **Limits:** a push publishes a document and does not approve the proposals in it. The rule that only the Project Manager pushes reviewed work is the Space's working arrangement, not Joff's decision. The Space set it for Stage 2 and extended it to Stage 3 initialization on 27 Dec 2026. Who pushes from Stage 4 onward is [Q-025](open-questions.md#for-the-team-before-or-during-stage-3).
+- **Limits:** a push publishes a document and does not approve the proposals in it. The rule that only the Project Manager pushes reviewed work is the Space's working arrangement, not Joff's decision. [The Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4) set it for Stage 2, and on 27 Dec 2026 extended it to Stage 3 and then to pre-production work through Stages 4 and 5 ([Q-025](open-questions.md#closed)). Who pushes after Stage 5 is not settled. None of this authorizes production.
 
 ### D-023: Keep an Assets Generator thread
 

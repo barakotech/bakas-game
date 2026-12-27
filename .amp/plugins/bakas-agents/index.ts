@@ -62,34 +62,13 @@ export default function (amp: PluginAPI) {
 		}
 	}
 
-	// Temporary: tests the launcher's permission check in a running agent. It cannot start a thread.
-	amp.registerTool({
-		name: 'check_bakas_launch_permission',
-		description: 'Report whether this thread may start BAKAS agents. It runs the permission check only and cannot start a thread.',
-		inputSchema: { type: 'object', properties: {} },
-		async execute(_input, ctx) {
-			const caller = (await ctx.thread.agent()).definition
-			let decision = 'allowed'
-			try {
-				requireLauncherThread(ctx.thread.id)
-			} catch (error) {
-				decision = `refused: ${(error as Error).message}`
-			}
-			return JSON.stringify({
-				thread: ctx.thread.id,
-				agent: caller.kind === 'agent-definition' ? caller.name : caller.mode,
-				decision,
-			})
-		},
-	})
-
 	// Amp's model list omits project agents, so threads are started from the agent handles here.
 	amp.registerTool({
 		name: START_AGENT_TOOL,
 		// A direct tool, because excluding a deferred one leaves it importable in `code_exec`.
 		defer: false,
 		description:
-			'Start one BAKAS project agent in its own Orb thread, with its assigned model, effort and tool limits, and send it a task brief. Only the Project Manager thread may use it, and only when the Space or Joff has approved that agent thread. Returns the thread ID without waiting for the result.',
+			'Start one BAKAS project agent in its own Orb thread, with its assigned model, effort and tool limits, and send it a task brief. Only the Project Manager thread may use it, and only for an agent thread approved as docs/management/delegation.md describes. Returns the thread ID without waiting for the result.',
 		inputSchema: {
 			type: 'object',
 			properties: {
