@@ -45,7 +45,7 @@ If a task cannot be done without an unapproved answer, state the assumption at t
 
 Put lasting findings in the repository document for your discipline. If none exists yet, propose one to the Steward with its first real content.
 
-**To move files between threads in Stage 2**, leave them in your Orb, then send the Project Manager their paths and your review notes. The Project Manager downloads, reviews and pushes them. Sending a message or a commit ID does not send the files.
+**To move files between threads in Stages 2 and 3**, leave them in your Orb, then send the Project Manager their paths and your review notes. The Project Manager downloads, reviews and pushes them. Sending a message or a commit ID does not send the files.
 
 ## Asking for a decision
 
@@ -69,7 +69,7 @@ Stage 1 checked Amp on 27 Dec 2026, and Stage 2 confirmed a few more items. "Obs
 | Model and effort for each role | Observed | The three Stage 2 threads run on their assigned model and effort. |
 | Custom agents, project skills and `AGENTS.md` loading | Documentation only | Stage 3 must prove them in a new thread (Q-023). |
 | Image creation | Observed | The Painter tool makes the image, whichever model the thread uses. It exposes no seed, so record the prompt, references and tool. |
-| Image inspection by Astra at High | Not tested | Needed for the Visual Consistency Reviewer (Q-022). |
+| Image inspection by Astra at High | Observed in one small test | It found four planted changes in one image pair and reported none in a control pair. Each pair used one camera angle. Matching a character or place across angles and lighting is not tested (Q-022). |
 | Music and sound generation | None found | Treat audio as direction only for now (Q-017). |
 
 Hand finished work over promptly, because an unpinned thread's Orb is deleted after 7 idle days, according to Amp's documentation. Orbs, Painter, web search and page reading bill to Amp even though Joff's own accounts pay for the models (D-021).

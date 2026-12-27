@@ -16,7 +16,8 @@ He has not said what "autodev" covers or what counts as good progress. The same 
 
 - **Recommendation from Stage 1:** run Stages 2 to 5 without stopping, then stop for his decisions on the pre-production proposal.
 - **Until he answers:** the Space decides when each stage starts. **His message does not approve prototypes, implementation or production** (D-010).
-- **Blocks:** nothing in Stage 2.
+- **Do not ask him again.** The question has reached him and stays open until he answers.
+- **Blocks:** nothing in Stage 2 or in Stage 3 initialization.
 
 ## For Joff before specific work starts
 
@@ -61,12 +62,17 @@ These do not need Joff unless the answer would change one of his model assignmen
 
 | ID | Question | What we know | Who settles it |
 |---|---|---|---|
-| Q-021 | Which model and effort should the eight reusable agents without a clear assignment use? | The master prompt assigns models by type of work, and these eight fit more than one type or none. The [Agent Registry](agent-registry.md#reusable-agents) has suggestions. | Project Manager |
-| Q-022 | Can GPT-6.3 Astra at High effort inspect images well enough to be the Visual Consistency Reviewer? | High effort is offered. Stage 1 did not test image inspection, and the prompt makes this assignment conditional on it (§10.2). | Project Manager, with a test on real images |
+| Q-022 | Can GPT-6.3 Astra at High effort recognize the same character or place across different angles and lighting? | It can inspect images. In one [Project Manager test](https://ampcode.com/threads/T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c) on 27 Dec 2026, it found all four changes planted in a copy of one image and reported none in a control pair. The Visual Consistency Reviewer therefore keeps this model. Each pair used one camera angle, so this harder comparison is untested. | Project Manager, through the §17 consistency test, which needs Joff's permission (Q-003) |
 | Q-023 | Do project agents, skills and `AGENTS.md` load in a new thread the way Amp's documentation says? | Known from documentation only. | Project Manager, with a new thread after the files are on `main` |
 | Q-024 | What is the final repository structure? | §22 suggests one (D-029), and Stage 2 uses only its `docs/` folders. The Technical Architect should help propose it and has not started. | Technical Architect, Project Manager, Steward |
-| Q-025 | Who pushes to `main` after Stage 2? | The Space made the Project Manager the only one who pushes in Stage 2. The roadmap says to name who pushes before Stage 3 starts. | The Space and Project Manager |
+| Q-025 | Who pushes to `main` from Stage 4 onward? | The Space made the Project Manager the only one who pushes reviewed work in Stage 2, and extended that to Stage 3 initialization on 27 Dec 2026. This is the Space's arrangement under D-022, not Joff's decision. | The Space and Project Manager, before Stage 4 starts |
+
+## Closed
+
+| ID | Question | Answer | Closed |
+|---|---|---|---|
+| Q-021 | Which model and effort should the eight reusable agents without a clear assignment use? | The Project Manager assigned all eight under D-014, with two exceptions explained in the [Agent Registry](agent-registry.md#reusable-agents). Joff can change them. | 27 Dec 2026 |
 
 ## Closing a question
 
-Record the answer in the Decision Register first. Then move the question to a "Closed" section here with the decision ID and date. Question IDs are never reused.
+When Joff answers, record his decision in the Decision Register first. When the team settles a working choice, record it in the document that owns the subject, and name who made it. Then move the question to "Closed" with a link and the date. Question IDs are never reused.

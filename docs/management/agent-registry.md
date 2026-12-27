@@ -1,6 +1,6 @@
 # BAKAS Agent Registry
 
-**Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026, 03:30 UTC.
+**Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
 **Three role threads and the older Assets Generator thread exist. No reusable agent has been defined or tested.** Everything marked `PLANNED` is a name from the master prompt, so do not try to call it.
 
@@ -20,7 +20,7 @@ The full responsibilities are in §9 of the [master prompt](master-prompt.md). "
 
 | Role | Assigned | Status | Owns |
 |---|---|---|---|
-| [Project Manager](https://ampcode.com/threads/T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c) | Opus, Medium | `ACTIVE`, runs as assigned | `docs/management/roadmap.md`; Stage 2 pushes to `main` |
+| [Project Manager](https://ampcode.com/threads/T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c) | Opus, Medium | `ACTIVE`, runs as assigned | `docs/management/roadmap.md`; Stage 2 and Stage 3 pushes to `main` |
 | [Game Planning Lead](https://ampcode.com/threads/T-cf854e0c-cf96-48b3-9a30-3bed6504ff90) | Opus, High | `ACTIVE`, runs as assigned | `docs/planning/`, `docs/design/` |
 | [Canon and Documentation Steward](https://ampcode.com/threads/T-01a2b588-e6f7-7414-a54b-79f5df428644) | Opus, High | `ACTIVE`, runs as assigned | `AGENTS.md`, `docs/management/` except the roadmap |
 | Story Orchestrator | Opus, High | `PLANNED` | Story Bible, cutscene scripts |
@@ -53,20 +53,22 @@ These six have an assignment in the master prompt and no thread of their own:
 | Character Design Specialist | Astra, Medium | §10.2, character design |
 | Environment Design Specialist | Astra, Medium | §10.2, environment design |
 | Cinematic Direction Specialist | Astra, Medium | §10.2, cinematic concepts |
-| Visual Consistency Reviewer | Astra, High | §10.2, if it can inspect images; untested ([Q-022](open-questions.md#for-the-team-before-or-during-stage-3)) |
+| Visual Consistency Reviewer | Astra, High | §10.2, if it can inspect images. A small test passed; matching across angles and lighting is untested ([Q-022](open-questions.md#for-the-team-before-or-during-stage-3)). |
 
-These eight have no clear assignment. The suggestions are the Steward's and are `PROPOSED` ([Q-021](open-questions.md#for-the-team-before-or-during-stage-3)):
+The master prompt gives these eight no clear assignment. **The Project Manager assigned them on 27 Dec 2026**, checked against §10.2. They are not Joff's own assignments, and he can change them.
 
-| Agent | Suggested | Why |
+| Agent | Assigned | Basis in §10.2 |
 |---|---|---|
-| Historical Accuracy Reviewer | Opus, High | Matches "thorough research" |
-| Cultural Authenticity Reviewer | Opus, High | Matches "thorough research"; it guards two of the eight pillars |
-| Cutscene Director | Opus, High | Matches "story orchestration"; the Cinematic Direction Specialist covers visuals |
-| Character Continuity Specialist | Astra, High | Compares images, like the Visual Consistency Reviewer |
-| Hidden-Object Scene Designer | Astra, Medium | Closest to "environment design" |
-| Game UX Expert | Opus, High | Reviews the Astra designer's work on a different model |
-| Performance Optimization Specialist | Opus, High | Matches "complex engineering" |
-| Accessibility Specialist | Opus, High | Reviews both design and engineering |
+| Historical Accuracy Reviewer | Opus, High | Thorough research |
+| Cultural Authenticity Reviewer | Opus, High | Thorough research |
+| Cutscene Director | Opus, High | Story orchestration and creative planning |
+| Hidden-Object Scene Designer | Astra, Medium | Environment design |
+| Game UX Expert | Opus, High | Independent game design reviews; it reviews the interface and does not design it |
+| Performance Optimization Specialist | Opus, High | Complex engineering |
+| Character Continuity Specialist | Astra, High | **Exception.** §10.2 gives Astra at High only to Visual Consistency Review. This role does the same work on characters: it compares images and does not draw them. |
+| Accessibility Specialist | Opus, High | **Exception.** No category fits. It reviews design and engineering, so the closest are independent game design reviews and code review. |
+
+Neither exception replaces a model Joff named.
 
 ## Rules for definitions
 

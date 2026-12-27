@@ -89,7 +89,7 @@ Likelihood and impact are the Project Manager's judgment, not measurements. The 
 | R-05 | No built-in music or sound generator was found in Stage 1 | High | Medium | Limit early work to audio direction; compare licensed, commissioned and generated sources | Audio and Sound Designer |
 | R-06 | Scope grows beyond a hidden-object game | Medium | High | Check additions against the pillars and send scope changes to Joff | Project Manager |
 | R-07 | Agent reviews miss what real players would notice | High | High | Plan human playtests before the slice is accepted | QA and Playtesting |
-| R-08 | Direct pushes to `main` spread mistakes to every later thread | Medium | Medium | Review first; one thread pushes Stage 2 work; revert bad commits without rewriting history; name who pushes before Stage 3 starts | Project Manager |
+| R-08 | Direct pushes to `main` spread mistakes to every later thread | Medium | Medium | Review first; only the Project Manager pushes during Stages 2 and 3; revert bad commits without rewriting history; name who pushes before Stage 4 starts | Project Manager |
 | R-09 | Work left in an Orb is lost or invisible to other threads | Medium | High | Import finished work and push it promptly; an unpinned Orb is deleted after 7 idle days | Project Manager |
 | R-10 | Too many open choices reach Joff at once | Medium | Medium | Bring a few options with a recommendation, in dependency order | Project Manager |
 | R-11 | Running many threads costs more than expected | Medium | Medium | Recommend threads only when work is ready; report Orb and image costs at each stage | Project Manager |
