@@ -8,7 +8,7 @@ Each source used in BAKAS research has one permanent `SRC-` number. We opened ev
 
 "Undated" means the page shows no date. Unless a row says otherwise, we opened it on 27 Dec 2026.
 
-Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-192.
+Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-194.
 
 ## Players, platforms and money (RB-01)
 
@@ -216,3 +216,10 @@ These rows record what each page says. They are not legal advice and do not clea
 | SRC-189 | Cecilio Putong, [Bohol and Its People](https://memory.nhcp.gov.ph/wp-content/uploads/2024/03/Putong-Bohol-and-its-People-1965.pdf), pp. 63 and 68–71 | 1965, Bohol | Gongs, drums, music and singing in local customs and stories | B: local history; it calls the beliefs on pp. 68–71 superstitions, but presents the dance on p. 63 as a custom. Read as scanned text. Refer to the Folklore Researcher |
 | SRC-190 | John U. Wolff, [A Dictionary of Cebuano Visayan](https://www.gutenberg.org/ebooks/40074), sections 3.0 and 5.213 and the entries *wakwak* and *kíkik* | 1972, Cebuano speakers, including Bohol | Pronunciation; the *wakwak* and *kíkik* bird calls and the beliefs attached to them | A for Cebuano words as recorded then; it rarely names an island. Refer beliefs to the Folklore Researcher |
 | SRC-191 | The Aswang Project, [The Sukdan of Northern Bohol](https://www.aswangproject.com/sukdan-northern-bohol), section "Ritual Objects and Their Uses" | 7 Sept 2026, on Anonang, Inabanga, Bohol | Sounds of ritual objects | B: secondary account by Jordan Clark of Aparece's 2007 study, which we have not opened; the Folklore Researcher uses it only as a finding aid |
+
+## Cutscene subtitles (requested for the cutscene format comparison)
+
+| ID | Source | Date and region | Used for | Reliability |
+|---|---|---|---|---|
+| SRC-192 | Netflix Partner Help Center, [Filipino Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/4480978897939-Filipino-Timed-Text-Style-Guide), section 14 | First published 25 Feb 2022, latest change 7 July 2025 | Upper limit for Filipino subtitle speed: up to 17 characters a second for adult programs | A for the company's own rule. It is one company's rule for television and film, not evidence about our players |
+| SRC-193 | Netflix Partner Help Center, [English (USA) Timed Text Style Guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide), sections I.14 and II.17 | Latest change 19 Dec 2025 | Upper limit for English subtitle speed: up to 20 characters a second for adult programs | A for the company's own rule. It is one company's rule for television and film, not evidence about our players |

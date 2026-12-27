@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.9, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.11, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -140,7 +140,9 @@ We propose a small, lit indoor place for the first level. The [comparison with a
 
 ## Cutscenes
 
-Cutscenes between levels are **CONFIRMED**. The preferred mix of cinematic illustrations, motion comics and illustrated dialogue comes from the master prompt, which still calls it a proposal.
+Cutscenes between levels are **CONFIRMED**. Their format is **OPEN** ([Q-015](../management/open-questions.md#for-joff-after-stage-4-research)), and Joff chooses an art direction first. The master prompt proposes a mix of cinematic illustrations, motion comics and illustrated dialogue.
+
+**The reviewed [format comparison](../narrative/cutscenes/format-comparison.md) recommends one version of that mix (PROPOSED):** illustrated dialogue, with one new view of each new place and extra full pictures only for the opening and the ending. The strongest alternative is illustrated dialogue alone. The comparison covers seven formats, and these are the main ones:
 
 | Format | Best for | Main cost or risk |
 |---|---|---|
@@ -151,9 +153,11 @@ Cutscenes between levels are **CONFIRMED**. The preferred mix of cinematic illus
 
 A 6-level case needs 7 cutscenes: an opening, five between levels, and a resolution. At 60 to 90 seconds each, that is 7 to 10.5 minutes.
 
-**Cutscenes could need more artwork than the levels.** If every shot were a new still held for 8 to 10 seconds, one case would need about 42 to 79 images, compared with 4 base environments. The proposal is to use dialogue scenes for conversations, reuse approved environment art, and cap new illustrations at about 4 for each cutscene, or 28 for a case.
+**Cutscenes could need more artwork than the levels.** If every shot were a new still held for 8 to 10 seconds, one case would need about 42 to 79 images, compared with 4 base environments. Showing approved pictures again, whole or cropped closer, reduces what must be drawn. The recommended version then needs about 21 new pieces for a case, and dialogue alone about 15. A piece is a new view, a new pose or expression, or a changed part of an approved picture.
 
-**Some pictures belong to neither count.** Each trace needs one close view, or 6 for a case. The four containers need 4 pictures of them open. The two returning environments each need a changed version.
+**We propose a limit of 28 new pieces for a case.** It is provisional until a finished script has been counted and a finished level shows how hard matching pictures is. A first paper count of one unpublished draft case left almost no reserve at 28, so that case may need about 30. These numbers count accepted pieces and rest on assumptions, so do not turn them into a budget.
+
+**Some pictures are outside that limit.** A case also needs 6 level scenes, because two of its 4 environments return in a changed version. It needs 6 close views of traces, 4 pictures of open containers and a reference sheet for each character. If Joff chooses clear drawings for the object descriptions, it needs 68 of those too. Rejected attempts are not counted either, so any approval for images or spending needs its own limit on attempts.
 
 Every cutscene can be paused and skipped, and it has subtitles. A skipped cutscene leaves a short summary in the case file, so the next level still makes sense.
 

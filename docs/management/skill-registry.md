@@ -2,7 +2,7 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Fourteen are proven in use, and the other 15 stay `DEFINED`.** On 27 Dec 2026, in Stage 3:
+**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Fifteen are proven in use, and the other 14 stay `DEFINED`.** On 27 Dec 2026, in Stage 3:
 
 - A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29. It then chose `bakas-project-management` without being told its name and used it to check Stage 3.
 - The `bakas-design-review` agent used `bakas-game-design-review`, which its brief named, and `bakas-gameplay-design`, which only its definition names, in a [design review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189).
@@ -11,7 +11,7 @@
 
 The first thread is the evidence that a new thread lists these skills.
 
-Nine more were proven the same day in Stage 4 planning. Each thread loaded the skill with the `skill` tool, and its draft shows the skill's own method:
+Ten more were proven the same day in Stage 4 planning. Each thread loaded the skill with the `skill` tool, and its draft shows the skill's own method:
 
 | Skill | What the draft shows |
 |---|---|
@@ -24,8 +24,9 @@ Nine more were proven the same day in Stage 4 planning. Each thread loaded the s
 | `bakas-accessibility` | Requirements that each have a way to check them, and known limits written for players |
 | `bakas-technical-architecture` | Three engines compared on the same needs, memory sums with labelled inputs, a worked example level, and tests that only a prototype can answer |
 | `bakas-audio-design` | Near and far sounds for each place and hour, one family of interaction sounds with priorities, a source and rights table, and a statement that nothing was heard |
+| `bakas-cutscene-design` | Seven formats compared on the same job and criteria, new pictures counted against a limit, and reuse planned before new art |
 
-Eight of the nine drafts are now on `main` after independent review, and their recommendations are still `PROPOSED`. The exception is the comparison of two art directions, which waits for Joff's answer on the license ([Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work)). For every row, the evidence shows that the skill was used, not that the draft is right.
+Nine of the ten drafts are now on `main` after independent review, and their recommendations are still `PROPOSED`. The exception is the comparison of two art directions, which waits for Joff's answer on the license ([Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work)). For every row, the evidence shows that the skill was used, not that the draft is right.
 
 Some agents also loaded skills that stay `DEFINED`, because the result does not show the skill's own method. No image was made with `bakas-asset-generation`, no scene brief or validation report came from `bakas-hidden-object-design`, and `bakas-character-continuity` had no character to compare.
 
@@ -55,7 +56,7 @@ The Steward owns `.agents/skills/` and wrote the first version of every skill. F
 | [`bakas-cultural-authenticity`](../../.agents/skills/bakas-cultural-authenticity/SKILL.md) | Cultural Authenticity Reviewer | `DEFINED` |
 | [`bakas-story-orchestration`](../../.agents/skills/bakas-story-orchestration/SKILL.md) | Story Orchestrator | `DEFINED` |
 | [`bakas-narrative-continuity`](../../.agents/skills/bakas-narrative-continuity/SKILL.md) | Story Orchestrator | `DEFINED` |
-| [`bakas-cutscene-design`](../../.agents/skills/bakas-cutscene-design/SKILL.md) | Cutscene Director | `DEFINED` |
+| [`bakas-cutscene-design`](../../.agents/skills/bakas-cutscene-design/SKILL.md) | Cutscene Director | `VALIDATED` ([evidence](https://ampcode.com/threads/T-6e7db122-aa1b-4b0e-9e60-47bb76ece7af)) |
 | [`bakas-gameplay-design`](../../.agents/skills/bakas-gameplay-design/SKILL.md) | Gameplay Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189)) |
 | [`bakas-level-design`](../../.agents/skills/bakas-level-design/SKILL.md) | Gameplay Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-8271-77f2-a93b-496abfdf4bc1)) |
 | [`bakas-hidden-object-design`](../../.agents/skills/bakas-hidden-object-design/SKILL.md) | Hidden-Object Scene Designer | `DEFINED` |

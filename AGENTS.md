@@ -87,6 +87,7 @@ Project skills live in `.agents/skills/<name>/SKILL.md`, and their names start w
 - `docs/design/gameplay/`: [hidden-object rules](docs/design/gameplay/hidden-object-rules.md) and [level progression](docs/design/gameplay/level-progression.md). Owner: Gameplay Designer.
 - `docs/research/`: [players and platforms](docs/research/players-and-platforms.md), [comparable games](docs/research/hidden-object-games.md), [period references](docs/research/period-references.md), [forest test references](docs/research/forest-test-references.md) and the [source registry](docs/research/source-registry.md). Owner: Research Lead.
 - `docs/research/folklore/`: [case traditions](docs/research/folklore/case-traditions.md), [sensitive themes](docs/research/folklore/sensitive-themes.md) and [forest test check](docs/research/folklore/forest-test-check.md). Owner: Folklore Researcher.
+- `docs/narrative/cutscenes/`: [format comparison](docs/narrative/cutscenes/format-comparison.md), `PROPOSED`. Owner: Cutscene Director, except for `shots/`.
 - `docs/ui/`: [interface direction](docs/ui/interface-direction.md), [object sizes](docs/ui/object-size.md) and [accessibility requirements](docs/ui/accessibility.md). Owner: UI/UX Designer.
 - `docs/art/`: [consistency strategy](docs/art/consistency-strategy.md). Owner: Art Director.
 - `docs/architecture/`: [engine comparison](docs/architecture/engine-comparison.md) and [architecture options](docs/architecture/architecture-options.md), both `PROPOSED`. Owner: Technical Architect.

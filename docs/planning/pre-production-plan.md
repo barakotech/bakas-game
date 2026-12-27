@@ -1,6 +1,6 @@
 # BAKAS Pre-production Plan
 
-**Owner:** Game Planning Lead. **Version:** 0.6, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.8, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Pre-production ends when Joff can decide, from evidence, whether to plan a first playable slice. This plan lists the choices he needs to make, the research behind them, and what is missing for the 25-topic proposal in section 25 of the master prompt.
 
@@ -52,7 +52,7 @@ The [Game Design Document](../design/game-design-document.md#case-length) shows 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
 | Art direction | Two or three distinct directions, shown with real images | None; an approved comparison must come first. Joff is OK with the forest image as a reference if the world and assets can stay consistent with it ([D-034](../management/decision-register.md#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)). Nobody has shown that yet | How each direction holds up in a searchable scene |
-| Cutscene format | Dialogue scenes only; a mix of stills, motion comics and dialogue; full animation | The mix, with a limit on new images | Measured cost and character drift |
+| Cutscene format | [Three options from seven formats](../narrative/cutscenes/format-comparison.md): illustrated dialogue alone; dialogue with one new view of each new place and extra full pictures for the opening and ending; the same with a new full picture at up to three discoveries | The second, with a provisional limit of 28 new pieces for a case. One unpublished draft case may need about 30. Dialogue alone is the strongest alternative | An image test. If new views of a person or place drift, choose dialogue alone. If they hold and a real script needs new pictures at discoveries, consider the third |
 
 ### Fifth: how it is built, heard and used
 
@@ -68,7 +68,7 @@ The [Game Design Document](../design/game-design-document.md#case-length) shows 
 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
-| Slice scope, budget and schedule | One level; two linked levels; a short complete case | One level with two cutscenes, described in [slice and MVP](#slice-and-mvp); no budget or schedule yet | Results of the early tests below, and the slice's cost |
+| Slice scope, budget and schedule | One level; two linked levels; a short complete case | One level with two cutscenes and two people on screen, one more than the smallest version needs, described in [slice and MVP](#slice-and-mvp); no budget or schedule yet | Results of the early tests below, and the slice's cost |
 | MVP scope | One complete case; several shorter cases | One complete case of 6 levels, with no length promised | Slice cost, timed play, and what players expect for the price |
 | Monetization and distribution | One purchase; free first case with paid cases; free with ads | None, but do not design energy limits or paid hints | [RB-01](../research/players-and-platforms.md#what-this-means-for-bakas) compares the options on thin evidence. A price test or a measured share of paying players would say more |
 
@@ -119,7 +119,7 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 4 | Hidden-object specification | Reviewed: [hidden-object rules](../design/gameplay/hidden-object-rules.md) | Smallest phone; paper test | Gameplay Designer |
 | 5 | Difficulty and hints | Reviewed: [hidden-object rules](../design/gameplay/hidden-object-rules.md#8-hints) and [level map](../design/gameplay/level-progression.md#level-map) | Paper test, then a software test of the 30-second recharge | Gameplay Designer |
 | 6 | Case and level progression | Reviewed: [level progression](../design/gameplay/level-progression.md) | One case mapped to the 6-level shape | Gameplay Designer, Story Orchestrator |
-| 7 | Cutscene options | Outline: comparison in [GDD](../design/game-design-document.md#cutscenes) | A written comparison of the formats first; then image costs and consistency from the RB-07 image test, if Joff permits it | Cutscene Director |
+| 7 | Cutscene options | Reviewed: [format comparison](../narrative/cutscenes/format-comparison.md). No image has been made | Joff's choice of art direction, then of format (Q-015). Image cost, repair rate and drift are unknown until he permits an image test. The RB-07 test, as written, [leaves out](../narrative/cutscenes/format-comparison.md#what-would-change-this) new poses, people placed in a scene and places the story has changed | Cutscene Director |
 | 8 | Worldbuilding | Open. The folklore evidence (RB-04) is reviewed | Two or three rule sets | Story Orchestrator |
 | 9 | Protagonist concepts | Open, four starting types | Two or three developed concepts | Story Orchestrator |
 | 10 | Narrative structure | Outline: requirements in [GDD](../design/game-design-document.md#story-requirements-from-gameplay). The first case proposals are in review and not published | A reviewed case outline and overall story options | Story Orchestrator |
@@ -139,8 +139,6 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 24 | Risks and dependencies | Outline in roadmap | Updates from each discipline | Project Manager |
 | 25 | Outstanding decisions | Listed above | Evidence for each choice | Project Manager, Canon and Documentation Steward |
 
-**One role outside Stage 4's starting list has no result on `main` yet: the Cutscene Director, for topic 7.** Section 24 names seven roles, and the master prompt allows more when they are needed. This role can compare the formats on paper now, and the Space starts it. The comparison must mark character drift, repair rates and the cost of matching pictures as unknown. Those results will be added after the RB-07 image test, if Joff permits it. His choice of format follows his choice of art direction. The [Agent Registry](../management/agent-registry.md#role-threads) says who has started.
-
 ## Slice and MVP
 
 The slice proves quality. The MVP proves that a whole case works. Neither is authorized.
@@ -153,19 +151,28 @@ The slice proves quality. The MVP proves that a whole case works. Neither is aut
 | Finds | 12 listed objects and 1 trace | 68 listed objects and 6 traces |
 | Extra pictures | 1 close view of the trace and 1 open container | 6 close views of traces and 4 open containers |
 | Cutscenes | 2: an opening and a follow-up | 7 |
+| [New cutscene art](../narrative/cutscenes/format-comparison.md#the-first-playable-level) | With the recommended format, about 9 pieces, with a limit of 10 | With the recommended format, about 21 pieces, with a provisional limit of 28 |
 | Systems | List, trace, one contained object, hint, zoom, simple case file, save, pause and skip, and the [first-launch settings](../ui/accessibility.md#before-the-first-scene) (the collect setting only if Joff agrees) | The same, plus silhouettes, case selection and replay |
 | Audio | Ambience for the scene, the [feedback sounds](../design/game-design-document.md#audio-needs), music for the cutscenes, and all text read aloud in each launch language | The same for all 4 environments and all 7 cutscenes |
-| Characters | One character shown in both cutscenes, from different angles and in different light | All of the case's characters, each with an approved reference sheet |
+| Characters | Two people, each with an approved reference sheet. One appears in both cutscenes, from different angles and in different light. The other joins them in one cutscene for a conversation, in two poses drawn from different angles | All of the case's characters, each with an approved reference sheet |
 | Left out | Silhouettes, puzzles, scoring, other cases | Scoring, alternate lists, additional cases |
 
 The object counts assume a phone as small as the iPhone SE and 9 mm tap areas.
 
 **The slice is the size of a middle level, not a first level.** It has 12 objects and a container, because a first level would leave containers untested. Its players will not have played earlier levels, so the slice must teach searching, hints and containers itself. The strongest alternative is a true first level with 10 objects and no container. It is easier to learn and could become level 1 of the MVP, but it proves less.
 
+**We propose two people in the slice, because one person cannot test a conversation.** Every cutscene option relies on people talking. The slice should show whether two people look right together, and whether players can follow who is speaking, before the team draws a whole case that way.
+
+**This adds work for Joff to weigh:** two poses, a second character design and reference sheet, their cultural, historical and consistency checks, and more dialogue to write and to record for the reader in each launch language. With the recommended format, new cutscene art rises from about 7 pieces to 9, and the proposed limit from 8 to 10. With dialogue alone, two people need about 7 pieces. With the combination they need 10, which leaves no reserve. None of this has a cost estimate yet.
+
+The strongest alternative is one person. It needs less art and has fewer chances to drift, but the first conversation would then appear in the MVP. A middle choice keeps two people and drops one opening picture. It needs about 8 pieces but tests the opening less. Show only one person if the chosen case gives no true reason for a second. The case outline decides who that person is and which cutscene they join.
+
 The slice covers each element listed in section 26 of the master prompt. Two checks show whether the art stays consistent:
 
-- **Character:** an independent reviewer compares every appearance of the character with one approved reference sheet.
+- **Character:** an independent reviewer compares every appearance of each person with that person's approved reference sheet. Where the two appear together, the reviewer also checks that their scale, light and style match.
 - **Environment:** the searchable place also appears in a cutscene from another angle, and the reviewer compares its layout, props and light.
+
+**The conversation needs its own check, which is not written yet.** We propose asking players who was speaking and what they learned from the talk. QA would write the test and its pass mark.
 
 The slice ends by unlocking a next-location card, so progression can be tested without building a second level.
 
@@ -175,7 +182,7 @@ The slice ends by unlocking a next-location card, so progression can be tested w
 
 **We propose a small, lit indoor place for the first playable level.** The benchmark scene is a wide, dark, rainy road with few natural objects and poor visibility for searching. The Gameplay Designer [compared a close view of the waiting shed with an indoor kitchen corner](../design/gameplay/level-progression.md#indoor-or-outdoor-for-the-first-level). The indoor place has more surfaces, better places for containers and enough objects for two visits. Its light needs care if one lamp lights it. This comparison used written layouts only, and players may find the outdoor scene more exciting.
 
-This does not reject *Huling Biyahe*. The case can open on the road in a cutscene and begin play indoors, if the story gives a true reason for that place. The shed can still appear in a later level. The slice should be indoors too, because the shed suits a level with 10 objects and no container.
+This does not reject *Huling Biyahe*. The case can open on the road in a cutscene and begin play indoors, if the story gives a true reason for that place. The shed can still appear in a later level. The slice should be indoors too, because the shed suits a level with 10 objects and no container. If the slice opens on the road, the road is a second place to design and check, although only one place is searchable. The recommended format must then fit it within its three opening pictures, and dialogue alone would need one more piece. Count the slice again once its script is chosen.
 
 **The region is OPEN, and the evidence points in different directions.** Period photos favor Central Visayas (RB-05). [Folklore](../research/folklore/case-traditions.md#is-it-a-sound-first-case) favors Mindoro or Bohol, depending on the creature. Each region also has its own recent violence, which a local reader must weigh first.
 

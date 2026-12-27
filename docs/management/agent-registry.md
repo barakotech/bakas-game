@@ -40,10 +40,12 @@ The full responsibilities are in §9 of the [master prompt](master-prompt.md). "
 
 The [Accessibility Specialist](https://ampcode.com/threads/T-01a2b5ee-9b13-73a7-8e7a-354ddb11eaa2) also has an active thread, on Opus at High as assigned. It is not one of the master prompt's role threads and owns no files here.
 
-Six agents without a thread of their own also own files:
+The [Cutscene Director](https://ampcode.com/threads/T-6e7db122-aa1b-4b0e-9e60-47bb76ece7af) is `ACTIVE` too, on Opus at High as assigned, without the BAKAS definition. It is not one of the master prompt's role threads either, and the Project Manager made its assignment. It owns `docs/narrative/cutscenes/` except `shots/`.
+
+Five agents without a thread of their own also own files:
 
 - Hidden-Object Scene Designer: `docs/design/scenes/`
-- Cutscene Director: `docs/narrative/cutscenes/` except `shots/`, which belongs to the Cinematic Direction Specialist
+- Cinematic Direction Specialist: `docs/narrative/cutscenes/shots/`
 - Character Design Specialist: `docs/art/characters/`, including creatures. Environment Design Specialist: `docs/art/environments/`
 - Performance Optimization Specialist: `docs/architecture/performance.md`; edits only the code the Software Engineer hands over
 

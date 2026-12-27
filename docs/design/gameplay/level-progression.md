@@ -1,6 +1,6 @@
 # Case and level progression
 
-**Owner:** Gameplay Designer. **Version:** 0.9, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.3 on 27 Dec 2026. Version 0.4 updated what the paper test can show. It passed independent review with minor fixes, which version 0.6 applies. Version 0.8 lit the kitchen example with a kerosene lamp and rewrote the comparison to match. It passed independent review with minor fixes, which version 0.9 applies. Joff has not approved it.
+**Owner:** Gameplay Designer. **Version:** 0.11, 27 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.3 on 27 Dec 2026. Version 0.4 updated what the paper test can show. It passed independent review with minor fixes, which version 0.6 applies. Version 0.8 lit the kitchen example with a kerosene lamp and rewrote the comparison to match. It passed independent review with minor fixes, which version 0.9 applies. Version 0.10 updated how the case length table counts cutscene art. It passed independent review with minor fixes, which version 0.11 applies. Joff has not approved it.
 
 **Recommendation (PROPOSED):** a case has 6 levels in 4 places, with two places returning changed. The first level should be a small, lit indoor place.
 
@@ -27,9 +27,11 @@ Both add 1.5 minutes a level for the arrival, trace and close view, and 60 to 90
 | Newcomers | 40 to 58 minutes | 51 to 73 minutes | 61 to 88 minutes | 103 to 148 minutes |
 | Places to draw, plus changed versions | 3 + 1 | 4 + 1 | 4 + 2 | 7 + 3 |
 | Listed objects and traces | 44 + 4 | 56 + 5 | 68 + 6 | 116 + 10 |
-| Cutscenes, and new illustrations at the GDD's limit of 4 each | 5, up to 20 | 6, up to 24 | 7, up to 28 | 11, up to 44 |
+| Cutscenes, and the proposed limit on new pieces of art for them | 5, up to 20 | 6, up to 24 | 7, up to 28 | 11, up to 44 |
 | Traces before the last level | 3, so the ending must use them all | 4, one to spare | 5, two to spare | 9 |
 | Main risk | Too short, and the mystery feels obvious | Two story jobs share one level | The middle repeats if places feel alike | Search fatigue, and about 1.6 times the art before anyone can finish a case |
+
+**A new piece of art** is a new view, a new pose or expression, or a changed part of an approved picture, made for a cutscene. The limit allows an average of 4 for each cutscene, so one may use more and another fewer. For six levels that gives 28, the GDD's proposed limit for a case, which is provisional. It is a ceiling, not the plan: the recommended [cutscene format](../../narrative/cutscenes/format-comparison.md) needs about 21. Level scenes and their changed versions, close views of traces and pictures of open containers are counted separately.
 
 **One level** takes about 4 to 5 minutes for experienced players and 9 to 13 for newcomers, on average and without its cutscene.
 

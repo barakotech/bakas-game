@@ -116,7 +116,7 @@ The heaviest moment is a scene handing over to a cutscene, while the trace's clo
 
 **Pictures wider than 4,096 pixels may need cutting into tiles.** Vulkan, one of Android's graphics systems, [guarantees only 4,096 pixels][vulkan] for one picture in its older versions, and 8,192 in version 1.4. A 3,840-pixel copy for phones fits either way. The tablet copy, and everything at 3× on a long phone, needs tiles unless every supported device accepts more.
 
-**One case fits Google's install limit, but will probably trigger the 200 MB warning.** The inputs are drafts or assumptions: 6 scenes at 4,320 × 2,430, which counts the two changed places, 28 cutscene pictures and 6 close views at 2,640 × 1,485, 68 object pictures at 1,024 × 1,024, and about 77 MB of sound. The sound is an hour of speech in each of two languages, plus about 20 MB for 10 minutes of music and 8 of ambience. Four small pictures of open containers are not counted.
+**One case fits Google's install limit, but will probably trigger the 200 MB warning.** The inputs are drafts or assumptions: 6 scenes at 4,320 × 2,430, which counts the two changed places, 28 newly drawn cutscene pieces and 6 close views, all counted as full pictures of 2,640 × 1,485, 68 object pictures at 1,024 × 1,024, and about 77 MB of sound. The sound is an hour of speech in each of two languages, plus about 20 MB for 10 minutes of music and 8 of ambience. Four small pictures of open containers are not counted. A cutscene piece can also be a pose or a changed part of a picture, which is usually smaller. As a high estimate, 30 full-size pieces, the number one early paper count suggests a case may need, all with transparency, would bring the last column to about 235, 445 and 707 MB. This assumes that transparency adds a third to the file size, except in GPU-compressed art. Both conclusions still hold at this high end. At the low end, the 21 pieces of the recommended cutscene option, stored with light loss, come to just under 200 MB before the engine is added, if they are counted without transparency or moving layers. In that case, the warning depends on the engine's size. Splitting pictures into moving layers adds more: seven split pictures, the most that any [proposed cutscene option](../narrative/cutscenes/format-comparison.md#what-counts) allows (the recommended one allows two), would bring the high estimate to about 308, 591 and 999 MB, still under Google's 1.5 GB limit for one asset pack. This assumes four extra full-size layers for each split picture, all with transparency and smaller copies.
 
 | How the art is stored | Art alone | Art with all smaller copies | Copies and sound |
 |---|---:|---:|---:|
@@ -124,7 +124,7 @@ The heaviest moment is a scene handing over to a cutscene, while the trace's clo
 | GPU-compressed, 8 bits a pixel | 268 MB | 357 MB | 434 MB |
 | Lossless, assumed 12 bits a pixel | 401 MB | 535 MB | 612 MB |
 
-The engine is not included. [Godot's importer][g-importer] saves the smaller copies in the file. Making them on the phone would avoid that, but may slow loading (T2). Extra motion layers would add more.
+The engine is not included. [Godot's importer][g-importer] saves the smaller copies in the file. Making them on the phone would avoid that, but may slow loading (T2). The table leaves out transparency and extra motion layers, which the paragraph above it covers.
 
 ## Platforms (Q-008)
 
