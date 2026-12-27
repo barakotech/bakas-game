@@ -83,7 +83,13 @@ Project skills live in `.agents/skills/<name>/SKILL.md`, and their names start w
 
 ## Where things are
 
-- `docs/planning/` and `docs/design/`: [vision](docs/planning/vision.md), [creative pillars](docs/planning/creative-pillars.md), [pre-production plan](docs/planning/pre-production-plan.md) and [game design document](docs/design/game-design-document.md). Owner: Game Planning Lead.
+- `docs/planning/` and `docs/design/`: [vision](docs/planning/vision.md), [creative pillars](docs/planning/creative-pillars.md), [pre-production plan](docs/planning/pre-production-plan.md) and [game design document](docs/design/game-design-document.md). Owner: Game Planning Lead, except for `gameplay/` and `scenes/` inside `docs/design/`.
+- `docs/design/gameplay/`: [hidden-object rules](docs/design/gameplay/hidden-object-rules.md) and [level progression](docs/design/gameplay/level-progression.md). Owner: Gameplay Designer.
+- `docs/research/`: [players and platforms](docs/research/players-and-platforms.md), [comparable games](docs/research/hidden-object-games.md), [period references](docs/research/period-references.md), [forest test references](docs/research/forest-test-references.md) and the [source registry](docs/research/source-registry.md). Owner: Research Lead.
+- `docs/research/folklore/`: [case traditions](docs/research/folklore/case-traditions.md), [sensitive themes](docs/research/folklore/sensitive-themes.md) and [forest test check](docs/research/folklore/forest-test-check.md). Owner: Folklore Researcher.
+- `docs/ui/`: [interface direction](docs/ui/interface-direction.md), [object sizes](docs/ui/object-size.md) and [accessibility requirements](docs/ui/accessibility.md). Owner: UI/UX Designer.
+- `docs/art/`: [consistency strategy](docs/art/consistency-strategy.md). Owner: Art Director.
+- `docs/playtesting/`: [QA and playtest plan](docs/playtesting/qa-and-playtest-plan.md). Owner: QA and Playtesting.
 - [`docs/management/roadmap.md`](docs/management/roadmap.md): milestones, dependencies, review gates and risks. Owner: Project Manager.
 - [`docs/management/delegation.md`](docs/management/delegation.md) and `.amp/plugins/bakas-agents/`: how to hand over work, and the 30 agent definitions. Owner: Project Manager.
 - `AGENTS.md`, `.agents/skills/` and the rest of `docs/management/`: registers, onboarding and project skills. Owner: Canon and Documentation Steward.
