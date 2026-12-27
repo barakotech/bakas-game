@@ -64,6 +64,7 @@ Not every case is supernatural, not every creature is evil and not every human i
 - Never invent a quotation, citation, source or test result. Say what you could not verify.
 - Record the tool and model that actually made each asset.
 - Study other hidden-object games for principles only. Never copy their stories, characters, assets or interface.
+- Use paid web search and page reading when the work is important (D-036). Check the evidence already collected first and do not repeat a search, but never skip a source check that a claim needs.
 - Choose quality over speed when they conflict.
 
 ## Working together

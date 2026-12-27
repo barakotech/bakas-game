@@ -23,7 +23,7 @@ Seven more were proven the same day in Stage 4 planning. Each thread loaded the 
 | `bakas-game-testing` | Expected results written before any test, awkward and recovery cases, and human tests kept apart from agent checks |
 | `bakas-accessibility` | Requirements that each have a way to check them, and known limits written for players |
 
-Most of these drafts have not passed review. The evidence shows that the skill was used, not that the draft is right.
+The [interface direction](../ui/interface-direction.md), [accessibility requirements](../ui/accessibility.md) and [folklore research](../research/folklore/case-traditions.md) are now on `main` after independent review. Their recommendations are still `PROPOSED`, and the other drafts are not on `main` yet. For every row, the evidence shows that the skill was used, not that the draft is right.
 
 Some agents also loaded skills that stay `DEFINED`, because the result does not show the skill's own method. No image was made with `bakas-asset-generation`, no scene brief or validation report came from `bakas-hidden-object-design`, and `bakas-character-continuity` had no character to compare.
 

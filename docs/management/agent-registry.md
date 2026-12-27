@@ -84,7 +84,7 @@ A new thread can find the agents. On 27 Dec 2026, [one](https://ampcode.com/thre
 | `bakas-art-director` | [Consistency strategy, art options and asset pipeline](https://ampcode.com/threads/T-01a2b5ee-b1d3-7780-9873-c7639c01e09b), in writing only | Astra, Medium, as assigned |
 | `bakas-code-reviewer` | [Review of the agent launcher's code](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79) | Opus, High, as assigned |
 
-**`VALIDATED` describes the agent, not its work.** An agent has completed a task when it hands over everything the brief asked for, even if a reviewer then asks for changes. From the six Stage 4 rows, the [consistency strategy](../art/consistency-strategy.md) and the [object size study](../ui/object-size.md) are on `main`. The other drafts are not.
+**`VALIDATED` describes the agent, not its work.** An agent has completed a task when it hands over everything the brief asked for, even if a reviewer then asks for changes. From the six Stage 4 rows, the [consistency strategy](../art/consistency-strategy.md), [object size study](../ui/object-size.md), [interface direction](../ui/interface-direction.md) and [accessibility requirements](../ui/accessibility.md) passed independent review and are on `main`. So are [Sensitive Themes](../research/folklore/sensitive-themes.md), which both its reviewers passed, and [Case Traditions](../research/folklore/case-traditions.md), whose last required wording the Project Manager checked. Their recommendations are still `PROPOSED`. The other drafts are not on `main` yet.
 
 What the runs show about the limits:
 

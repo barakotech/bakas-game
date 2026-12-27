@@ -76,7 +76,7 @@ Stage 1 checked Amp on 27 Dec 2026, and later stages confirmed a few more items.
 
 **The repository is public (D-033).** Anyone can read a file or commit message once it is pushed. Leave out private attachment links, personal details, credentials and tester names, and link the thread that holds a private image instead.
 
-Hand finished work over promptly, because an unpinned thread's Orb is deleted after 7 idle days, according to Amp's documentation. Orbs, Painter, web search and page reading bill to Amp even though Joff's own accounts pay for the models (D-021).
+Hand finished work over promptly, because an unpinned thread's Orb is deleted after 7 idle days, according to Amp's documentation. Orbs, Painter, web search and page reading bill to Amp even though Joff's own accounts pay for the models (D-021). He is OK with paid web lookups when they are important ([D-036](decision-register.md#d-036-keep-paid-web-lookups-for-important-work)), so check the evidence already collected first.
 
 ## Who to contact
 

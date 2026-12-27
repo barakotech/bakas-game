@@ -4,7 +4,7 @@
 
 This register is the authority on what is approved. A statement with no `APPROVED` entry here is not project canon, even when it appears in a document on `main`. If Joff has approved something that is missing here, send his words, the date and a link to the Steward.
 
-Joff has given the core direction and working instructions in his master prompt, and he has made eight choices about how the team works. The latest sets a standing priority: [art and asset design come first](#d-035-put-art-and-asset-design-first). **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md). He is OK with one forest image on a condition that nobody has met yet ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)).
+Joff has given the core direction and working instructions in his master prompt, and he has made nine choices about how the team works. One sets a standing priority: [art and asset design come first](#d-035-put-art-and-asset-design-first). **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md). He is OK with one forest image on a condition that nobody has met yet ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)).
 
 ## Sources
 
@@ -87,7 +87,7 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Rationale:** he does not want models to use his Amp credit.
 - **Alternatives considered:** none recorded.
 - **Discipline:** project management. **Affects:** [Onboarding](onboarding.md). **Related:** D-014, D-020.
-- **Limit found in Stage 1:** Orbs, the Painter image tool, web search and page reading still bill to Amp.
+- **Limit found in Stage 1:** Orbs, the Painter image tool, web search and page reading still bill to Amp. Joff later said that web lookups may continue when they are important ([D-036](#d-036-keep-paid-web-lookups-for-important-work)).
 
 ### D-022: Save work straight to `main`
 
@@ -136,6 +136,18 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Discipline:** project management, art. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md), [Roadmap](roadmap.md). **Related:** D-007, D-008, D-010, D-032, D-034.
 - **Limits:** this sets a priority. It does not approve a style or image, or authorize making or publishing assets, spending or production. It does not answer [Q-002](open-questions.md#for-joff-before-specific-work-starts), [Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images), [Q-014](open-questions.md#for-joff-after-stage-4-research) or [Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work), and [D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds) stays `PROPOSED`. Reviews and cultural checks still apply. Joff did not say that art outranks the search when the two conflict, and finding hidden objects is still the primary mechanic (D-003).
 
+### D-036: Keep paid web lookups for important work
+
+- **Status:** `APPROVED` by Joff, 27 Dec 2026, 06:43, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
+- **His words:** "No it's ok if it's important"
+- **What he was answering:** the Space had asked, "Should I have the team pause paid web lookups and keep working from sources already collected?" It then asked again, "Should I have the team use only the sources already collected for now?" The Space later edited both posts and removed the questions, so they no longer show in the thread.
+- **What it means:** the team may keep using paid web search and page reading when the work is important.
+- **How the team applies it:** check the evidence already collected first, and do not repeat a search. Look something up when a gap matters to the work or when a source or a sensitive folklore claim needs an independent check. This is the Space's reading, not Joff's words.
+- **Rationale:** he gave none beyond "if it's important".
+- **Alternatives considered:** pause paid lookups and use only the sources already collected.
+- **Discipline:** project management, research. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md). **Related:** D-021.
+- **Limits:** he did not define "important". This covers web search and page reading only. It does not authorize images or other spending, and it does not answer [Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images).
+
 ## Proposed: not approved
 
 Do not build on these as if they were settled. For each one, the status is `PROPOSED`, the date is 27 Dec 2026, and Joff is the approver but has not approved it. D-024 to D-030 come from the master prompt, and D-031 comes from the Project Manager. D-034, below the table, records a condition Joff set.
@@ -160,7 +172,7 @@ Do not build on these as if they were settled. For each one, the status is `PROP
 - **Condition:** the team must demonstrate that the world and the assets stay consistent with this image. Joff did not say how. The Space's reading is a side-by-side test of the same place and props across camera angles, lighting and cutscenes, with hidden objects still easy to see.
 - **Known defect:** the [visual review](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5) returned `REVISE`, because two footprints in the middle of the trail show six toe marks, while the other readable ones show five. New work should correct this and not copy it.
 - **Rationale:** he gave none.
-- **Alternatives:** the Art Director is comparing two written directions, painted light, and ink with flat tone. That draft is still in review.
+- **Alternatives:** the Art Director is comparing two written directions, painted light, and ink with flat tone. That draft is not on `main` yet.
 - **Discipline:** art. **Affects:** the [consistency strategy](../art/consistency-strategy.md); later art documents. **Related:** D-007, D-023, D-030.
 - **Limits:** this does not approve the image for production, choose the art style ([Q-014](open-questions.md#for-joff-after-stage-4-research)) or authorize image generation ([Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images)). It makes nothing in the picture story canon, including the forest, the footprints and their glow.
 

@@ -66,7 +66,7 @@ The groups follow the order proposed in the [Roadmap](roadmap.md#decisions-neede
 | Q-014 | What is the art style? | None chosen. Joff is OK with the forest image if the world and assets can be kept consistent with it ([D-034](decision-register.md#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)). That is a condition to prove, not a choice of style. **Provisional evidence (RB-03):** whatever the style, the [object size study](../ui/object-size.md) proposes a trial shape size and a contrast check for objects players must find. | Art Bible and every visual asset |
 | Q-015 | How are cutscenes presented? | A mix of stills, motion comics and dialogue, with a limit on new images (D-026) | Art volume, engine |
 | | **Fifth: how it is built, heard and used** | | |
-| Q-016 | What is the interface direction? | None. It follows the art direction. | UI Design System |
+| Q-016 | What is the interface direction? | A mix, in the reviewed [interface direction](../ui/interface-direction.md): plain controls during the search, and a distinctive mark that carries from the trace reveal into the case file. Joff need not choose until there is an art direction. | UI Design System |
 | Q-017 | What is the audio direction, and where will music, sound and voices come from? | None. Stage 1 found no built-in music or sound generator. | Audio Bible, budget |
 | Q-018 | Which engine and architecture should we use? | None. The master prompt warns against choosing early (§9.10). | All engineering |
 | | **Sixth: how much to make, and how to release it** | | |
