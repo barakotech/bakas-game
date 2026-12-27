@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.3, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.4, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -73,8 +73,8 @@ The proposal is to keep the Filipino name when it is the natural one. The player
 | Time limit | None | Optional timed replay after launch |
 | Wrong tap | Small, quiet feedback and no penalty | Short pause after many rapid taps; score loss |
 | Hint supply | Unlimited, with a recharge of about 30 seconds. One is ready when the level starts and one when the game asks for the trace | Recharge of 45 seconds; fixed number per level; hints earned by finding objects |
-| Hint effect | Two steps for one recharge: the first highlights an area, and the second shows the object after a pause of about 5 seconds | No pause; a separate recharge for the second step; one step that shows the object at once |
-| Hint speed setting | Standard, or No wait, which removes the recharge and the pause | More speeds between the two |
+| Hint effect | Two steps for one recharge: the first highlights an area, and the second can show the object after a pause of about 5 seconds, when the player asks for it | No pause; a separate recharge for the second step; one step that shows the object at once |
+| Hint speed setting | Standard (the default), or No wait, which removes the recharge and the pause | More speeds between the two |
 | Stuck player | The game offers help after a long time with no find, but only when a hint or an unused second step is ready | Wait for the player to ask |
 | Score | None in the MVP | Optional stars or a completion record |
 | Replay | Completed levels can be replayed | Replays with a different object list |
@@ -85,16 +85,16 @@ Unlimited hints mean nobody gets stuck, so a level can require every listed obje
 
 Every rule and number here is **PROPOSED**.
 
-1. **Choosing the object.** If the player has a list entry's description open, the hint is for that entry. Otherwise the game picks the first unfound entry on the list.
+1. **Choosing the object.** If the player has a list entry's description open, the hint is for that entry. Otherwise the game picks the first unfound entry on the list. That object must then be found before the player can ask about another, so level 1 should teach players to open the entry they want first.
 2. **Step one** highlights an area around the object and starts the recharge.
 3. **Step two** becomes available after about 5 seconds and marks the object itself. It never needs its own recharge.
 4. **One hint at a time.** The highlight and mark stay until that object is found. The recharge keeps running, but a new hint can start only after that find. Unused hints never add up.
 5. **Closed containers.** Step one highlights the area around the container. Step two marks the container, then marks the object once the player opens it.
 6. **The trace.** When the list is complete, a hint is ready at once, whatever the recharge shows.
 7. **Pausing and leaving.** The recharge runs only while the level is being played. The game saves the time left and any hint in use, so leaving and returning does not skip the wait.
-8. **Hint speed.** The player can switch between Standard and No wait at any time, with no penalty. The change applies immediately.
+8. **Hint speed.** The player can switch between Standard and No wait at any time, with no penalty. Standard is the default. The change applies immediately. After a switch back to Standard, a hint is ready, and the recharge and pause apply from the next step one.
 
-**The pause gives the highlight a purpose.** Without it, a player loses nothing by pressing twice and never looking. The recharge is already running, so the pause does not delay the next hint.
+**The pause gives the highlight a purpose.** Without it, a player loses nothing by pressing twice and never looking. The recharge is already running, so the pause does not delay the next hint. The one exception is the last listed object: the trace hint needs no recharge, so the pause before finding that object does delay it.
 
 **We start at 30 seconds because 45 leaves too little time to play.** A level should take 6 to 9 minutes, and at 45 seconds the waiting alone can pass 9 in level 4. This table shows the total recharge time for a player who finds everything with hints. The first hint and the trace hint are free of waiting, so a level with 10 listed objects has 9 recharges.
 
@@ -108,7 +108,7 @@ The pause adds about 10 seconds to each total, because no recharge follows the l
 
 One review of *Enigmatis: The Ghosts of Maple Creek* reports [30 seconds on normal and 60 on expert](https://cogconnected.com/review/enigmatis-the-ghosts-of-maple-creek-review). That shows 30 seconds has been used in this genre, not that it is right for BAKAS.
 
-**No wait is for players who depend on hints**, including some players with low vision. Microsoft's [difficulty guideline](https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/108) advises letting players adjust individual mechanics. The cost is that anyone can use it to clear a level quickly. We accept that because there is no score to protect.
+**No wait is for players who depend on hints**, including some players with low vision. Microsoft's [difficulty guideline](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-108-difficulty-options) advises letting players adjust individual mechanics. The cost is that searching, the core of the game, can disappear for anyone who turns it on. We propose accepting that because the player chooses it. If a score is added, this needs another look.
 
 ## Difficulty across a case
 
@@ -206,6 +206,6 @@ The Audio and Sound Designer owns the direction. The design needs ambience for e
 5. Do players remember the case after a break of several days?
 6. Do players search the highlighted area before using step two? Compare no pause with 5 seconds. If most players still go straight to step two, remove step one and show the object at once.
 7. Does a 30-second or 45-second recharge feel fair to people who rely on hints? Record how long they sit idle, especially with one listed object left.
-8. Can players with low vision or slower movement finish a level comfortably with the hint speed setting?
+8. Can players with low vision or slower movement finish a level comfortably with the hint speed setting? Also record how many players who do not need No wait turn it on.
 
 A paper test with a stopwatch could give an early answer to question 6. Questions 7 and 8 need timed play in software, which needs Joff's permission ([Q-004](../management/open-questions.md)). No test is scheduled.
