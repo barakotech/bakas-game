@@ -35,7 +35,7 @@ The full responsibilities are in §9 of the [master prompt](master-prompt.md). "
 | Software Engineer | Opus, High | `PLANNED` | `docs/architecture/feasibility/`; all code and tests, inside an approved scope |
 | [Art Director](https://ampcode.com/threads/T-01a2b5ee-b1d3-7780-9873-c7639c01e09b) and Asset Creator | Astra, Medium | Art Director: `ACTIVE`, runs as assigned; temporary, for written planning without images ([Q-002](open-questions.md#for-joff-before-specific-work-starts)). Asset Creator: `PLANNED` | Art Director: `docs/art/` except `characters/`, `environments/` and `asset-registry.md`. Asset Creator: `docs/art/asset-registry.md`; `assets/` inside an approved scope |
 | [UI/UX Designer](https://ampcode.com/threads/T-01a2b5ee-8f05-724f-b2f7-c6fa87f410d5) | Astra, Medium | `ACTIVE`, runs as assigned | `docs/ui/` |
-| Audio and Sound Designer | Astra, Medium | `PLANNED` | `docs/audio/` |
+| [Audio and Sound Designer](https://ampcode.com/threads/T-c21905c4-56da-4a5f-8b70-bff147036008) | Astra, Medium | `ACTIVE`, runs as assigned, without the BAKAS definition | `docs/audio/` |
 | [QA and Playtesting](https://ampcode.com/threads/T-a3cf1051-68f5-44ca-acef-2ef1ec75e16a) | Opus, Medium | `ACTIVE`, runs as assigned, without the BAKAS definition | `docs/playtesting/`; edits only the test files the Software Engineer hands over |
 
 The [Accessibility Specialist](https://ampcode.com/threads/T-01a2b5ee-9b13-73a7-8e7a-354ddb11eaa2) also has an active thread, on Opus at High as assigned. It is not one of the master prompt's role threads and owns no files here.

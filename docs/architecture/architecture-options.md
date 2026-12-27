@@ -180,7 +180,7 @@ Build these in from the first slice, because each is costly to add later:
 - Test every screen with the longest Filipino name at 200% size.
 - Every control has a spoken name, role and state. The scene picture is one element with a short description, so it does not reveal where objects are.
 - The game reads the phone's text size and reduced motion when it can, and always offers its own settings.
-- Speech looks for a recorded line first, then the phone's voice for that language, then shows a clear notice that none is available. **How recorded speech and VoiceOver work together needs a phone test (T1).**
+- Speech looks for a recorded line first, then the phone's voice for that language, then shows a clear notice that this text cannot be read aloud, and plays a recording of that notice. **How recorded speech and VoiceOver work together needs a phone test (T1).**
 
 ## Checking scenes by program
 

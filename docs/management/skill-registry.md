@@ -2,7 +2,7 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Twelve are proven in use, and the other 17 stay `DEFINED`.** On 27 Dec 2026, in Stage 3:
+**All 29 skills that the master prompt requires (§11) are written, and a new thread sees all of them. Fourteen are proven in use, and the other 15 stay `DEFINED`.** On 27 Dec 2026, in Stage 3:
 
 - A [new thread](https://ampcode.com/threads/T-59330c0c-a114-4576-a394-783c2405f34c) listed all 29. It then chose `bakas-project-management` without being told its name and used it to check Stage 3.
 - The `bakas-design-review` agent used `bakas-game-design-review`, which its brief named, and `bakas-gameplay-design`, which only its definition names, in a [design review](https://ampcode.com/threads/T-01a2b5c5-729c-7256-a4ab-2cc514e95189).
@@ -11,7 +11,7 @@
 
 The first thread is the evidence that a new thread lists these skills.
 
-Seven more were proven the same day in Stage 4 planning. Each thread loaded the skill with the `skill` tool, and its draft shows the skill's own method:
+Nine more were proven the same day in Stage 4 planning. Each thread loaded the skill with the `skill` tool, and its draft shows the skill's own method:
 
 | Skill | What the draft shows |
 |---|---|
@@ -22,8 +22,10 @@ Seven more were proven the same day in Stage 4 planning. Each thread loaded the 
 | `bakas-ui-ux-design` | Flows from first launch to resume, layouts for the smallest and largest screens, and states with feedback |
 | `bakas-game-testing` | Expected results written before any test, awkward and recovery cases, and human tests kept apart from agent checks |
 | `bakas-accessibility` | Requirements that each have a way to check them, and known limits written for players |
+| `bakas-technical-architecture` | Three engines compared on the same needs, memory sums with labelled inputs, a worked example level, and tests that only a prototype can answer |
+| `bakas-audio-design` | Near and far sounds for each place and hour, one family of interaction sounds with priorities, a source and rights table, and a statement that nothing was heard |
 
-Six of the seven drafts are now on `main` after independent review, and their recommendations are still `PROPOSED`. The exception is the comparison of two art directions, which waits for Joff's answer on the license ([Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work)). For every row, the evidence shows that the skill was used, not that the draft is right.
+Eight of the nine drafts are now on `main` after independent review, and their recommendations are still `PROPOSED`. The exception is the comparison of two art directions, which waits for Joff's answer on the license ([Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work)). For every row, the evidence shows that the skill was used, not that the draft is right.
 
 Some agents also loaded skills that stay `DEFINED`, because the result does not show the skill's own method. No image was made with `bakas-asset-generation`, no scene brief or validation report came from `bakas-hidden-object-design`, and `bakas-character-continuity` had no character to compare.
 
@@ -67,8 +69,8 @@ The Steward owns `.agents/skills/` and wrote the first version of every skill. F
 | [`bakas-environment-design`](../../.agents/skills/bakas-environment-design/SKILL.md) | Environment Design Specialist | `DEFINED` |
 | [`bakas-visual-consistency-review`](../../.agents/skills/bakas-visual-consistency-review/SKILL.md) | Visual Consistency Reviewer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5d5-c300-768d-8fa6-67fa2b6e9ca5)) |
 | [`bakas-ui-ux-design`](../../.agents/skills/bakas-ui-ux-design/SKILL.md) | UI/UX Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5ee-8f05-724f-b2f7-c6fa87f410d5)) |
-| [`bakas-audio-design`](../../.agents/skills/bakas-audio-design/SKILL.md) | Audio and Sound Designer | `DEFINED` |
-| [`bakas-technical-architecture`](../../.agents/skills/bakas-technical-architecture/SKILL.md) | Technical Architect | `DEFINED` |
+| [`bakas-audio-design`](../../.agents/skills/bakas-audio-design/SKILL.md) | Audio and Sound Designer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-c21905c4-56da-4a5f-8b70-bff147036008)) |
+| [`bakas-technical-architecture`](../../.agents/skills/bakas-technical-architecture/SKILL.md) | Technical Architect | `VALIDATED` ([evidence](https://ampcode.com/threads/T-46f8c225-58b7-45bb-baf8-6d90bb6437ff)) |
 | [`bakas-engineering`](../../.agents/skills/bakas-engineering/SKILL.md) | Software Engineer | `DEFINED` |
 | [`bakas-code-review`](../../.agents/skills/bakas-code-review/SKILL.md) | Code Reviewer | `VALIDATED` ([evidence](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79)) |
 | [`bakas-game-testing`](../../.agents/skills/bakas-game-testing/SKILL.md) | QA and Playtesting | `VALIDATED` ([evidence](https://ampcode.com/threads/T-a3cf1051-68f5-44ca-acef-2ef1ec75e16a)) |

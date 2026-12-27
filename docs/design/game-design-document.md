@@ -1,6 +1,6 @@
 # BAKAS Game Design Document
 
-**Owner:** Game Planning Lead. **Version:** 0.8, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.9, 27 Dec 2026. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
 This is the first design for how BAKAS plays. The hidden-object core, level progression, cutscenes between levels and episodic cases are **CONFIRMED**. **Every specific rule and number below is PROPOSED** unless a line says otherwise.
 
@@ -212,7 +212,14 @@ Hidden-object games depend on sight. Zoom, strong hints and reading aloud should
 
 ## Audio needs
 
-The Audio and Sound Designer owns the direction. The design needs ambience for each environment, distinct sounds for a correct find, a wrong tap and a trace, and music that leaves room to concentrate. Voice acting is **OPEN**.
+The Audio and Sound Designer owns the direction. The design needs ambience for each environment, music for the cutscenes, a voice that reads all text aloud, and distinct sounds for a correct find, a wrong tap, a hint, a trace, an opened container and a finished level.
+
+The reviewed [audio research](../audio/audio-research.md) recommends the following, all **PROPOSED**:
+
+- During the search, the player hears the place and no music. Original music plays only in the cutscenes. The strongest alternative adds short pieces of that music to the search.
+- Characters are not acted. A recorded reader speaks all game text, including Filipino.
+
+**The audio direction is OPEN** until Joff chooses one ([Q-017](../management/open-questions.md#for-joff-after-stage-4-research)). Nothing has been recorded or listened to. Rights for each sound, Filipino reading on iPhone and what makes the music recognizably BAKAS are also **OPEN**.
 
 ## States the design must handle
 

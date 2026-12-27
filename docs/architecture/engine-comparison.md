@@ -74,6 +74,8 @@ Our rules use millimeters, but phones report screen density unreliably. Unity's 
 
 **Filipino speech is missing on iPhone whichever engine we choose.** Apple does not list Filipino for VoiceOver, as the [accessibility page](../ui/accessibility.md#filipino-speech-on-iphone-is-a-gap) explains. Recorded speech is the one route that does not depend on the engine. At 64 kbps it takes about 0.5 MB a minute, so an hour in each of two languages adds about 58 MB. RB-09 should price the recording. We did not research a Filipino voice that could ship inside the game.
 
+Apple lets an app [keep VoiceOver silent on a touch area][a-touch] that makes its own sound. This takes two settings: one passes touches straight to the app, and the other keeps VoiceOver quiet. In their source code, Godot 4.8 has only the first ([its touch setting][g-touch], [what that sets on iPhone][g-trait]). Flutter 3.50 has neither ([its iPhone settings][f-trait], [open request for the first][f-touch]). Unity 6.7 [documents the first][u-touch]; we found no sign of the second. Using both would need native code, which we have not tested. Apple shows this for piano keys. Touches go straight to the app, so it may not suit ordinary buttons.
+
 ## License, price and support
 
 Public sources only, read on 27 Dec 2026. Store and license terms change, so check them again before deciding.
@@ -139,7 +141,7 @@ Each needs real phones and Joff's permission, as a separate request under [Q-018
 
 | Test | Question | Passes when | If it fails |
 |---|---|---|---|
-| **T1. Screen reader** (first) | With the screen covered, can someone start the game, change a setting, and hear the full list, one description, both hint steps, the trace request, a line of dialogue and the case file? Test Filipino and English, including recorded Filipino on iPhone | Every step works on both phones, first with VoiceOver or TalkBack on, then with only the game reading aloud | Repeat T1 in Flutter. If that passes, recommend Flutter to Joff. If both fail, test Unity once its license is clear. If only iPhone fails, Joff could also choose to delay iPhone. A failure with only the game reading aloud counts against the engine only if the engine's speech feature caused it |
+| **T1. Screen reader** (first) | With the screen covered, can someone start the game, change a setting, and hear the full list, one description, both hint steps, the trace request, a line of dialogue and the case file? Test Filipino and English, including recorded Filipino on iPhone. With VoiceOver on, record which voice reads each Filipino label and whether a recorded clip overlaps it. In Godot on iPhone, also check that no control VoiceOver can reach, including the scene picture, passes touches straight to the app. The [mouse filter "Pass"][g-pass] turns that on. If one does, change our setting, not the engine. Repeat every step offline, then again with the phone on silent | Every step works on both phones, first with VoiceOver or TalkBack on, then with only the game reading aloud. It also works offline. On silent, speech still plays once a screen reader or the game's reading aloud is on (PROPOSED) | Repeat T1 in Flutter. If that passes, recommend Flutter to Joff. If both fail, test Unity once its license is clear. If only iPhone fails, Joff could also choose to delay iPhone. A failure with only the game reading aloud counts against the engine only if the engine's speech feature caused it. If the only failure is a clip and VoiceOver talking over each other, do not change engine for that, because Godot and Flutter share this gap. Try native code, or let only one of them speak. If speech is missing only on silent, check the app's sound settings first |
 | **T2. Scene** | Does a full-size scene open quickly and move smoothly? | It opens in under 2 seconds on the A07, zooms without visible stutter, and shows no blur or banding (QT-44) | Try GPU compression and tiles, then another renderer |
 | **T3. Taps** | Is a 9 mm area really 9 mm? | Its measured sides are within 1 mm on each phone, at 1× and full zoom | Extend the list of measured phones |
 | **T4. Cutscene** | Is one motion comic shot with one mist or light effect practical to describe in data? Make the same shot in Godot's editor and compare. Also time the effect written only in code, as Flutter would need | Its timing can be changed without code, the still version works, and it takes no more than twice as long as in the editor | Make cutscenes in the engine's editor. That weakens Flutter, so compare Godot and Unity again |
@@ -197,6 +199,9 @@ All opened on 27 Dec 2026. The makers' own pages are strong evidence for what th
 [g-ios]: https://github.com/godotengine/godot/pull/119750
 [g-voiceover]: https://github.com/godotengine/godot/issues/126385
 [g-rule]: https://github.com/AccessKit/accesskit/blob/accesskit_ios-v0.1.0/platforms/ios/src/filters.rs
+[g-touch]: https://github.com/godotengine/godot/blob/4.8-stable/drivers/accesskit/accessibility_server_accesskit.cpp#L1632-L1638
+[g-pass]: https://github.com/godotengine/godot/blob/4.8-stable/scene/gui/control.cpp#L4728
+[g-trait]: https://github.com/AccessKit/accesskit/blob/accesskit_ios-v0.2.1/adapters/ios/src/node.rs#L160-L162
 [g-crash]: https://github.com/godotengine/godot/issues/126617
 [g-tts]: https://docs.godotengine.org/en/stable/classes/class_displayserver.html#class-displayserver-method-tts-speak
 [g-importer]: https://github.com/godotengine/godot/blob/4.8-stable/editor/import/resource_importer_texture.cpp#L309-L352
@@ -210,6 +215,8 @@ All opened on 27 Dec 2026. The makers' own pages are strong evidence for what th
 [g-storekit]: https://github.com/godot-sdk-integrations/godot-storekit2
 [f-new]: https://flutter.dev/blog/whats-new-in-flutter-3-50
 [f-adreno]: https://github.com/flutter/flutter/issues/161283
+[f-trait]: https://github.com/flutter/flutter/blob/3.50.0/engine/src/flutter/shell/platform/darwin/ios/framework/Source/SemanticsObject.mm#L890-L928
+[f-touch]: https://github.com/flutter/flutter/issues/76149
 [f-vo]: https://github.com/flutter/flutter/issues/198855
 [f-tts]: https://pub.dev/packages/flutter_tts
 [f-license]: https://github.com/flutter/flutter/blob/3.50.4/LICENSE
@@ -226,6 +233,7 @@ All opened on 27 Dec 2026. The makers' own pages are strong evidence for what th
 [u-tos]: https://unity.com/legal/terms-of-service
 [u-req]: https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements
 [u-a11y]: https://docs.unity.com/en-us/engine/6000.7/manual/accessibility/module-intro
+[u-touch]: https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/accessibility/accessibilitynode/allowsdirectinteraction
 [u-settings]: https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/accessibility/accessibilitysettings
 [u-dpi]: https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/screen/dpi
 [u-timeline]: https://docs.unity3d.com/Packages/com.unity.timeline@1.8/manual/index.html
@@ -235,5 +243,6 @@ All opened on 27 Dec 2026. The makers' own pages are strong evidence for what th
 [p-memory]: https://support.google.com/googleplay/android-developer/answer/18852573?hl=en
 [p-fee]: https://support.google.com/googleplay/android-developer/answer/6112435?hl=en
 [a-sdk]: https://developer.apple.com/support/upcoming-requirements/
+[a-touch]: https://developer.apple.com/videos/play/wwdc2023/10036
 [a-fee]: https://developer.apple.com/programs/whats-included/
 [vulkan]: https://github.com/KhronosGroup/Vulkan-Docs/blob/main/chapters/limits.adoc

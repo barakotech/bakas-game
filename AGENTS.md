@@ -90,6 +90,7 @@ Project skills live in `.agents/skills/<name>/SKILL.md`, and their names start w
 - `docs/ui/`: [interface direction](docs/ui/interface-direction.md), [object sizes](docs/ui/object-size.md) and [accessibility requirements](docs/ui/accessibility.md). Owner: UI/UX Designer.
 - `docs/art/`: [consistency strategy](docs/art/consistency-strategy.md). Owner: Art Director.
 - `docs/architecture/`: [engine comparison](docs/architecture/engine-comparison.md) and [architecture options](docs/architecture/architecture-options.md), both `PROPOSED`. Owner: Technical Architect.
+- `docs/audio/`: [audio research](docs/audio/audio-research.md), `PROPOSED`. Owner: Audio and Sound Designer.
 - `docs/playtesting/`: [QA and playtest plan](docs/playtesting/qa-and-playtest-plan.md). Owner: QA and Playtesting.
 - [`docs/management/roadmap.md`](docs/management/roadmap.md): milestones, dependencies, review gates and risks. Owner: Project Manager.
 - [`docs/management/delegation.md`](docs/management/delegation.md) and `.amp/plugins/bakas-agents/`: how to hand over work, and the 30 agent definitions. Owner: Project Manager.

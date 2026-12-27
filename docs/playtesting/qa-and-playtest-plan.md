@@ -1,6 +1,6 @@
 # QA and playtesting plan
 
-**Owner:** QA and Playtesting. **Version:** 0.7, 27 Dec 2026. **Phase:** pre-production. **Status:** version 0.4 passed independent review. In version 0.5, the local reader section passed with minor fixes and the QA review asked for text edits. Version 0.6 makes them, and reviewers have checked the changes. Version 0.7 adds tests for the proposed rule on game updates (QT-24 to QT-27). They passed independent review after fixes, which are included. Everything here is still `PROPOSED`.
+**Owner:** QA and Playtesting. **Version:** 0.8, 27 Dec 2026. **Phase:** pre-production. **Status:** version 0.4 passed independent review. In version 0.5, the local reader section passed with minor fixes and the QA review asked for text edits. Version 0.6 makes them, and reviewers have checked the changes. Version 0.7 adds tests for the proposed rule on game updates (QT-24 to QT-27). They passed independent review after fixes, which are included. Version 0.8 adds a person for the speech check in AX-30. A reviewer suggested most of its wording, and the Project Manager checked the finished edits. It also states that no planned round includes a blind player. Everything here is still `PROPOSED`.
 
 **Only written checks can start now.** Everything else waits for a picture, a build, a real phone or people, and each of those needs Joff's permission first. Even checking one finished picture needs four people who have never seen it. Joff is the only person named on the team. The other roles are agents, and an agent cannot stand in for a player.
 
@@ -27,7 +27,7 @@ If one of these changes, the linked parts of the plan change with it.
 1. Phones held sideways come first, Android before iPhone (Q-008, `OPEN`), as the [player research](../research/players-and-platforms.md) proposes.
 2. The main audience is Filipino adults and teens, then mystery players elsewhere (Q-006, `OPEN`).
 3. Text is in Filipino and English (Q-009, `OPEN`).
-4. The rules come from five drafts: version 0.14 of the [hidden-object rules](../design/gameplay/hidden-object-rules.md) ("Rules" below), version 0.9 of the [level progression](../design/gameplay/level-progression.md), version 0.6 of the [accessibility requirements](../ui/accessibility.md) (`AX-` numbers), the [interface direction](../ui/interface-direction.md) and the [object-size study](../ui/object-size.md). **All five have passed review.** Rules 0.8 and level progression 0.4 passed with minor fixes, and the versions named here include them. The later additions also passed with minor fixes, which the versions named here include: the text on game updates in Rules, and the lamplit kitchen example in the level progression. All five are PROPOSED, because Joff has approved none of them.
+4. The rules come from five drafts: version 0.14 of the [hidden-object rules](../design/gameplay/hidden-object-rules.md) ("Rules" below), version 0.9 of the [level progression](../design/gameplay/level-progression.md), version 0.7 of the [accessibility requirements](../ui/accessibility.md) (`AX-` numbers), the [interface direction](../ui/interface-direction.md) and the [object-size study](../ui/object-size.md). **All five have passed review.** Rules 0.8 and level progression 0.4 passed with minor fixes, and the versions named here include them. The later additions also passed with minor fixes, which the versions named here include: the text on game updates in Rules, and the lamplit kitchen example in the level progression. All five are PROPOSED, because Joff has approved none of them.
 5. The [slice](../planning/pre-production-plan.md#slice-and-mvp) is one level with 12 listed objects, one trace, one container and two cutscenes.
 
 Until Joff approves a rule, a test against it is an **experiment** that reports what happened. It becomes pass or fail only after approval.
@@ -145,7 +145,7 @@ The [accessibility draft](../ui/accessibility.md#launch-requirements) gives a ch
 | Device | AX-03, 04, 06, 08, 12, 15, 16, 17, 18, 21, 25, 26, 27, 28, 29, 30 |
 | People | AX-11, 14, 23, 24 |
 
-AX-04 also needs a reader, and AX-06 needs two people to compare where the circle points.
+AX-04 also needs a reader, AX-06 needs two people to compare where the circle points, and AX-30 needs one person who has not seen the first screens. **That one result could be luck,** and a sighted person with a covered screen cannot show how blind players would do.
 
 **Passing these checks does not show that disabled players can play.** Only disabled players can show that, so rounds 2 and 3 below include them.
 
@@ -201,7 +201,7 @@ The Software Engineer writes and owns these checks, and QA supplies the cases. T
 | 3. Slice | Is the finished level clear, fair, good to look at and worth continuing? | 10 new people, plus 5 with access needs | An approved slice |
 | 4. Whole case | Do players remember the story after a week, and does the ending feel earned? | 12, in two sittings 7 days apart | An approved MVP |
 
-Some checks need small groups outside these rounds. Each scene needs its four readers, the phone picture check (QT-44) needs two people, and the Filipino text needs two native speakers. **Joff must approve inviting anyone from outside the team.** Before release, AX-11 needs *ten* readers, five for each language, and AX-14 needs *five* players with the sound off. AX-24 needs *five* new players after level 1, who can come from round 4.
+Some checks need small groups outside these rounds. Each scene needs its four readers, the phone picture check (QT-44) needs two people, and the Filipino text needs two native speakers. Before the slice is accepted, AX-30 needs one person who has not seen the first screens. **Joff must approve inviting anyone from outside the team.** Before release, AX-11 needs *ten* readers, five for each language, and AX-14 needs *five* players with the sound off. AX-24 needs *five* new players after level 1, who can come from round 4.
 
 **A round for teenagers is `OPEN`.** The proposed rating is Teen, so they must be tested before release. That round needs its own consent process, described below.
 
@@ -218,7 +218,7 @@ So these rounds find common problems and miss some rarer ones. They do not prove
 
 **Who to invite for rounds 2 and 3 (10 people):** six Filipino phone players in the Philippines, two overseas Filipinos and two mystery players from elsewhere. Across the ten, include at least four experienced hidden-object players and four newcomers, by the paper test's definitions, four aged 45 or over and three who do not know the folklore. We ask for four older players because the best-documented audience for this genre is mainly older women.
 
-The access group covers low vision, color blindness, hearing loss, limited movement, and attention or memory difficulties, with Filipino speakers among them. One person cannot represent a whole disability.
+The access group covers low vision, color blindness, hearing loss, limited movement, and attention or memory difficulties, with Filipino speakers among them. One person cannot represent a whole disability. **No planned round includes a blind player,** and the covered-screen test in AX-30 does not replace one. Whether to invite one is a later decision that needs Joff's permission.
 
 **Round 4 (12 people)** also has at least four experienced players and four newcomers. Do not update the build between a player's two sittings.
 
@@ -298,6 +298,7 @@ QA plans recruitment. **Nobody is contacted, and no money is spent, until Joff a
 |---|---|---|---|
 | Scene readers | 4 for each new place, who may read other new places. Different people for a changed version. 2 more for each repeated check | A | Payments, number of repeats |
 | Phone picture check (QT-44) | 2 | Joff or helpers, otherwise A | Payments |
+| Turning on speech by touch (AX-30) | 1 who has not seen the first screens. A new person for each repeat | A helper, otherwise A | Payments |
 | Filipino text | 2 native speakers | A, or paid translators | Their fee |
 | Round 1 | 4 experienced and 4 newcomers | A | Payments, **an illustrator for two line scenes**, a facilitator, a note-taker, printing, room, travel |
 | Round 2 | 10, plus 4 with access needs | A, plus D, and C for the two players from elsewhere | Payments, service fee, the organization's fee, test phones, tablet, helpers, room, the build itself |
@@ -464,7 +465,7 @@ None of these is needed today. The Project Manager brings these to him, with the
 
 | Decision | Our recommendation | Alternative | Needed before |
 |---|---|---|---|
-| May we invite and pay people from outside the team for the small checks: four adults to look at each finished picture, two to compare it on a phone (QT-44) and two native Filipino speakers to read the text? | Yes, once there is a picture (Q-003) or text to check. Agents cannot tell us whether a stranger recognizes the objects, how a phone screen looks or whether the Filipino sounds natural. Joff or a helper could do the phone check | Agents screen the pictures and text, and we learn the truth in round 3, when changes cost more | The first of these checks |
+| May we invite and pay people from outside the team for the small checks: four adults to look at each finished picture, two to compare it on a phone (QT-44), two native Filipino speakers to read the text, and one person to try turning on speech by touch (AX-30)? | Yes, once there is a picture (Q-003), text or a finished slice to check. Agents cannot tell us whether a stranger recognizes the objects, how a phone screen looks or whether the Filipino sounds natural. Joff or a helper could do the phone check | Agents screen the pictures and text, and we learn the truth in round 3, when changes cost more | The first of these checks |
 | May we invite 8 adults, 4 experienced players and 4 newcomers, plus one for the pilot and replacements for dropouts, for a paper test, with a spending limit? | Yes. It is the cheapest way to learn whether the trace works, and whether our two paces look wrong | Skip paper and wait for the throwaway build | Round 1 |
 | Who confirms by eye that the character and place match? | Joff, or one person he names | Rely on agent reviewers, whose skill across angles is unproven | Slice acceptance |
 | May we ask local readers from outside the team to check stories, names and pictures, starting with Bohol (not an approved setting)? | Yes, through trusted groups, once there is an outline or a test picture to show | Use published sources only for now, and treat no case or place as final. Leave out every subject that needs a reader with specific experience, and every Indigenous community's tradition | The first contact. A reader must see a test picture before any public use, and a case before it is final |

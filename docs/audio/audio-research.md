@@ -1,0 +1,179 @@
+# What should players hear while they search?
+
+Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · Reviewed research, `PROPOSED`. Joff has not chosen a direction.
+
+**PROPOSED for Stage 5: let players hear the place during search. Save original music for the cutscenes. The first playable level has two.** Give the trace, the discovery that changes what the player knows, its own quiet sound. A player should be able to finish with sound off.
+
+**In play (PROPOSED):** you hear the room and life outside it. A find makes a pencil tick; a wrong tap makes a dull touch. When the trace is explained, one familiar sound fades out while you read. Music begins only in the cutscene. This is direction A, which we recommend. In the alternative, direction B, short pieces of that music also appear while you search.
+
+Acting means performed characters. A reader speaks the game's text for players who need it. We recommend a reader and no acting.
+
+The [confirmed direction](../management/decision-register.md) (D-001–007) puts hidden objects first and carries Philippine folklore and story across levels, cutscenes and episodes. **PROPOSED:** Keep feedback recognizable across cases; change the surroundings with the art.
+
+**OPEN:** year and town (Q-005), languages (Q-009), audio, platform and engine. Late-1990s rural Central Visayas, Filipino and English text, iPhone and Godot 4.8 are assumptions for comparison only. No audio was made, obtained or heard. No rights, devices, voices, loops or mixes have been tested or cleared.
+
+## Two directions for the same pictures
+
+| PROPOSED direction | Search and silence | Cutscenes and tradeoff |
+|---|---|---|
+| A. Listen to the place (recommended) | Steady background layers, near details and occasional distant activity. No music. Let one expected layer fade out when the trace is explained, never at an ordinary find or an early trace tap. Keep a faint background so playback never seems broken. Then let the layer return slowly. Caption the change if it matters to the story or mood. | A short original acoustic phrase that starts gently returns in a changed form after search. Let the surroundings carry across the cut. A repeated background or weak local detail will stand out. **OPEN:** what makes the music recognizably BAKAS. Propose instruments only after a cultural check. |
+| B. Follow a musical thread | Keep the same place sounds. Bring in short, widely spaced variations on the cutscene music during search, with longer gaps than passages of music. Rest the music entirely for hints and the trace explanation. | The returning sound ties episodes together even in a very quiet location. It needs more variations and can compete with speech, tire a slow searcher or imply danger where none exists. |
+
+**Why A:** it leaves the most room for reading and speech, and is least likely to suggest danger. This is design reasoning, not evidence. B is the strongest alternative. By [untested estimates](../design/gameplay/level-progression.md), one level takes experienced players 4 to 5 minutes and newcomers 9 to 13, so either direction must stay comfortable for at least 13 minutes.
+
+**PROPOSED test, only if later authorized:** compare the same long search both ways, including a revisit. Ask what felt repetitive, where players expected danger and whether they missed a spoken name. Prefer B if A repeatedly feels stalled and B improves continuity without masking words or suggesting answers. Neither direction treats a region, a belief or ordinary rural life as a warning sound.
+
+## Decisions reserved for Joff
+
+1. **Q-017:** choose A or B and how much acting to include. We recommend A with no character acting. B adds an estimated two or three short musical variations for search in the first playable level.
+2. **Q-005/009:** choose the community, period and languages before casting. We recommend a recorded reader for all text, including Filipino on iPhone. Only Joff can accept a gap in reading aloud.
+3. **Sources and Q-027:** we recommend local recordings for places, effects with verified reuse rights and original music written for the cutscenes. Decide separately what may appear in the public repository. Approving a direction does not authorize recording, generation, spending, outreach, asset publication or implementation.
+
+## What could make those sounds?
+
+**PROPOSED listening hypotheses, low confidence on timing.** The [period study](../research/period-references.md) and [forest study](../research/forest-test-references.md) document materials, not historical recordings. Their source IDs refer to the [registry](../research/source-registry.md). Day and night are alternatives, not a requirement for two versions of every place.
+
+| Place and evidence | Day, near to far | Night, near to far |
+|---|---|---|
+| Rural home, Central Visayas. Firewood use in 1989, about nine years early and from a small regional sample (SRC-153); regional roof materials in 2000 (SRC-071). | A pot settles over a wood fire; wind brushes the roof edge. | A fire dies down if cooking continued; rain beyond the room only in wet weather. Soften drops on thatch; use sharper taps only on visible sheet metal. |
+| Village road. National paving figures, 1999 (SRC-076). Maribojoc, Bohol, regulated tricycles in 1993 (SRC-147). The only Bohol tricycle photos in the study are from about 1970 (SRC-091) and 2006, eight years late (SRC-087). | Loose grit under tires, a motorcycle with sidecar passing farther off. | One distant engine fades; tires hiss if the road is wet. Use it only when a scene calls for it, not as the standing night sound. Verify local vehicle, surface and hour. |
+| Sari-sari store. Panglao, Bohol, Jan 2002 (SRC-082), later than the assumption. | A hanging packet rustles behind the metal grille; a bench shifts outside if someone is sitting there. | If closed, drop the handling sounds. A little wind in nearby plants. Rain falls close overhead on the metal roof and awning, only if the picture shows it. Opening hours unknown. |
+| Forest. Bilar, Bohol, 1993, and Bohol's limestone forests including Bilar, 2003–04, about five years late (SRC-106, SRC-105). [SRC-170, Maiabird, site 3](https://maiabird.blogspot.com/2011/11/bohol-birding-marathon.html), Rajah Sikatuna Park, Bilar, 20 Nov 2011, **13 years late**, reports birds most active in the morning, a quiet forest toward afternoon, a pitta calling loudly minutes before heavy rain, and two owl species heard toward dusk. One visit cannot establish a daily pattern. | Leaves overhead, distant birds with breaks. A wet canopy may drip after rain. | Let drops thin out. A distant owl is a dusk candidate only. Use intermittent leaf movement deeper into the night. Species, season and midnight calls in 1998 remain unverified. |
+
+**Still missing from the table:** people, animals and insects. Without them an ordinary village would sound deserted. **OPEN, candidates for local readers to confirm or reject:** night insects, frogs and geckos; roosters and dogs; a radio playing an original commissioned program (73.8% of rural homes nationwide had a radio in 1998, SRC-067); indistinct neighbors' voices performed for the game; sweeping, washing and carrying water; and a motorcycle without a sidecar.
+
+**PROPOSED:** the home needs at least two background layers and four details, including distant ones, before A can be judged there. For example, if the picture supports them and local readers confirm them: over the low sound of the fire and leaves moving outside, a pot simmers, someone sweeps the yard at an easy pace, a neighbor pours water and a distant dog answers another. Let each have space. Do not use animals or insects falling silent as a standing sign that a being is near.
+
+**OPEN:** no matching period sound survey found. 1998 began in drought, and the period study found no confirmed storm rain in Bohol that year. Local readers should check town, season, species, surfaces, household routines and what travels through walls before selection. **No local reader, speaker or community has been contacted, and nobody may be until Joff answers [Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it).** This covers every outside check proposed on this page. Never use an actual broadcast, overheard conversation or incidental song as texture. Modern field sound can betray the wrong year.
+
+**Cultural exclusions (PROPOSED), checked 27 Dec 2026.** Refer questions about these accounts to the Folklore Researcher. A source number gives no permission to use a sound or ritual object.
+
+Bohol historian [SRC-189, Putong (1965)](https://memory.nhcp.gov.ph/wp-content/uploads/2024/03/Putong-Bohol-and-its-People-1965.pdf) describes search parties for missing people using gongs (pp. 68–69) or drums (p. 71), and the *sinuug*, danced to gongs and drums to fulfil a vow to a saint (p. 63). Do not use gongs or drums as a signal for spirits or as local color.
+
+The [forest check](../research/folklore/forest-test-check.md) reports that one healer in Anonang, Inabanga, northern Bohol, called every tree and green plant sacred (Aparece 2007, secondary). That is not a ruling about Bilar. The same healing tradition uses a strummed small guitar and a struck porcelain bowl ([SRC-191, The Aswang Project, “The Sukdan of Northern Bohol”](https://www.aswangproject.com/sukdan-northern-bohol), “Ritual Objects and Their Uses”, secondary), so do not imitate or combine those sounds. An ordinary guitar is not excluded. Avoid singing accompanied by guitar from the direction of a tree on a stormy night: Putong (p. 70) records that belief about a feared balete in Baclayon.
+
+We found no Eskaya views on sound, so do not use Eskaya language, songs or rites. [Sensitive Themes](../research/folklore/sensitive-themes.md#sacred-and-restricted-material) flags Kinaray-a ritual specialists in Antique, Panay (Magos 1992, extract), a different community.
+
+Do not present a bird call as a *wakwak* or *kikik*. [SRC-190, Wolff (1972)](https://www.gutenberg.org/cache/epub/40074/pg40074.txt) links these cries to the *unglù*, defined there as a person with a supernatural force who often preys on others. The entries *wakwak* and *kíkik* cover Cebuano speakers without naming Bohol. [People have been killed](../research/folklore/sensitive-themes.md#accusing-a-neighbour) after accusations of being an aswang or practising sorcery.
+
+Do not use an infant's cry without the content note and the off or replace setting that [Sensitive Themes](../research/folklore/sensitive-themes.md#infant-death-pregnancy-and-abortion) proposes. Exclude rites, prayers, invocations, imitations, sacred-site recordings and borrowed ceremonial music from any community. Unknown restrictions mean hold, not permission. Everyday public sounds, such as a church bell across town, are not excluded but need the same local check. Protected forest access also remains unresolved.
+
+## Feedback must work in silence
+
+**PROPOSED for both directions**, following the [rules](../design/gameplay/hidden-object-rules.md) and [audio needs](../design/game-design-document.md#audio-needs). Use one family of small, dry paper and wood sounds, separate from the location. These are interface sounds, never evidence of something in the room.
+
+Keep place sounds clearly different from this family. No place sound may come from, point to or change near an unfound object, container or trace. Everyday activity should sound ordinary and unhurried. Avoid unexplained creaks, footsteps or movement that suggest someone is hiding nearby, unless the story needs them.
+
+| Event | Sound | With sound off |
+|---|---|---|
+| Find | A short pencil stroke ending in a tap | Outline, check, name for one second and checked, crossed-off entry |
+| Wrong tap | A softer blunt touch without the stroke; do not overlap the sound on rapid taps; every wrong tap still shows its ring | Small ring at the tap, gone within half a second. No penalty. |
+| Hint | One soft sweep for the area, a tighter double touch for the outline | Named target, broad circle then exact outline. No directional listening. |
+| Trace | A page lift and settle, distinct even on an early tap. Reserve the break in ambience for the explanation. | Unique mark and neutral acknowledgment if early. Save it, then show the close view, explanation and case-file entry at the normal reveal. |
+| Container opens | One soft opening slide, neither a find nor a miss | The container is drawn open and stays open |
+| Level complete | One brief closing stamp | The screen says Tapos na ang antas / Level complete |
+
+The [interface direction](../ui/interface-direction.md#feedback-still-works-with-sound-off) uses the same sounds.
+
+Rotate variants without immediate repeats. Stagger long background loops with different lengths and irregular rests. Never stack wrong taps over a find. Speech comes first. Lower music, ambience and effects under it, including under the phone's own screen reader, and bring them back gradually. When effects compete, play trace, find, hint, then miss.
+
+Never drop a spoken find, trace or hint message: show it at once, and read it when the current line ends. A new press or change of focus stops the current line. Keep pending messages available. Finish a description before announcing an offer of help. Avoid simultaneous reader and actor delivery.
+
+Pause stops all game sound, including the place, but the reader still works in the pause menu. A confirmed skip ends the cutscene's sound. If cutscene replay is added later, speech, captions and music restart together. No shock peaks or mandatory timed listening.
+
+### Accessibility checks for either direction (PROPOSED)
+
+The [accessibility proposal](../ui/accessibility.md) includes reading aloud, subtitles and first-launch choices (AX-12, 13 and 30) in the first playable level and its cutscenes. The [design document](../design/game-design-document.md#accessibility) also keeps three things in the slice: separate volumes, a setting for sudden loud sounds, and no required information by sound alone. Plan now for sound captions (AX-14), mono (AX-16) and vibration (AX-28), which can follow.
+
+Players should be able to turn on reading without seeing the first screen. Subtitles should name speakers, and optional captions should describe important sounds. Let players soften sudden sounds without making speech harder to hear.
+
+## Acting and access are separate choices
+
+| PROPOSED acting scope | Benefit | Risk |
+|---|---|---|
+| None (recommended) | Text sets the pace; revise dialogue without recasting. Optional reading remains complete. | Faces, pauses and writing must carry emotion. |
+| Partial | Voice a consistent role such as the narrator in both cutscenes of the first playable level. Adds continuity. | Unvoiced replies can sound missing. Requires pickups and a clear distinction from the reader. |
+| Full | Perform every dialogue line. Best opportunity for character rhythm and local speech. | Casting, direction, subtitle timing and revisions multiply by spoken language and episode. Still leaves menus and hints unread. |
+
+For the assumed region, a Cebuano speaker from the selected community should check names, places, Cebuano words, forms of address and language switching ([period study](../research/period-references.md), 27 Dec 2026). Two native Filipino speakers should separately check the Filipino text as the [QA plan](../playtesting/qa-and-playtest-plan.md) proposes (QT-35). Extend that check to the reading, and have a fluent English reader check the English.
+
+Skill in one language is no evidence of skill in another. Some Bohol pronunciation differs from Cebu City's. Southern Leyte shares these features ([SRC-190, Wolff 1972](https://www.gutenberg.org/cache/epub/40074/pg40074.txt), §§3.0, 5.213, 5.24). A Cebuano speaker from elsewhere may not be able to judge a Boholano voice. Local dialogue would need its own casting, review and translations. **OPEN:** which language characters speak, independent of the text selector.
+
+### Filipino on iPhone
+
+**PROPOSED:** use the same recordings on iPhone and Android for the game's reader so Filipino works offline even without a built-in voice. A voice that creates speech on the phone could handle new text immediately, but the example we found is much larger, and nobody on the team has listened to it. Neither option solves a separate problem: if the phone's screen reader cannot reach the buttons, the player is stuck.
+
+## Where the sound could come from (PROPOSED)
+
+Record locally to capture distance and weather. Use libraries for ordinary effects only when the license clearly covers the game and the edits. Commission original music and a reader so the team can direct timing and pronunciation. Leave generated audio out for now because we cannot verify its fit or rights. Permission to play a sound in a game does not mean anyone can download it from the public repository.
+
+## For the people building it
+
+### Accessibility details (PROPOSED)
+
+**AX-12/30:** support the active screen reader from the first screen without talking over it. Otherwise, only two recorded lines may play before settings. Show both as text when spoken. Ask the quiet opening question in each launch language, starting again 10 seconds after the last language ends, until answered. Any press stops the question at once.
+
+Tapping the top half enables reading. After a tap on the bottom half, the game says once in each language: “Reading aloud is off. To hear this question again, close the game now and open it.” The player can continue without waiting for it to finish. Only the player's next choice interrupts this second line. A stray tap does not. On iPhone both lines obey the silent switch. Once reading aloud is on, speech plays even with that switch on. Test what this does to music and effects.
+
+With the phone's screen reader off, [ask the speech question again on each launch or return from another app or a locked phone](../ui/accessibility.md#turning-on-speech-without-reading) while reading aloud is off, until the player first presses Start to begin a search. Read language choices in their own voices. Let players skip setup, remember their other choices and expose controls before music or effects. Test both paths with the screen covered, offline, on each target phone. If a screen reader is on but cannot reach the controls, that phone fails the test. Staying silent there would leave the player with nothing.
+
+**AX-13–15:** speaker-labeled subtitles default on, two lines maximum, up to 40 characters each, in both languages. The reader says the speaker's name whenever the speaker changes. Mirror reader text visibly. Separately switch captions for meaningful sounds or absences, including mood. Describe the event without interpreting it. Show required changes in the picture or text even with captions off. Complete muted; if two or more of five players answer a caption's question wrongly, it fails: rewrite it and test it with new players.
+
+**AX-16/28:** independent music, effects, ambience, acting and reading volumes; offer a mono setting and test it in either ear. Separate vibration off. At default levels log the highest momentary loudness and true peak of one normal unraised reader line, not the quiet first-launch invitation.
+
+If no recording exists, we propose fixed ceilings of −23 LUFS momentary and −6 dBTP. **Both numbers are our own judgment, not from AX-28 or a standard.** [SRC-186, EBU R 128](https://tech.ebu.ch/publications/r128) (v5, Nov 2023) covers broadcasting. Its −23 LUFS target is for the average loudness of a whole programme. It also sets a separate true peak limit and points to R 128 s2 for streaming. None of these prescribes a momentary ceiling for games. Our ceiling may be too quiet on a phone speaker, so check it by listening.
+
+With softening on, any sound whose momentary loudness rises by more than 6 LU within one second must not be louder than the reference. If it lasts under 0.4 seconds, its true peak must not exceed the reference either. These are proposed mix checks, not measured results. When the layer that faded for the trace explanation returns, it should rise less than 6 LU in any second.
+
+### Reading aloud on iPhone (PROPOSED)
+
+The [AX-12 gap](../ui/accessibility.md#filipino-speech-on-iphone-is-a-gap) records no Filipino listing for VoiceOver in Apple's iOS 27 list as checked 27 Dec 2026. That does not rule out every installed speech voice. A Godot speech interface cannot guarantee one. **Recorded clips give the game's own reading mode a Filipino voice. They do not make VoiceOver speak Filipino or let it reach a control.** Three cases need separate answers:
+
+- **VoiceOver off:** clips can read everything, but a player who cannot see also needs a way to hear a control's name before pressing it. The interface page has not designed this.
+- **VoiceOver on, controls reachable:** VoiceOver may read a Filipino label in another language's voice while a clip plays. Decide which one speaks. [SRC-185, Apple WWDC23 session 10036](https://developer.apple.com/videos/play/wwdc2023/10036) (8:00–11:08) shows how SwiftUI and UIKit can keep VoiceOver silent on a direct-touch area. The Technical Architect's source review (27 Dec 2026) found that neither Godot 4.8 nor Flutter 3.50 exposes both controls needed for this approach without custom native iOS work. Overlap with recorded Filipino speech remains untested. Check that players can still explore controls safely before activating them.
+- **VoiceOver on, controls unreachable:** no recording helps, and the player is stuck. [SRC-188, Godot issue 126385](https://github.com/godotengine/godot/issues/126385) is one user's report about Godot 4.8, filed 12 Dec 2026 and still open on 27 Dec. The [engine comparison](../architecture/engine-comparison.md) documents conflicting evidence. If controls remain unreachable, this blocks release on iPhone.
+
+Test all three on a real iPhone, offline, in both languages, as part of test T1 in the [engine comparison](../architecture/engine-comparison.md#what-only-a-prototype-can-answer).
+
+| PROPOSED route | Size and revisions | Rights and confidence |
+|---|---|---|
+| Human reader, bundled clips (recommended) | Assume 600–1,200 Filipino words at 120 words/minute. At 64 kb/s mono, 300–600 seconds × 8 kB/s = 2.4–4.8 MB before overhead. The low end may be too small; recalculate from the text inventory. A comparable English set roughly doubles this. New text needs pickups. | Contract for recorded performance, editing, interactive reuse and distribution. No cloning or public stems. Do not commit clips to the public repository unless cleared. Native Filipino speakers can check every line before release, and a reader from the chosen community can check local names. Script length and encoding quality untested. |
+| Bundled offline synthesis | Handles revised text. [SRC-178, Asis/QnSub, QnVoice Filipino model card](https://huggingface.co/CholoAsis/qnvoice-filipino-voxcpm2-gguf/raw/main/README.md), file table: two weights plus synthetic reference total 2,080,258,482 bytes, about 2.08 GB before runtime. This is one example, not a minimum. | Maker lists Apache 2.0 weights and commercial reference/output use with mandatory Asis (2026) paper citation for in-app synthesis with that reference. Preserve license and applicable notices. Verify runtime, reference redistribution and provenance separately. Short phrases only in maker tests; listener ratings and Taglish evaluation pending. [SRC-179, Meta MMS Tagalog](https://huggingface.co/facebook/mms-tts-tgl/raw/main/README.md) is CC BY-NC 4.0, so exclude commercial bundling absent other permission. |
+
+**PROPOSED:** inventory menus, settings, instructions, labels, descriptions, both hints, trace, captions, dialogue and case file by language. Also list the restart notice, the Na-update / Updated label, the offer of help and "Not now", save and loading messages, skip confirmation and summaries, the return summary, spoken names for symbol buttons, speaker names, and any health or content notice. Decide whether numbers such as "3 sa 12" and "12 s" are joined from clips or recorded whole, and have local listeners check them. Include every reachable count, status and combined phrase. Test stop, replay, long Filipino lines, mixed names and changes of focus.
+
+**Recording is our recommendation for now, not the ideal.** [SRC-187, Microsoft XAG 106](https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-106-screen-narration) prefers the platform screen reader, then a speech synthesizer. It treats recordings as a fallback and asks for adjustable pace and pitch. We propose that fallback because we cannot count on a Filipino voice offline. Test whether clips stay clear when sped up. No text ships without its clip, and a missing clip must never be silent: use the phone's voice, or a recorded line saying that the text cannot be read.
+
+Reconsider synthesis if text becomes too variable for complete recorded coverage and a cleared smaller model passes device memory, response time, battery and native listening checks. English-only reading leaves AX-12 unmet and requires Joff's explicit exception.
+
+### Rights follow the sound, not the repository
+
+**Evidence checked 27 Dec 2026.** Prices are deliberately left off this public page. The sources below are primary terms or publisher statements unless noted. High confidence in the cited wording, no legal clearance for any asset. Recheck terms at acquisition and release. [Q-027](../management/open-questions.md) leaves creative licensing unresolved. A commercial game license alone never establishes permission to post editable files in this public Apache-2.0 repository.
+
+| Source route (PROPOSED) | Quality and use | Commercial use, public copies, credits and AI |
+|---|---|---|
+| Local field recording | Best control of distance, weather and continuity. Modern engines, voices, music and wind can spoil a take. Prefer for distinctive local surroundings. | Require access and recording permission, recorder/producer rights and releases. Reject identifiable bystanders and uncleared works. Agree credit and commercial edits; keep masters private. No training or synthesis rights assumed. |
+| Licensed libraries | Quick for neutral touches; poor location metadata or obvious repetition disqualifies a background. | [SRC-173, Freesound FAQ, Licenses](https://freesound.org/help/faq/) is platform guidance. Prefer verified [SRC-175, CC0](https://creativecommons.org/publicdomain/zero/1.0/) for generic effects. [SRC-174, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) allows commercial adaptation and redistribution with credit, license link, changes marked and no added restrictions. Check store protections. Keep separate notices even for public copies; reject NC and Sampling+. These deeds are summaries; check the legal code. They cannot clear privacy or false uploads. Respect AI preferences; no training. |
+| Restricted library | Consistent sets may help, but long quiet searches create a licensing question. | [SRC-180, A Sound Effect default EULA](https://www.asoundeffect.com/license-agreement/), §§1–4, 8, web page metadata modified 17 Oct 2026: synchronized video games allowed, workstation limits, no raw redistribution or AI training including derivatives. §3 also bars adapting or modifying sounds except as §2.b permits. No general credit requirement seen; never claim authorship. §3 bars any product that is "primarily a sound product", defined as pure library effects without voice or music for at least 50% of total elapsed time. Direction A has no search music or acting, so it could reach that share if library sounds carry the ambience. Unclear: whether a game then counts, how variable play is timed, and whether optional reading counts as voice. Hold pending written clarification, including on edits and loops; check pack exceptions. |
+| Commission | Best control of cutscene phrasing, feedback variants and pronunciation. Requires continuity agreements for later revisions. | Philippine [SRC-171, RA 8293 (1997), §178.4](https://lawphil.net/statutes/repacts/ra1997/ra_8293_1997.html) leaves commission copyright with the creator absent contrary writing. [SRC-172, RA 10372 (2013), §§18–20](https://lawphil.net/statutes/repacts/ra2013/ra_10372_2013.html) amends RA 8293 §§203, 204.1 and 208 on performer reproduction, identification, objection to prejudicial changes and producer rights. Clear composition, synchronization, master, performers, edits, platforms, territories, duration, promotion, credits and pickups in writing. Exclude public source sharing, training and replicas unless separately authorized. |
+| Generated audio | Easy to request variations, difficult to verify locality, consistency, likeness or unique authorship. Exclude for now. | [SRC-176, ElevenLabs FAQ](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) excludes free and beta commercial output; free output requires attribution; otherwise it depends on the agreement. [SRC-177, Music Terms](https://elevenlabs.io/music-terms), 9 Oct 2026, Exhibit A lists commercial rights for the free tier but bars downloads. The pages conflict. Do not rely on free use or infer public sharing rights. §4.2 restricts music libraries. Verify model, inputs, consent, output terms and disclosure separately. |
+
+**Game eligibility under SRC-177:** only Enterprise Music covers Studio Games, not Enterprise Music Lite. Under §4.8, an Indie Game must stay below two net revenue limits: one for the game since its first commercial release, across versions, editions and downloadable content, and one for all games of the developer or publisher in its last completed financial year. Check the current figures in the terms. Count affiliates and all monetization, less the specified fees, refunds and chargebacks. Under §4.7, once eligibility ends, obtain a qualifying plan within 60 days or stop use, subject to the exception for copies already distributed before that deadline. BAKAS eligibility is unverified.
+
+**PROPOSED record per asset:** creator and agreed credit, source and date, place/time if relevant, take or tool/model/version, inputs, changes, consent, license version, allowed game and promotional uses, separate raw redistribution and AI permissions, review and expiry. Keep contracts and identifiable details private. No built-in audio generator was found in [Stage 1](../management/onboarding.md); none is assumed here.
+
+### How much sound would one slice need?
+
+**PROPOSED planning estimate for A**, based on the [one-level comparison](../planning/pre-production-plan.md): one environment, 12 finds, one container, one trace and two cutscenes. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
+
+| Type | Level | Both cutscenes together, additional |
+|---|---:|---:|
+| Continuous backgrounds | 2 near/far layers | 0–2 if perspective changes |
+| Intermittent place details | 4–6 | 0–2 |
+| Interaction variants | 3 finds, 2 misses, 2 hint steps, 1 trace, 1 container, 1 completion | 0 |
+| Handling and movement matched to pictures | 0 | 2–4 |
+| Original music | A: 0. B: 2–3 short variations | 2 related short pieces, about one minute total. Each piece ends cleanly, and the place continues while the player reads. |
+| Acted dialogue | 0 | 0; allow 2–4 partial or 8–16 full lines per spoken language for comparison |
+| Reader clips per language | About 190 if numbers are joined to phrases, or 220 if recorded whole, including shared settings and two first-launch lines | 8–16 text units |
+
+Reader allowance: 24 names and descriptions, about 27 hint lines (two each for 12 objects and the trace, plus one for the contents of the container), about 111 other prompts and states including both first-launch lines, and 30 to 60 number clips. That gives 162 + 30 = 192 or 162 + 60 = 222 before cutscenes. This is a count from the draft interface page, with some wording still guessed. One text unit may span several subtitle cards. Replace estimates with a string inventory and cutscene lengths after scope review. No scene cues or production work follow from this estimate.

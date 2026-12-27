@@ -1,6 +1,6 @@
 # BAKAS Accessibility Requirements
 
-**Owner:** UI/UX Designer. **Author:** Accessibility Specialist. **Version:** 0.6, 27 Dec 2026. **Status:** version 0.5 passed independent review. Version 0.6 updates the comparison with the Game Design Document, and that update passed independent review with minor fixes, now applied. Every requirement is still `PROPOSED`.
+**Owner:** UI/UX Designer. **Author:** Accessibility Specialist. **Version:** 0.7, 27 Dec 2026. **Status:** version 0.5 passed independent review. Version 0.6 updates the comparison with the Game Design Document, and that update passed independent review with minor fixes, now applied. Version 0.7 changes [turning on speech](#turning-on-speech-without-reading) and the requirement and check for AX-30. That wording passed a second review with minor fixes, now applied. The author checked those fixes and changed a few, and the Project Manager checked those changes. Every requirement is still `PROPOSED`.
 
 **Everything here is `PROPOSED`.** Joff has approved no requirement, number or limit on this page. Status labels are defined in the [project vision](../planning/vision.md#how-to-read-status).
 
@@ -103,7 +103,7 @@ We found no study that tested accessibility features in a commercial hidden-obje
 
 | ID | Requirement | Based on | How to check |
 |---|---|---|---|
-| AX-30 | The first launch offers seven choices, or six if Joff declines AX-20: text size, reading aloud, subtitles, reduced motion, sound, hint speed and collecting with the hint button. One press skips them all and keeps the defaults. A player can [turn on speech without reading the screen](#turning-on-speech-without-reading). Settings can be changed at any time and are remembered. The store page lists features and limits in each launch language. | [XAG 112][xag112]; [XAG 121][xag121]; judgment on skipping and turning on speech | Start with a clean install. Reach every setting before the first music, effect or moving image. Repeat with the screen covered, then by skipping. |
+| AX-30 | The first launch offers seven choices, or six if Joff declines AX-20: text size, reading aloud, subtitles, reduced motion, sound, hint speed and collecting with the hint button. One press skips them all, keeping the defaults and any speech choice already made. A player can [turn on speech without reading the screen](#turning-on-speech-without-reading). Settings can be changed at any time and are remembered. The store page lists features and limits in each launch language. | [XAG 112][xag112]; [XAG 121][xag121]; judgment on skipping and turning on speech | Start with a clean install. Reach every setting before the first music, effect or moving image. Repeat with the screen covered, then by skipping. Then use the six tests under [turning on speech](#turning-on-speech-without-reading). |
 
 ### Collecting with the hint button
 
@@ -129,12 +129,30 @@ The recharge and the pause still follow the separate Hint speed setting.
 
 A player who cannot read the first screen must still be able to turn on speech. We propose:
 
-1. If the phone's own screen reader is on, the game works with it from the first screen and asks nothing.
-2. If not, the game speaks one short, quiet line in each launch language: "To have this game read aloud, tap the top half of the screen." The top half is one large button. The bottom half continues without speech.
-3. The line repeats every 10 seconds until the player chooses. The same words are on the screen, for anyone whose phone is muted.
+1. If the phone's own screen reader is on, the game works with it from the first screen and asks nothing. If the player turns it on later, the game works with it at once and stops asking.
+2. If not, the game speaks one short, quiet line in each launch language: "To have this game read aloud, hold the phone sideways and tap the top half of the screen." The top half is one large button. The bottom half is another, labelled "Continue without reading aloud". After a tap there, the game says once in each language, and shows on screen: "Reading aloud is off. To hear this question again, close the game now and open it." The player does not have to wait for this to finish.
+3. The question starts again 10 seconds after the last language ends, until the player chooses. The same words are on the screen, for anyone whose phone is muted.
 4. The language choice comes next. If speech is on, each language is read in its own voice.
+5. If no screen reader is on and reading aloud is off, the game asks the speech question again each time it is opened, or returned to from another app or a locked phone. It stops asking once the player first presses Start to begin a search. Until then, it also asks a player who turned speech on and then off again. After each answer, the game continues where the player left off. All other choices are kept. After that first Start, the game never asks again, even if speech is turned off later. The way back is the phone's own screen reader or help from someone who can see Settings.
+6. On an iPhone set to silent, neither line in step 2 makes a sound. Once the player turns reading aloud on, speech plays even on silent, because the player asked for it. [Apple advises][apple-audio] that a silent device play only sound that people start themselves. Counting reading aloud as sound the player starts is our reading, because Apple does not mention it.
 
-The line should be a recording, so that it works where a phone has no Filipino voice. It is the only sound allowed before the settings. This is our judgment, and the UI/UX Designer may choose another way that passes the same check.
+**Four gaps remain** for a player who cannot read the screen and has no screen reader on:
+
+- **No sound:** they will not notice the question on a silent iPhone, or on any phone with its media volume at zero.
+- **Rotation lock:** the picture may be upside down in their hands, so they may tap the wrong half.
+- **Getting the question back:** they may not be able to close and reopen the game. [Apple's steps][apple-quit] have the player find the app among others and swipe it away, which we think needs sight. Locking and unlocking the phone also brings the question back and may be easier, but the spoken line does not say so, and nobody has tested either. `PROPOSED` for a later review: the spoken line could tell the player to lock and unlock the phone instead of closing the game. If Siri or Google Assistant is set up, the player can ask it to turn on the screen reader instead ([Apple][apple-vo], [Google][google-tb]).
+- **Finding controls:** we have not yet designed how they hear a control's name before pressing it. Until then, turning on speech does not mean they can use the menus.
+
+The lines in step 2 should be recordings, so that they work where a phone has no Filipino voice. These are the only sounds allowed before the settings, apart from reading aloud once it is on. This is our judgment, and the UI/UX Designer may choose another way that passes the same check. "Hold the phone sideways" assumes landscape play only, so reword it if Joff chooses portrait as well (AX-36).
+
+**Six tests. Run them on an iPhone and an Android phone, except the silent test, which needs an iPhone, and the touch test, which needs only one phone. Keep the screen reader off except in the last test, and the sound on except in the silent test:**
+
+- **Asked again:** after a clean install, wait without tapping. The question is spoken in each launch language, and starts again 10 seconds after the last one ends. Tap the bottom half and hear once how to get the question back. Choose a language and a larger text size, press the Start that closes the settings, and leave during the opening. Return once from another app, once from a locked phone and once after closing the game fully, and tap the bottom half each time. Each time the question is spoken again, the text size is kept, and the game continues from the opening. After a full close, that may be through Resume.
+- **Asked no more:** then press Start at the first search, close the game fully and reopen it. The question is not asked.
+- **Speech stays on:** from a clean install, tap the bottom half, close the game fully, reopen it and tap the top half. Skip the settings. The next text is read aloud. Close the game fully and reopen it: text is still read aloud, and the question is not asked. Before the first search, turn reading aloud off in Settings, close the game fully and reopen it. The question is asked.
+- **By touch alone:** run this one on one phone. Repeating it on the other phone is optional and needs another new person. Turn rotation lock off. Hand the phone, held upright and with its screen covered, to someone who has not seen these screens. After the question plays, guide their first tap to the bottom half, then give no more help. They pass only if they turn speech on within five minutes and before pressing Start at the first search. The five minutes is our judgment. This may fail until the last two gaps above are closed. It does not replace testing with blind players.
+- **On silent:** set an iPhone to silent, with its volume up, after a clean install. The question appears but makes no sound. Tap the bottom half: the second line makes no sound either. Close the game fully, reopen it and tap the top half: reading aloud is heard.
+- **With a screen reader:** from a clean install with VoiceOver or TalkBack on, the question is not asked, and the screen reader can reach and name every control on the first screen. Repeat with it off, and turn it on while the question is playing: the question stops, and the same controls can be reached. Repeat once more, turning it on after the first search has begun with speech off: it can reach and name every control outside the picture, and the question is not asked.
 
 ### What the first playable slice should prove
 
@@ -205,7 +223,7 @@ Use this text only when tests show that each sentence is true. The sentence in b
 | Planning | Add the slice costs above to the slice estimate. Consider the [changes to the minimums](#check-of-the-existing-minimums). |
 | Levels and story | Budget extra playing time for low-vision players. Write a plain description for every object and trace, a text version of every cutscene, and a "story so far". |
 | Art | **Settle portrait or landscape before framing the first scene** (AX-36). Check each scene in grayscale before approval. Supply art [wide enough for the zoom](#sharp-zoom-needs-larger-pictures), and a separate clear picture of each object. Avoid flickering lamps and large areas of bold stripes, such as louvers or corrugated metal. List every light that changes brightness, for the flash check. Keep scene movement on layers that can be switched off. |
-| Audio | Separate five volume groups, mark the sounds that need captions, record the speech reference for AX-28, and measure sudden sounds against it. Record the first-launch speech line. Plan for [spoken Filipino](#filipino-speech-on-iphone-is-a-gap). |
+| Audio | Separate five volume groups, mark the sounds that need captions, record the speech reference for AX-28, and measure sudden sounds against it. Record the first-launch speech lines. Plan for [spoken Filipino](#filipino-speech-on-iphone-is-a-gap). |
 | Interface | **Long names need wrapping or a reading screen at 4.6 mm.** We measured *Punit na sobre ng liham* in the draft's two substitute fonts. It needs about 630 to 720 of the 688 pixels in the iPhone SE strip, and 505 to 580 of 411 on the Galaxy A07. The draft's enlarged strip, about 5 mm on the SE and 6 mm on the A07, already passes 4.6 mm. Controls of 14 mm are 180 pixels on the SE. They do not fit the draft's 116-pixel side rails and need their own layout. |
 | Engine | Make AX-12, AX-21, sharp zoom, text scaling and device settings part of the RB-08 comparison. |
 | Testing | Add the checks above to the test plan. They need real iPhones and Android phones, a flash analyzer and a loudness meter. |
@@ -383,6 +401,10 @@ All were opened on 27 Dec 2026. The Research Lead assigns `SRC-` numbers and add
 [apple-switch]: https://support.apple.com/guide/iphone/iph8de250c54/26/ios/26
 [apple-voice]: https://support.apple.com/en-us/HT210417
 [apple-hig]: https://developer.apple.com/design/human-interface-guidelines/accessibility
+[apple-quit]: https://support.apple.com/guide/iphone/quit-and-reopen-an-app-iph83bfec492/ios
+[apple-vo]: https://support.apple.com/guide/iphone/turn-on-and-practice-voiceover-iph3e2e415f/ios
+[google-tb]: https://support.google.com/accessibility/android/answer/6007100?hl=en
+[apple-audio]: https://developer.apple.com/design/human-interface-guidelines/playing-audio
 [apple-langs]: https://www.apple.com/ios/feature-availability/
 [talkback]: https://support.google.com/accessibility/android/answer/11101402?hl=en
 [unity]: https://docs.unity.com/en-us/engine/6000.7/manual/accessibility/module-intro

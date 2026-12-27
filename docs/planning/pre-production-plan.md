@@ -1,12 +1,12 @@
 # BAKAS Pre-production Plan
 
-**Owner:** Game Planning Lead. **Version:** 0.5, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
+**Owner:** Game Planning Lead. **Version:** 0.6, 27 Dec 2026. Status labels are defined in the [project vision](vision.md#how-to-read-status).
 
 Pre-production ends when Joff can decide, from evidence, whether to plan a first playable slice. This plan lists the choices he needs to make, the research behind them, and what is missing for the 25-topic proposal in section 25 of the master prompt.
 
 The [roadmap](../management/roadmap.md) holds milestones, dependencies, review gates and risks. The [Decision Register](../management/decision-register.md) and [Open Questions](../management/open-questions.md) hold the official records. All options and recommendations here are **PROPOSED**.
 
-**Reviewed research now informs most of the leans below, but Joff has approved none of them.** Eight of the ten [research briefs](#research-needed) have a reviewed page. A ninth has a reviewed method, but its image test is not authorized. The last, on audio, has no result on `main`. A review checks that a page is sound. It does not approve what the page recommends.
+**Reviewed research now informs most of the leans below, but Joff has approved none of them.** Nine of the ten [research briefs](#research-needed) have a reviewed page. The tenth, on image consistency, has a reviewed method, but its image test is not authorized. A review checks that a page is sound. It does not approve what the page recommends.
 
 ## Decisions for Joff
 
@@ -59,8 +59,10 @@ The [Game Design Document](../design/game-design-document.md#case-length) shows 
 | Decision | Options | Current lean | What could change it |
 |---|---|---|---|
 | Engine and architecture | Engine: [Godot 4.8, Flutter or Unity](../architecture/engine-comparison.md#the-choice). Content: [packages that no engine owns; content made inside the engine; a script for each level](../architecture/architecture-options.md#three-ways-to-hold-the-content) | Godot 4.8, only if it passes tests on real phones. Flutter is a close second and Unity is third. With any engine, keep each case as a content package that no engine owns | The [phone tests](#permissions-needed-earlier), above all whether the iPhone screen reader can reach the game's buttons. Platforms and scene needs could also change it |
-| Audio direction | Licensed, commissioned or generated sources; with or without voices | None | Rights, cost and language choice |
+| Audio direction | [During search](../audio/audio-research.md#two-directions-for-the-same-pictures): place sounds only (A); place sounds with short pieces of the cutscene music (B). [Character acting](../audio/audio-research.md#acting-and-access-are-separate-choices): none; partial; full. Sources: local recordings; licensed libraries; commissioned work; generated audio | A, with original music only in the cutscenes and no character acting. A recorded reader speaks all game text, including Filipino. B is the strongest alternative. Leave generated audio out for now | A listening test in which long searches feel stalled without music, the rights and cost of each source, and the chosen region and languages |
 | Interface direction | Controls that look like objects in the case; plain controls that stay out of the way; a mix | A mix, as the reviewed [interface direction](../ui/interface-direction.md) proposes: plain controls during the search, and a mark from the trace that carries into the case file. No choice is needed until there is an art direction | Readability on the smallest screen, and accessibility findings |
+
+**Choosing an audio direction approves no recording, spending or outside contact.** The team has not recorded, generated, bought or listened to anything. Rights for each asset, Filipino reading on iPhone and what makes the music recognizably BAKAS are still **OPEN**.
 
 ### Sixth: how much to make, and how to release it
 
@@ -93,7 +95,7 @@ Each brief should follow section 13 of the master prompt: several credible sourc
 | RB-06 | Which case themes could cause harm or raise the age rating? | Folklore Researcher | Case selection, age rating | Reviewed: [sensitive themes](../research/folklore/sensitive-themes.md) |
 | RB-07 | Can we keep one character and one place consistent across several images, at what cost and with what records? | Art Director | Art direction, cutscenes, budget | Method reviewed: [consistency strategy](../art/consistency-strategy.md). Image test not authorized |
 | RB-08 | Which engines suit the chosen platforms, zoomable scenes, tap areas, cutscenes, languages and content tools? | Technical Architect | Engine, architecture | Reviewed: [engine comparison](../architecture/engine-comparison.md) and [architecture options](../architecture/architecture-options.md). Based on documents; no engine has been run |
-| RB-09 | What are realistic sources, rights and costs for music, sound and voice? | Audio and Sound Designer | Audio, budget | No result on `main` |
+| RB-09 | What are realistic sources, rights and costs for music, sound and voice? | Audio and Sound Designer | Audio, budget | Reviewed: [audio research](../audio/audio-research.md). Based on documents; nothing has been listened to |
 | RB-10 | Which accessibility practices work for games that depend on searching a picture? | Accessibility Specialist, UI/UX Designer | Rules, interface | Reviewed: [accessibility requirements](../ui/accessibility.md). No player has tested them |
 
 The historical, cultural and visual reviewers check this research. They do not lead it, so each finding gets an independent review.
@@ -117,7 +119,7 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 4 | Hidden-object specification | Reviewed: [hidden-object rules](../design/gameplay/hidden-object-rules.md) | Smallest phone; paper test | Gameplay Designer |
 | 5 | Difficulty and hints | Reviewed: [hidden-object rules](../design/gameplay/hidden-object-rules.md#8-hints) and [level map](../design/gameplay/level-progression.md#level-map) | Paper test, then a software test of the 30-second recharge | Gameplay Designer |
 | 6 | Case and level progression | Reviewed: [level progression](../design/gameplay/level-progression.md) | One case mapped to the 6-level shape | Gameplay Designer, Story Orchestrator |
-| 7 | Cutscene options | Outline: comparison in [GDD](../design/game-design-document.md#cutscenes) | The RB-07 image test, cost for each format | Cutscene Director |
+| 7 | Cutscene options | Outline: comparison in [GDD](../design/game-design-document.md#cutscenes) | A written comparison of the formats first; then image costs and consistency from the RB-07 image test, if Joff permits it | Cutscene Director |
 | 8 | Worldbuilding | Open. The folklore evidence (RB-04) is reviewed | Two or three rule sets | Story Orchestrator |
 | 9 | Protagonist concepts | Open, four starting types | Two or three developed concepts | Story Orchestrator |
 | 10 | Narrative structure | Outline: requirements in [GDD](../design/game-design-document.md#story-requirements-from-gameplay). The first case proposals are in review and not published | A reviewed case outline and overall story options | Story Orchestrator |
@@ -125,7 +127,7 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 12 | Art direction options | Written options are held until Q-027 is answered; none on `main` | Joff's answer on the license (Q-027), then permission for comparison images | Art Director |
 | 13 | Character and environment consistency | Reviewed: [written method](../art/consistency-strategy.md). Untested | Permission for the image test | Art Director |
 | 14 | Asset production pipeline | The technical part is reviewed: [the path of a picture into the game](../architecture/architecture-options.md#the-path-of-a-picture-into-the-game-topic-14). A written draft of the rest is held until Q-027 is answered | RB-07, and Joff's choice of storage | Art Director, Technical Architect |
-| 15 | Audio direction | Outline: needs listed in [GDD](../design/game-design-document.md#audio-needs) | RB-09 | Audio and Sound Designer |
+| 15 | Audio direction | Reviewed: [audio research](../audio/audio-research.md). This is a proposal, not a finished audio direction | Joff's choice of direction and acting ([Q-017](../management/open-questions.md#for-joff-after-stage-4-research)); rights for each asset; Filipino reading on iPhone; checks by local readers ([Q-028](../management/open-questions.md#q-028-may-the-team-contact-people-outside-it)) | Audio and Sound Designer |
 | 16 | UI/UX direction | Reviewed: [interface direction](../ui/interface-direction.md) | Art direction, smallest phone, tests on devices | UI/UX Designer |
 | 17 | Accessibility | Reviewed: [accessibility requirements](../ui/accessibility.md) | Joff's answers to its [five decisions](../ui/accessibility.md#decisions-this-needs); tests with disabled players | Accessibility Specialist |
 | 18 | Engine and platform options | Reviewed: [engine comparison](../architecture/engine-comparison.md). No engine has been run | Joff's choice of platforms (Q-008); permission for the phone tests, then his choice of engine (Q-018) | Technical Architect |
@@ -137,12 +139,7 @@ The historical, cultural and visual reviewers check this research. They do not l
 | 24 | Risks and dependencies | Outline in roadmap | Updates from each discipline | Project Manager |
 | 25 | Outstanding decisions | Listed above | Evidence for each choice | Project Manager, Canon and Documentation Steward |
 
-**Two roles outside Stage 4's starting list have no result on `main` yet.** Section 24 names seven roles, and the master prompt allows more when they are needed. The [Agent Registry](../management/agent-registry.md#role-threads) says who has started.
-
-| Role | When to start | For |
-|---|---|---|
-| Cutscene Director | When the RB-07 image test starts | Topic 7, so cutscene formats and image consistency are costed together |
-| Audio and Sound Designer | When the setting proposal is ready for review | RB-09 and topic 15 |
+**One role outside Stage 4's starting list has no result on `main` yet: the Cutscene Director, for topic 7.** Section 24 names seven roles, and the master prompt allows more when they are needed. This role can compare the formats on paper now, and the Space starts it. The comparison must mark character drift, repair rates and the cost of matching pictures as unknown. Those results will be added after the RB-07 image test, if Joff permits it. His choice of format follows his choice of art direction. The [Agent Registry](../management/agent-registry.md#role-threads) says who has started.
 
 ## Slice and MVP
 
@@ -157,7 +154,7 @@ The slice proves quality. The MVP proves that a whole case works. Neither is aut
 | Extra pictures | 1 close view of the trace and 1 open container | 6 close views of traces and 4 open containers |
 | Cutscenes | 2: an opening and a follow-up | 7 |
 | Systems | List, trace, one contained object, hint, zoom, simple case file, save, pause and skip, and the [first-launch settings](../ui/accessibility.md#before-the-first-scene) (the collect setting only if Joff agrees) | The same, plus silhouettes, case selection and replay |
-| Audio | Ambience for the scene, sounds for a find, a wrong tap and a trace, and music for the cutscenes | The same for all 4 environments, with music for the whole case |
+| Audio | Ambience for the scene, the [feedback sounds](../design/game-design-document.md#audio-needs), music for the cutscenes, and all text read aloud in each launch language | The same for all 4 environments and all 7 cutscenes |
 | Characters | One character shown in both cutscenes, from different angles and in different light | All of the case's characters, each with an approved reference sheet |
 | Left out | Silhouettes, puzzles, scoring, other cases | Scoring, alternate lists, additional cases |
 
