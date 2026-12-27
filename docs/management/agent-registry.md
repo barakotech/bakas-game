@@ -25,7 +25,7 @@ The full responsibilities are in §9 of the [master prompt](master-prompt.md). "
 | [Project Manager](https://ampcode.com/threads/T-f2f80ea0-9a2b-47d1-85e0-4b37d060321c) | Opus, Medium | `ACTIVE`, runs as assigned | `docs/management/roadmap.md`, `docs/management/delegation.md`, `.amp/plugins/bakas-agents/`; all pushes to `main` through Stage 5 |
 | [Game Planning Lead](https://ampcode.com/threads/T-cf854e0c-cf96-48b3-9a30-3bed6504ff90) | Opus, High | `ACTIVE`, runs as assigned | `docs/planning/`; `docs/design/` except `gameplay/` and `scenes/` |
 | [Canon and Documentation Steward](https://ampcode.com/threads/T-01a2b588-e6f7-7414-a54b-79f5df428644) | Opus, High | `ACTIVE`, runs as assigned | `AGENTS.md`, `.agents/skills/`, the rest of `docs/management/` |
-| Story Orchestrator | Opus, High | `PLANNED` | `docs/narrative/` except `cutscenes/`; writes the cutscene scripts, which the Cutscene Director saves |
+| [Story Orchestrator](https://ampcode.com/threads/T-cb121f74-4675-47c7-ac4b-b737338a6b07) | Opus, High | `ACTIVE`, runs as assigned, without the BAKAS definition | `docs/narrative/` except `cutscenes/`; writes the cutscene scripts, which the Cutscene Director saves |
 | [Research Lead](https://ampcode.com/threads/T-01a2b5ee-6527-70aa-8611-924045586996) | Opus, High | `ACTIVE`, runs as assigned | `docs/research/` except `folklore/` |
 | [Folklore Researcher](https://ampcode.com/threads/T-01a2b5ee-744c-7691-952a-25dbfe366176) | Opus, Medium | `ACTIVE`, runs as assigned | `docs/research/folklore/` |
 | [Gameplay Designer](https://ampcode.com/threads/T-01a2b5ee-8271-77f2-a93b-496abfdf4bc1) | Opus, High | `ACTIVE`, runs as assigned | `docs/design/gameplay/` |
@@ -84,7 +84,7 @@ A new thread can find the agents. On 27 Dec 2026, [one](https://ampcode.com/thre
 | `bakas-art-director` | [Consistency strategy, art options and asset pipeline](https://ampcode.com/threads/T-01a2b5ee-b1d3-7780-9873-c7639c01e09b), in writing only | Astra, Medium, as assigned |
 | `bakas-code-reviewer` | [Review of the agent launcher's code](https://ampcode.com/threads/T-01a2b5e1-3724-734e-bae9-4f42f3b0fa79) | Opus, High, as assigned |
 
-**`VALIDATED` describes the agent, not its work.** An agent has completed a task when it hands over everything the brief asked for, even if a reviewer then asks for changes. From the six Stage 4 rows, the [consistency strategy](../art/consistency-strategy.md), [object size study](../ui/object-size.md), [interface direction](../ui/interface-direction.md) and [accessibility requirements](../ui/accessibility.md) passed independent review and are on `main`. So are [Sensitive Themes](../research/folklore/sensitive-themes.md), which both its reviewers passed, and [Case Traditions](../research/folklore/case-traditions.md), whose last required wording the Project Manager checked. Their recommendations are still `PROPOSED`. The other drafts are not on `main` yet.
+**`VALIDATED` describes the agent, not its work.** An agent has completed a task when it hands over everything the brief asked for, even if a reviewer then asks for changes. All the work in the six Stage 4 rows is on `main` after independent review, except the Art Director's art options, asset pipeline and forest study. Those three wait for Joff's answer on the license ([Q-027](open-questions.md#q-027-which-license-should-cover-the-story-art-and-design-work)). Every recommendation in the published pages is still `PROPOSED`.
 
 What the runs show about the limits:
 
