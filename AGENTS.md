@@ -8,6 +8,8 @@ Joff is the project owner. Only he approves major creative, narrative, gameplay,
 
 **Art comes first.** Joff's standing priority is "Design of assets and all images and art is our top most priority" (D-035). The Space reads this as putting visual quality and consistency first while other pre-production work continues in parallel. It does not approve a style, making or publishing assets, spending or production.
 
+**Desktop comes first, then web, then mobile.** Joff's words are "Ok primary platform is desktop, web, then mobile" (D-037). He has not chosen an operating system, store or release date. By the Space's instruction, phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. Pages that still describe phones first are being revised, so follow D-037 where they disagree.
+
 ## Before you start work
 
 1. Read [Onboarding](docs/management/onboarding.md) if this is your first BAKAS task.
@@ -35,7 +37,7 @@ Get his explicit approval before you:
 - start game code, a prototype, production assets or full production;
 - make concept images for BAKAS (a team safeguard until Joff settles Q-003);
 - build a throwaway gameplay test (Q-004);
-- choose an engine, platform, art style, setting, protagonist, supernatural rule or major gameplay rule;
+- choose an engine, operating system, store, art style, setting, protagonist, supernatural rule or major gameplay rule, or change the platform order;
 - add a feature that moves the game toward an RPG, open world, combat game or complex detective simulator;
 - turn a folklore adaptation or story idea into canon.
 

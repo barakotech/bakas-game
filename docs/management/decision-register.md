@@ -4,7 +4,7 @@
 
 This register is the authority on what is approved. A statement with no `APPROVED` entry here is not project canon, even when it appears in a document on `main`. If Joff has approved something that is missing here, send his words, the date and a link to the Steward.
 
-Joff has given the core direction and working instructions in his master prompt, and he has made nine choices about how the team works. One sets a standing priority: [art and asset design come first](#d-035-put-art-and-asset-design-first). **He has not approved a setting, protagonist, art style, platform, engine, case or production.** Those are proposals below or [open questions](open-questions.md). He is OK with one forest image on a condition that nobody has met yet ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)).
+Joff has given the core direction and working instructions in his master prompt, and he has made nine choices about how the team works. One sets a standing priority: [art and asset design come first](#d-035-put-art-and-asset-design-first). He has also set the platform order: [desktop, then web, then mobile](#d-037-put-desktop-first-then-web-then-mobile). **He has not approved a setting, protagonist, art style, operating system, store, engine, case or production.** Those are proposals below or [open questions](open-questions.md). He is OK with one forest image on a condition that nobody has met yet ([D-034](#d-034-use-the-forest-image-as-the-visual-reference-if-consistency-holds)).
 
 ## Sources
 
@@ -147,6 +147,22 @@ These instructions apply now, although §2 does not list them as confirmed direc
 - **Alternatives considered:** pause paid lookups and use only the sources already collected.
 - **Discipline:** project management, research. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md). **Related:** D-021.
 - **Limits:** he did not define "important". This covers web search and page reading only. It does not authorize images or other spending, and it does not answer [Q-003](open-questions.md#q-003-may-the-team-make-a-limited-set-of-test-images).
+
+## Approved: Joff's product decisions after the master prompt
+
+### D-037: Put desktop first, then web, then mobile
+
+- **Status:** `APPROVED` by Joff, 27 Dec 2026, 11:38:40, in [the Space](https://ampcode.com/threads/T-01a29cad-163a-73c1-932b-72d64d83d8a4).
+- **His words:** "Ok primary platform is desktop, web, then mobile"
+- **What he was answering:** no question about platforms. He sent this on his own, shortly after asking for the project's status.
+- **What it means:** desktop is the primary platform, web comes second and mobile third.
+- **How the team applies it:** the order is a standing priority. Phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. These are the Space's instructions, not Joff's words. The team reads "web" as a version that runs in a browser.
+- **Rationale:** he gave none.
+- **Alternatives considered:** none recorded in his message. The team had proposed phones and tablets first, with PC first as the strongest alternative ([player research](../research/players-and-platforms.md#what-this-means-for-bakas)).
+- **Known cost:** two surveys in that research put phones at 95% of Filipino gamers and PC at 28% to 49%. This is recorded for planning and does not reopen his decision.
+- **Discipline:** planning, with effects on art, interface, gameplay, architecture, audio and testing. **Affects:** `AGENTS.md`, [Onboarding](onboarding.md), [Open Questions](open-questions.md), and the pages named below. **Related:** D-010, D-035.
+- **Pages not yet revised:** when this entry was written, many planning, design, research, interface, architecture, audio, cutscene and testing pages still put phones first or used phone limits. Their owners are revising them. Where a page disagrees with this order, this entry wins.
+- **Limits:** he did not name an operating system, store, release date or budget. He did not say whether this is also the release order, whether the web version is the full game, or which phones come later. Those stay open in [Q-008](open-questions.md#for-joff-after-stage-4-research), [Q-019](open-questions.md#for-joff-after-stage-4-research) and [Q-020](open-questions.md#for-joff-after-stage-4-research). This does not choose an engine (Q-018) or authorize images, a prototype, code, production, spending or outside contact. Art and asset design still come first (D-035).
 
 ## Proposed: not approved
 
