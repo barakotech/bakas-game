@@ -1,6 +1,6 @@
 # Period and region references (RB-05)
 
-**Owner:** Research Lead · Pre-production, 27 Dec 2026 · Independently reviewed 27 Dec 2026, including the section on everyday life
+**Owner:** Research Lead · Pre-production, 28 Dec 2026 · Independently reviewed 27 Dec 2026, including the section on everyday life. Tricycle photos SRC-236 to SRC-240, added 28 Dec 2026, were checked the same day by the Project Manager, who opened the photos and compared the listed dates and licenses with their pages
 
 **The evidence supports the late 1990s for isolation, but the exact year matters: a story in 1998 has few phones, while one in 2001 has millions of people texting.** In 1998 about half of rural homes had no electricity and 3% had a telephone. Of the regions we compared, Central Visayas (Bohol, Cebu, Negros Oriental) had the most photos viewable online, but most date from 2002 to 2006 and many are copyrighted. We found no dated photo of a waiting shed, and none of a tricycle between about 1970 and 2002.
 
@@ -118,9 +118,9 @@ Sidecars were welded from galvanized sheet and steel bars, according to a 2002 s
 
 The rainy 1998 road is a test scene, not canon (D-030). We opened and looked at every photo listed here.
 
-**Match tricycles to a province.** A visitor wrote in 2002 that Mandaue's were "much more elaborately decorated than in Bohol" (SRC-081). A Cebu maker told Japan's consulate that local rules on seats, windshields and luggage space make each city's design different (Dec 2022, [SRC-083](https://www.cebu.ph.emb-japan.go.jp/itpr_ja/11_000001_00563.html)). The same article says that windshields in Tagbilaran and Dumaguete cover the driver as well as the passengers, which describes 2022, not 1998. Do not mix details from the rows below into one vehicle.
+**Match tricycles to a province.** A visitor wrote in 2002 that Mandaue's were "much more elaborately decorated than in Bohol" (SRC-081). A Cebu maker told Japan's consulate that local rules on seats, windshields and luggage space make each city's design different (Dec 2022, [SRC-083](https://www.cebu.ph.emb-japan.go.jp/itpr_ja/11_000001_00563.html)). The same article says that windshields in Tagbilaran and Dumaguete cover the driver as well as the passengers, which describes 2022, not 1998. SRC-238 shows such a windshield in Tagbilaran in 2006. Do not mix details from the rows below into one vehicle.
 
-**No tricycle photo here falls between about 1970 and 2002.** The later ones, from 2002 to 2010, are stand-ins for 1998, not proof.
+**No tricycle photo here is dated between about 1970 and 2002.** The later ones, from 2002 to 2010, are stand-ins for 1998, not proof. One undated Bohol photo was online by 28 March 2002 (SRC-240). It may be the closest to 1998, but we do not know when it was taken.
 
 | Need | Reference | Place and date | What it shows | Rights |
 |---|---|---|---|---|
@@ -128,6 +128,11 @@ The rainy 1998 road is a test scene, not canon (D-030). We opened and looked at 
 | Tricycle, row | [Malatapay tricycles](https://gotouring.com/razzledazzle/journal/journalphoto060.html), SRC-081 | Negros Oriental, 2002 | Many parked together, numbered and named, flat windshields, roof racks | © Jim Richter |
 | Tricycle, open frame | [Carabao on a tricycle](https://gotouring.com/razzledazzle/journal/journalphoto061.html), SRC-081 | Negros Oriental, 2002 | Metal frame joined to the motorcycle; one roof over both | © Jim Richter |
 | Tricycle, rear | [Tricycle backside](https://commons.wikimedia.org/wiki/File:Tricycle_backside.jpg), SRC-087 | Panglao, Bohol, 27 Mar 2006 | Sidecar beside the rear wheel, two back windows, luggage shelf, mudguard | Public domain |
+| Tricycle, rear | [Tricycle Bohol1](https://commons.wikimedia.org/wiki/File:Tricycle_Bohol1.jpg), SRC-236 | Tagbilaran, Bohol, 24 Mar 2006 | White, number 176: four slot windows, open luggage space, mud flaps, painted slogan | Public domain |
+| Tricycle, inside | [Tricycle Bohol2](https://commons.wikimedia.org/wiki/File:Tricycle_Bohol2.jpg), SRC-237 | Tagbilaran, Bohol, 24 Mar 2006 | Round mirror on a stem at the driver's left, tinted windshield with a clear band, red shelf with pockets, handlebar | Public domain |
+| Tricycle, front and passenger side | [Tricycle Bohol3](https://commons.wikimedia.org/wiki/File:Tricycle_Bohol3.jpg), SRC-238 | Tagbilaran, Bohol, 24 Mar 2006 | Blue, number 1812: one windshield across sidecar and motorcycle, front panel with an opening for the headlamp, red bench, spoked wheels | Public domain |
+| Tricycles, rear and driver's side | [Tricycle tagbilaran](https://commons.wikimedia.org/wiki/File:Tricycle_tagbilaran.jpg), SRC-239 | Tagbilaran, Bohol, 8 June 2009 | Three parked: how the body reaches over the motorcycle, slot windows, a roof rack, number 0809 | CC BY-SA 3.0 or GFDL. **Weak: 11 years late** |
+| Tricycle, front and driver's side | [Boholano Tricycle](https://www.bohol.ph/picture111.html), SRC-240 | Bohol, **undated, online by 28 Mar 2002** | Red: one windshield across both, "FOR HIRE" roof sign, front panel with a window for the headlamp, open driver's side | © Martin van der Veer |
 | Tricycle, rear corner | [Tacloban tricycle](https://commons.wikimedia.org/wiki/File:Tricycle_in_the_Philippines.JPG), SRC-088 | Tacloban, Leyte, 4 Apr 2006 | Outer wheel, luggage rack, fringed roof, cracked concrete street | CC BY-SA 4.0 |
 | Tricycle, side and seats | [Dumaguete tricycle](https://commons.wikimedia.org/wiki/File:Tricycle-Philippines-Dumaguete.JPG), SRC-089 | Negros Oriental, May 2010 | High seat, small seat facing it, footboard, wheel | Public domain. **Weak: 12 years late** |
 | Tricycle, loaded side | [Students on a tricycle](https://commons.wikimedia.org/wiki/File:Overloaded_tricycle_in_the_Philippines_with_students.jpg), SRC-090 | **Iloilo City or Miagao, Iloilo (from a sign; not settled)**, 5 Jan 2004 | How people ride inside, behind and on top; school uniforms | CC BY-SA 3.0 |
@@ -152,19 +157,21 @@ The rainy 1998 road is a test scene, not canon (D-030). We opened and looked at 
 
 In every photo where the layout is clear, the sidecar is on the rider's right.
 
+**SRC-237 and SRC-238 very likely show one tricycle.** The camera clock puts them eight minutes apart. Both show blue paint, red upholstery and a red front fork. In both, a bracket with a round hole sits on the post behind the windshield divider, with a card beside it. Together they show the front, the passenger side and part of the inside, but not the rear or the driver's side. SRC-236 and SRC-087 show two other vehicles, numbered 176 and 067.
+
 **Utility poles.** In 1989 the World Bank wrote that rural cooperatives used wooden poles "throughout the system" ([SRC-077](https://documents1.worldbank.org/curated/en/960031468295505720/pdf/multi-page.pdf)). The electrification agency then issued standards for concrete and steel poles in December 1992 and wood poles in September 1993 ([SRC-078](https://www.nea.gov.ph/ao39/phocadownload/MEMO%20TO%20ECs/2018/NEA%20Memo%20to%20ECs%20No.%202018-033%20-%20Conformity%20of%20Poles%20to%20NEA%20Standards%20as%20to%20its%20Specifications%20and%20Quality.pdf)). Late 1990s cost data lists poles mostly 30 to 35 feet long, about 50 to 100 m apart, in wood or concrete ([SRC-096](https://www.esmap.org/sites/default/files/esmap-files/Rpt_gridextensionesm227.pdf), appendix A). A slim, plain wooden pole is the best-supported choice for 1998.
 
 **This conflicts with the test scene.** The [master prompt](../management/master-prompt.md) asks for an "aging concrete electrical post" in section 17. Concrete was possible: the standard existed, and the cost data lists one cooperative, Tarelco II, using concrete poles. A World Bank project also bought concrete poles for rural cooperatives, but signed the contract only in April 1997. At the end of 1998 the maker was still drilling missing holes in many of them. The project included Boheco I, a Bohol cooperative, but we did not find whether it received concrete poles ([SRC-130](https://documents1.worldbank.org/curated/en/134491468294958826/pdf/multi-page.pdf)). But we found no evidence of an aging concrete post in rural Bohol in 1998, and none of the cooperatives in the cost data is identified as being there. A pole made to the 1992 standard would have been six years old at most. SRC-087 shows smooth, pale poles in Panglao that look like steel or concrete, but in 2006. **PROPOSED:** use a plain wooden post in the test scene, or keep the concrete one and label it invented. Joff decides, because the scene is his.
 
 **Waiting sheds.** They belong in the period: a 1989 bill sought money for one in Loay, Bohol ([SRC-097](https://ldr.senate.gov.ph/bills/house-bill-no-26235-8th-congress-republic)), and a village in Leganes, Iloilo, built a large one at a highway junction in the early 1990s ([SRC-098](https://leganes.gov.ph/barangay-guihaman)). Neither source describes its materials or shape.
 
-**Rights:** use all of these to learn how things looked. Look only: do not trace, paste or feed them into an image tool. "©" photos need the owner's permission for any other use, and CC BY-SA photos carry conditions. Jim Richter's photo pages say "©", but his [home page](https://gotouring.com/razzledazzle/) offers the photos under CC BY 3.0, with credit and a link, and says that nobody pictured signed a release. Check this again before proposing any use beyond looking. "No known restrictions" does not mean public domain. SRC-090 and SRC-094 show students and children, and SRC-087 shows a license plate. We copied no images into the repository.
+**Rights:** use all of these to learn how things looked. Look only: do not trace, paste or feed them into an image tool. "©" photos need the owner's permission for any other use, and CC BY-SA photos carry conditions. Jim Richter's photo pages say "©", but his [home page](https://gotouring.com/razzledazzle/) offers the photos under CC BY 3.0, with credit and a link, and says that nobody pictured signed a release. Check this again before proposing any use beyond looking. "No known restrictions" does not mean public domain. SRC-090, SRC-094 and SRC-236 show students or children, SRC-240 shows a driver, and SRC-087, SRC-236 and SRC-239 show license plates. We copied no images into the repository.
 
 ### Missing references
 
 1. A waiting shed photographed between 1995 and 2003, in any region. This is the largest gap. The July 2002 Biking photo (SRC-081, photo 031) shows a small green roofed structure at left. It is unidentified and worth asking a local person about.
-2. A tricycle's mirrors. No photo is sharp enough.
-3. Any tricycle between about 1970 and 2002, and one tricycle seen from several sides.
+2. A tricycle's mirrors before 2006. SRC-237 shows one round mirror, but not where its stem is fixed.
+3. Any tricycle dated between about 1970 and 2002, and one tricycle seen from every side. SRC-237 and SRC-238 answer the second only in part, and for 2006.
 4. Any 1990s tricycle or village road in Southern Tagalog or Panay.
 5. An unpaved village road, a close view of a pole's top, and a road at night.
 6. Everyday clothes of older women, a tricycle driver's clothes, and rain clothing.
@@ -173,7 +180,7 @@ In every photo where the layout is clear, the sidecar is on the rider's right.
 9. A 1990s village kitchen. The nearest photos are listed under "Everyday life in the late 1990s".
 10. Forest plants and forest paths. This page has none; the [forest test references](forest-test-references.md) cover Bilar in 2002 only.
 
-The [consistency strategy](../art/consistency-strategy.md) (PROPOSED, RB-07, "Sources") requires choosing one locality and finding dated, rights-cleared regional evidence, including for the shed and for the same tricycle construction from multiple sides. Missing evidence blocks the run. We have found neither, and no photo listed here has been cleared for that use.
+The [consistency strategy](../art/consistency-strategy.md) (PROPOSED, RB-07, "Sources") requires choosing one locality and finding dated, rights-cleared regional evidence, including for the shed and for the same tricycle construction from multiple sides. Missing evidence blocks the run. We have found no such shed. For the tricycle we have only SRC-237 and SRC-238, from 2006, without the rear or the driver's side. No photo listed here has been cleared for that use.
 
 ## What this means for BAKAS
 
@@ -181,7 +188,7 @@ The [consistency strategy](../art/consistency-strategy.md) (PROPOSED, RB-07, "So
 
 **PROPOSED region:** a fictional town in Central Visayas, modeled on Bohol or Negros Oriental, because artists can check it against dated photos. **This choice follows the photos, not story or culture.** It is reasonable for an art test but too weak to settle Q-005. The year and region also pull apart: we propose 1998 or 1999, while most of the region's photos are from 2002 to 2006. The choice depends on the folklore research. It would also need a Cebuano speaker to check names and dialogue, which adds to the Filipino and English in Q-009.
 
-**Strongest alternative region:** Western Visayas. It had more bamboo and thatch homes and slightly less electric light. The 1999 photos captioned Negros Occidental belong to it, and so, probably, does the clearest side view of a tricycle. It needs more photo research first.
+**Strongest alternative region:** Western Visayas. It had more bamboo and thatch homes and slightly less electric light. The 1999 photos captioned Negros Occidental belong to it, and so, probably, does the photo of students on a tricycle (SRC-090). It needs more photo research first.
 
 **Strongest alternative period:** the present day, in the same region. Choose it if reference cost matters more than isolation.
 

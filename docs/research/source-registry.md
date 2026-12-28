@@ -1,6 +1,6 @@
 # Source registry
 
-**Owner:** Research Lead · Pre-production, 27 Dec 2026
+**Owner:** Research Lead · Pre-production, 28 Dec 2026
 
 Each source used in BAKAS research has one permanent `SRC-` number. We opened every source listed here. To add one, send the Research Lead its title, author, date, link, the passage you used and who gains from the claim.
 
@@ -8,7 +8,7 @@ Each source used in BAKAS research has one permanent `SRC-` number. We opened ev
 
 "Undated" means the page shows no date. Unless a row says otherwise, we opened it on 27 Dec 2026.
 
-Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-230.
+Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-241.
 
 ## Players, platforms and money (RB-01)
 
@@ -199,6 +199,11 @@ Photos are listed as references to look at, not as assets. "Rights" gives what t
 | SRC-162 | Bohol.ph, [Getting Around on Bohol](https://bohol.ph/article119.html) | Feb 2006, Bohol | Bus trips | B: resident's travel guide. **Eight years late** |
 | SRC-163 | BOHECO I, [About us](https://boheco1.com/about-us) | Undated, awards to 2017, Bohol | Electricity in villages | B: the cooperative's own list of awards |
 | SRC-164 | Resources for the Future, [Lighting Up the Last Mile](https://media.rff.org/documents/RFF-DP-16-22-REV.pdf) | 2016, survey of 2010, Bohol | Gap between the two cooperatives | B: discussion paper using official surveys. **12 years late** |
+| SRC-236 | Magalhães, Wikimedia Commons, [Tricycle Bohol1](https://commons.wikimedia.org/wiki/File:Tricycle_Bohol1.jpg) | 24 Mar 2006, Tagbilaran, Bohol | Tricycle rear, street | A: the camera date agrees. Rights: public domain, released by the photographer. Opened 28 Dec 2026 |
+| SRC-237 | Magalhães, Wikimedia Commons, [Tricycle Bohol2](https://commons.wikimedia.org/wiki/File:Tricycle_Bohol2.jpg) | 24 Mar 2006, Tagbilaran, Bohol | Tricycle inside, mirror | A: as SRC-236. Very likely the same vehicle as SRC-238, which is our inference. Opened 28 Dec 2026 |
+| SRC-238 | Magalhães, Wikimedia Commons, [Tricycle Bohol3](https://commons.wikimedia.org/wiki/File:Tricycle_Bohol3.jpg) | 24 Mar 2006, Tagbilaran, Bohol | Tricycle front and passenger side | A: as SRC-236. Opened 28 Dec 2026 |
+| SRC-239 | Wolfgang Hägele, Wikimedia Commons, [Tricycle tagbilaran](https://commons.wikimedia.org/wiki/File:Tricycle_tagbilaran.jpg) | 8 June 2009, Tagbilaran, Bohol | Tricycle rear and driver's side | A for 2009, weak for 1998: the date is the page's own, because the file holds no camera date. Uploaded by the user Scandi as own work. Rights: CC BY-SA 3.0 or GFDL. Opened 28 Dec 2026 |
+| SRC-240 | Martin van der Veer, on Jeroen Hellingman's Bohol site, [Boholano Tricycle](https://www.bohol.ph/picture111.html), with an [archived copy of 28 Mar 2002](https://web.archive.org/web/20020328104752/http://www.bohol.ph:80/picture.php?id=111) | **Undated**, online by 28 Mar 2002, Bohol | Tricycle front and driver's side | B: the page gives no date or town. The archived page names the same photographer and image file, but the oldest archived copy we found of the image itself is from 2007. Rights: © Martin van der Veer. Opened 28 Dec 2026 |
 
 ## Forest test, Bilar (requested for the forest study)
 
