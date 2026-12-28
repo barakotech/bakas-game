@@ -12,6 +12,8 @@ Joff is the project owner. Only he approves major creative, narrative, gameplay,
 
 **Make it scary.** Joff rejected the look of the first prototype and wrote, "the requirement of horror and mystery case files was pretty clear" (D-039). By the Space's reading, *Ravenhearst* is a reference for how the search and interface are presented, and the forest concept (D-034) is the benchmark for detail and dread. This sets a feel, not an art style. Copy nothing from another game. Joff then accepted the darker 3D pictures in the prototype's second version: "Ok with that new images. Keep it consistent" (D-040). By the Space's reading, that look is the direction for the prototype, and recurring objects and places must match between its pictures. The final art style is still open (Q-014).
 
+**Keep the prototype's play and mood, and change how it is presented.** On 28 Dec 2026 Joff wrote, "The game play is ok, the scene mood is ok." He asked for eerie background music, a scene that fills the screen with the item list and dialogue laid over it and characters shown, found items removed from the scene, and sounds for finds (D-041). Some `PROPOSED` pages still say otherwise. For the prototype, follow D-041. He has not said whether this binds the finished game.
+
 **Desktop comes first, then web, then mobile.** Joff's words are "Ok primary platform is desktop, web, then mobile" (D-037). He has not chosen an operating system, store or release date. By the Space's instruction, phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. If a page disagrees with this order, follow D-037 and tell the Steward.
 
 ## Before you start work
