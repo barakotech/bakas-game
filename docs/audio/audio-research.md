@@ -1,10 +1,12 @@
 # What should players hear while they search?
 
-Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 27 Dec 2026 · `PROPOSED`. The 10-object, container view and desktop revisions passed independent review after minor fixes. The D-039 audio revision passed review by the Project Manager. Joff has not chosen an audio direction.
+Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 28 Dec 2026 · `PROPOSED`. The earlier desktop and D-039 revisions passed review. The D-041 revision passed independent review with minor fixes, which are included. The finished game's audio direction remains `OPEN`.
 
 **APPROVED ([D-039](../management/decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)): BAKAS must feel scary.** Mystery Case Files is the reference for that feeling. The sounds, music and timing must be original.
 
-**PROPOSED for Stage 5: keep A, but make the place itself frightening.** For example, after dark, rain ticks overhead. A timber creaks with each gust. The wind dies away. After a pause the timber creaks again. The player has a reason to wonder who else is there, even when nothing moves. Leave room for the next gust to sound ordinary. Save original music for the two cutscenes.
+**APPROVED for the rough prototype only ([D-041](../management/decision-register.md#d-041-keep-the-prototypes-play-and-mood-and-change-how-it-is-presented)):** eerie background music and a sound when a found item leaves the picture. Whether either requirement carries into the finished game is **OPEN**.
+
+**PROPOSED for Stage 5: try B first.** Let quiet, uneasy music carry the search through long gaps between discoveries. Leave stretches where the place takes over. For example, after dark, rain ticks overhead. A timber creaks with each gust. The wind dies away. After a pause the timber creaks again. Let the player hear that last creak clearly even with music enabled.
 
 **In play (PROPOSED):** keep the search unsettling between discoveries. A find makes a pencil tick; a wrong tap makes a dull touch. Give the trace, the discovery that changes what the player knows, its own quiet sound. The pictures and text must carry the dread and the whole mystery with sound off.
 
@@ -20,18 +22,20 @@ The [confirmed direction](../management/decision-register.md) (D-001–007) puts
 
 | PROPOSED direction | Search and silence | Cutscenes and tradeoff |
 |---|---|---|
-| A. Listen to the place (revised, recommended) | Establish a familiar pattern, break it once, then let the player listen for its return. Vary the gaps. No search music. Let one expected layer fade out at the trace explanation, never at an ordinary find or early trace tap. Keep a faint background and bring the layer back slowly. | Carry the surroundings across the cut. A short original acoustic phrase returns changed after search. A predictable loop can turn dread into waiting for the next effect. **OPEN:** what makes the music recognizably BAKAS. Propose instruments only after a cultural check. |
-| B. Follow a musical thread | Keep the same place sounds. Bring in short, widely spaced variations on the cutscene music during search, with longer gaps than passages of music. Rest the music entirely for hints and the trace explanation. | Music can sustain unease through a quiet stretch and connect episodes. It needs more variations and can mask a voice or teach players to expect a scare every time it starts. |
+| A. Listen to the place | Establish a familiar pattern, break it once, then let the player listen for its return. Vary the gaps. No search music. Let one expected layer fade out at the trace explanation, never at an ordinary find or early trace tap. Keep a faint background and bring the layer back slowly. | Carry the surroundings across the cut. A short original acoustic phrase returns changed after search. A predictable loop can turn dread into waiting for the next effect. **OPEN:** what makes the music recognizably BAKAS. Propose instruments only after a cultural check. |
+| B. Follow a musical thread (recommended for testing) | Keep A’s place sounds. Let short, widely spaced variations on the cutscene music enter and recede independently of player progress. Leave the music out of hints and the trace explanation. | A returning phrase can connect the search to the cutscenes. It needs more variations and can mask a voice or teach players to expect a scare every time it starts. |
 
-**Why A:** the same creak can sound harmless in the wind and frightening in still air. That uncertainty belongs to the place, leaves the cause open and gives speech room. On a return visit, keep the same room sound and the same material sounds for recurring objects. Change distance, weather or muffling only when the picture or story accounts for it. By [untested estimates](../design/gameplay/level-progression.md), one level takes experienced players about 3.5 to 5 minutes and newcomers 8 to 12, so either direction must stay comfortable for at least 12 minutes.
+**Why test B first:** it follows the prototype’s requested mood without needing more suspicious noises that players might mistake for clues. Keep music separately adjustable. The place must still work alone. On a return visit, keep the same room sound and the same material sounds for recurring objects. Change distance, weather or muffling only when the picture or story accounts for it. By [untested estimates](../design/gameplay/level-progression.md), one level takes experienced players about 3.5 to 5 minutes and newcomers 8 to 12, so either direction must stay comfortable for at least 12 minutes.
 
-**PROPOSED test, only if later authorized:** compare A and B at matched speech levels over the same long search and a revisit. Ask when players felt afraid between events, what they thought a sound meant and whether it made them search a particular spot. Check for missed words, fatigue and predictable repeats. Repeat muted. Prefer B if A repeatedly loses tension between events and B sustains it without masking speech or suggesting answers. If both fail, revise the scene. Neither direction treats a region, a belief or ordinary rural life as a warning sound.
+**PROPOSED test, only if later authorized:** compare A and B at matched speech levels over the same long search and a revisit. Ask when players felt afraid between events, what they thought a sound meant and whether it made them search a particular spot. Check for missed words, fatigue and predictable repeats. Repeat muted. Prefer A if it sustains dread equally well or if B repeatedly obscures speech, distracts from finds or tires listeners. If both fail, revise the scene. Neither direction treats a region, a belief or ordinary rural life as a warning sound.
+
+**PROPOSED music review:** keep the source and authorship record. Listen to the full score alone and in play, including both sides of each repeat. Ask independent listeners separately whether they recognize a particular tune and where. Hold a flagged phrase for review before reuse. A familiar instrument or mood alone does not identify a melody. A negative recognition check cannot establish rights.
 
 ## Decisions reserved for Joff
 
-1. **Q-017:** choose A or B and how much acting to include. We recommend A with no character acting. B adds an estimated two or three short musical variations for search in the first playable level.
+1. **Q-017:** choose A or B and how much acting to include for the finished game. We recommend testing B with no character acting. B adds an estimated two or three short musical variations for search in the first playable level.
 2. **Q-005/009:** choose the community, period and languages before casting. We recommend recorded coverage for all text wherever players cannot rely on their own reader. The accessibility page [proposes](../ui/accessibility.md#filipino-speech-is-a-gap-on-most-devices) that no version in Filipino is released, on any platform, until the game can read its Filipino text aloud. Only Joff can accept a gap in reading aloud.
-3. **Sources and Q-027:** we recommend local recordings for places, effects with verified reuse rights and original music written for the cutscenes. Decide separately what may appear in the public repository. Approving a direction does not authorize recording, generation, spending, outreach, asset publication or implementation.
+3. **Sources and Q-027:** we recommend local recordings for places, effects with verified reuse rights and original music written for the cutscenes and, if B is chosen, the search. Decide separately what may appear in the public repository. Approving a direction does not authorize recording, generation, spending, outreach, asset publication or implementation.
 
 ## What could make those sounds?
 
@@ -74,7 +78,7 @@ Keep place sounds clearly different from this family. No place sound may come fr
 
 | Event | Sound | With sound off |
 |---|---|---|
-| Find | A short pencil stroke ending in a tap | Outline, check, name for one second and checked, crossed-off entry |
+| Find | A short pencil stroke ending in a tap. If the object moves to the list, start when the find is confirmed and land the tap as it arrives. With reduced motion, confirm immediately. | Show the name for one second and check the list entry. If the object stays, outline it. If it leaves, mark the change in the list even without animation. |
 | Wrong tap | A softer blunt touch without the stroke; do not overlap the sound on rapid taps; every wrong tap still shows its ring | Small ring at the tap, gone within half a second. No penalty. |
 | Hint | One soft sweep for the area, a tighter double touch for the outline | Named target, broad circle then exact outline. No directional listening. |
 | Trace | A page lift and settle, distinct even on an early tap. Reserve the break in ambience for the explanation. | Unique mark and neutral acknowledgment if early. Save it, then show the close view, explanation and case-file entry at the normal reveal. |
@@ -84,7 +88,7 @@ Keep place sounds clearly different from this family. No place sound may come fr
 
 Reuse the [interface direction](../ui/interface-direction.md#feedback-still-works-with-sound-off) sounds for finds, wrong taps and hints in the view. A wrong tap leaves the view open. For a hint targeting the contents, the first step frames the visible picture and shows “It is in here.” The second outlines the object.
 
-Rotate variants without immediate repeats. Stagger long background loops with different lengths and irregular rests. Never stack wrong taps over a find. Speech comes first. Lower music, ambience and effects under it, including under the system screen reader, and bring them back gradually. Where the game cannot tell when that reader speaks, offer a persistent quieter mix. When effects compete, play trace, find, hint, then miss.
+Rotate variants without immediate repeats. Stagger long background loops with different lengths and irregular rests. Never stack wrong taps over a find. Shorten overlapping tails on rapid finds without dropping any confirmation. Lower music before a planned foreground sound, keep it low until the last overlapping sound ends and restore it gradually. Test the first instant of the sound as well as the average level. Speech comes first. Lower music, ambience and effects under it, including under the system screen reader, and bring them back gradually. Where the game cannot tell when that reader speaks, offer a persistent quieter mix. When effects compete, play trace, find, hint, then miss.
 
 Never drop a spoken find, trace or hint message: show it at once, and read it when the current line ends. A new press, or a change of focus made by the player, stops the current line. A change of focus that the game makes when a container view opens or closes never does, so the found object's name and the return message are always finished. Keep pending messages available. Finish a description before announcing an offer of help. Avoid simultaneous reader and actor delivery.
 
@@ -209,7 +213,7 @@ Reconsider synthesis if text becomes too variable for complete recorded coverage
 
 ### How much sound would one slice need?
 
-**PROPOSED planning estimate for A.** The desktop plan uses 10 listed objects in every level. The [one-level comparison](../planning/pre-production-plan.md) assumes one environment, one container that opens in a separate view, one separate trace and two cutscenes. The trace brings the example to 11 finds. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
+**PROPOSED planning estimate for both directions.** The desktop plan uses 10 listed objects in every level. The [one-level comparison](../planning/pre-production-plan.md) assumes one environment, one container that opens in a separate view, one separate trace and two cutscenes. The trace brings the example to 11 finds. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
 
 | Type | Level | Both cutscenes together, additional |
 |---|---:|---:|

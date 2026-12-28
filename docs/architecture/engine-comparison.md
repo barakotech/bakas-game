@@ -1,6 +1,6 @@
 # Which engine should BAKAS use? (RB-08)
 
-**Owner:** Technical Architect · Topic 18 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review. **This version is rewritten for desktop first. It passed independent engineering review with minor fixes, now applied.** The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. The Technical Architect accepted them, and nobody else has checked them. Joff has not approved an engine or this structure.
+**Owner:** Technical Architect · Topic 18 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review. **This version is rewritten for desktop first. It passed independent engineering review with minor fixes, now applied.** The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. The Technical Architect accepted them, and nobody else has checked them. **The text on found objects leaving the picture was added on 28 Dec 2026. It passed independent review with minor fixes, which are included.** Joff has not approved an engine or this structure.
 
 **PROPOSED: plan around Godot 4.8, and confirm it with a small test on a desktop computer and in browsers before anyone builds the slice.** It is free, it lets us arrange light and effects in a visual editor, and its license puts no limit on how our agents work. Our agents could also build the Windows, Mac, Linux and browser versions from one Linux computer. **Its weak point is the browser: Godot has no screen reader support there.** Unity has the same gap. Flutter does not, but it is weaker for layered art.
 
@@ -140,7 +140,7 @@ Squares and gaps grow together, so the larger square on the big screen brings no
 
 ### The first scene can load in 60 seconds
 
-At 10 megabits a second, 60 seconds is 75 MB. **With art stored with light loss, the first scene needs about 27 MB in Godot, or roughly 22 seconds.** This is a calculation. It leaves out start-up time, and no BAKAS file exists to measure.
+At 10 megabits a second, 60 seconds is 75 MB. **With art stored with light loss, the first scene needs about 27 MB in Godot, or roughly 22 seconds.** This is a calculation. It leaves out start-up time, and no finished BAKAS file exists to measure.
 
 | Loaded before the first scene | Light loss | Lossless |
 |---|---:|---:|
@@ -155,7 +155,7 @@ At 10 megabits a second, 60 seconds is 75 MB. **With art stored with light loss,
 - **Godot:** realistic. One cutscene picture split into four extra moving layers adds about 8 MB with light loss.
 - **Flutter:** realistic. Its drawing part is about 7 to 8 MB smaller, before our app code.
 - **Unity:** probably, but we could not measure its size without a build.
-- **Lossless art fits only just.** Adding ten clear object drawings brings it to 74 MB, so we recommend light loss in the browser, after the Art Director compares them.
+- **Lossless art fits only just.** Adding ten clear object drawings brings it to 74 MB, so we recommend light loss in the browser, after the Art Director compares them. If found objects leave the picture, their layers add about 9 MB more. That makes 83 MB, which is over the limit.
 
 **Load the rest while the player searches:** clear object drawings, later speech, the trace's close view, the next cutscene, then the next level. Fetch the second language only if the player picks it. A whole case takes about 180 MB with light loss, or two and a half minutes, so it cannot load at once.
 
@@ -171,7 +171,27 @@ One set of masters can feed two exports. **PROPOSED:** lossless art on desktop, 
 | GPU-compressed, 8 bits a pixel | 254 MB | 339 MB | 416 MB |
 | Lossless, assumed 12 bits a pixel | 382 MB | 509 MB | 586 MB |
 
-This counts 6 scenes, 28 cutscene pieces, 6 close views of traces, 68 clear drawings of objects and about 77 MB of sound. The 68 drawings come from the phone-first plan. The desktop plan is 60 (`PROPOSED`), so these totals are slightly high. Godot adds about 37 MB for Windows or 30 MB for Linux, measured from its published files. A high estimate, with 30 transparent cutscene pieces, four container views and seven pictures split into layers, comes to about 320, 620 and 1,040 MB. That is an ordinary size for a desktop game, in our judgment.
+This counts 6 scenes, 28 cutscene pieces, 6 close views of traces, 68 clear drawings of objects and about 77 MB of sound. The 68 drawings come from the phone-first plan. The desktop plan is 60 (`PROPOSED`), so these totals are slightly high. Godot adds about 37 MB for Windows or 30 MB for Linux, measured from its published files. A high estimate, with 30 transparent cutscene pieces, four container views and seven pictures split into layers, comes to about 320, 620 and 1,040 MB. That is an ordinary size for a desktop game, in our judgment. **These totals leave out object layers for the level scenes,** which are needed only if found objects leave the picture.
+
+### Object layers add little if they are cut to size
+
+**This applies only if Joff chooses that found objects leave the picture in the finished game, which is `OPEN` ([Q-012](../management/open-questions.md)).** Each listed object then needs [its own layer over a finished background](architecture-options.md#if-found-objects-leave-the-picture). The sizes below come from the ten finds in one room of the rough prototype, scaled to a scene 3,840 pixels wide.
+
+**What was measured:** the prototype removes a find by covering it with a patch of empty background, which also covers its shadow. In a render about 2,550 pixels wide, the ten patches average about 430 × 440 pixels. As WebP files with light loss they take 223 KB in all, and by calculation 7.7 MB in memory. At 3,840 pixels, that becomes about 650 × 660 each. We use this size for our layers, because they must also hold the shadow. The prototype also has ten smaller cutouts without shadows, for the flight to the list. They take 54 KB and 2.1 MB, and are not counted here.
+
+| Added by object layers | 10 in one level | 60 in one case |
+|---|---:|---:|
+| Memory, uncompressed, with smaller copies | 23 MB | Not all loaded at once |
+| File size with smaller copies: light loss | 3 MB | 17 MB |
+| File size with smaller copies: GPU-compressed | 6 MB | 35 MB |
+| File size with smaller copies: lossless | 12 MB | 70 MB |
+
+- **Cut each layer to its object.** Ten layers at the full size of the scene would need about 440 MB of memory instead of 23.
+- **The heaviest moment stays at about 170 MB** if the game releases the layers before the cutscene. Every listed object has been found by then.
+- **The first scene still loads in time.** With light loss, ten layers add about 2 MB, or 2 seconds at 10 megabits a second. The prototype's files were about a quarter of the size that our light-loss assumption gives, so this is probably high.
+- **This does not change the engine recommendation.** All three engines can draw pictures with transparency over a background.
+
+**This is one dark, rough scene, so other scenes will differ.** It was rendered in 3D, where a clean background costs only another render. A painted picture has to be finished by hand behind every listed object. That work is the larger cost, and this page does not estimate it.
 
 ## License, price and support
 
@@ -301,7 +321,7 @@ The heaviest moment is a scene handing over to a cutscene, while the trace's clo
 | GPU-compressed, 8 bits a pixel | 268 MB | 357 MB | 434 MB |
 | Lossless, assumed 12 bits a pixel | 401 MB | 535 MB | 612 MB |
 
-The engine is not included. [Godot's importer][g-importer] saves the smaller copies in the file. Making them on the phone would avoid that, but may slow loading (P2). The table includes the 68 clear drawings. It leaves out transparency, extra motion layers and container views, which the text above it covers.
+The engine is not included. [Godot's importer][g-importer] saves the smaller copies in the file. Making them on the phone would avoid that, but may slow loading (P2). The table includes the 68 clear drawings. It leaves out transparency, extra motion layers and container views, which the text above it covers. It also leaves out object layers. If found objects leave the picture, 68 of them would add about 25, 50 and 100 MB at this scene size, by the [estimate above](#object-layers-add-little-if-they-are-cut-to-size). The case would still fit the install limit. With light loss, Godot added, and no clear drawings or container views, the two totals above would rise to about 226 and 213 MB, so both would pass 200 MB.
 
 **Phone store rules apply to every engine:**
 
@@ -332,13 +352,13 @@ These are judgments, without the same research.
 
 ## What we could not verify
 
-1. We ran no engine and tested no game on any computer, browser or phone. The team has made three limited checks, for architecture, accessibility and interface. Only one tested saving: it used a blank page to compare [ways of saving](architecture-options.md#saving-in-a-browser). None ran an engine or any part of BAKAS. All engine claims come from documentation, source code and issue reports. We measured only download sizes, from files that Godot and Flutter publish. A finished game will differ.
+1. We ran no engine, and tested no game made with one. The rough prototype is one web page with no engine, so it says nothing about any engine. The team has run its version 5 only in headless Chromium on Linux, with scripted checks at 16 window sizes. No other device, screen reader or player outside the team has tested it. Before that, the team made three limited checks, for architecture, accessibility and interface. Only one tested saving: it used a blank page to compare [ways of saving](architecture-options.md#saving-in-a-browser). None ran an engine or any part of BAKAS. All engine claims come from documentation, source code and issue reports. We measured only download sizes, from files that Godot and Flutter publish, and the size of the prototype's [object patches](#object-layers-add-little-if-they-are-cut-to-size). A finished game will differ.
 2. We did not reproduce any reported fault or fix: the desktop screen reader lag, Flutter's desktop faults, the browser memory growth, the VoiceOver bug on iPhone or the Android crash.
 3. Nobody has tried a page layer for screen readers with BAKAS. The only evidence that it can work is one small add-on and its author's own report.
 4. Loading time, battery use and the memory of each engine are unknown. So is the size of a Unity browser build.
 5. We could not check how Unity would apply its terms to our agents.
 6. We did not test the purchase add-ons, or check how any engine works with a desktop store.
-7. The bits per pixel, cutscene picture size, number of layers, minutes of speech and music, and size of fonts and screens are assumptions. No BAKAS art or sound exists to measure.
+7. The bits per pixel, cutscene picture size, number of layers, minutes of speech and music, and size of fonts and screens are assumptions. Only rough prototype art and sound exist. We have [sizes for its object patches](#object-layers-add-little-if-they-are-cut-to-size) from one scene, and have not measured the rest.
 8. We did not check picture size limits on real laptops, and we did not confirm the largest picture size on the A07 or the density it reports.
 9. We did not check Apple's download size limits. Our search for speech in Unity was brief.
 

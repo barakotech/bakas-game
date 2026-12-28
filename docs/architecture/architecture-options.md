@@ -1,6 +1,6 @@
 # How should BAKAS be built? (RB-08)
 
-**Owner:** Technical Architect · Topics 14 (technical part) and 19 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review, and its container view text passed a design review. **The changes for desktop first passed independent engineering review with minor fixes, now applied.** They cover clicks, saving in a browser, loading, speech, the checker and picture sizes. The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. An independent reviewer then asked for changes to the text on saving and the keyboard grid, which are included. Joff has not approved an engine or this structure.
+**Owner:** Technical Architect · Topics 14 (technical part) and 19 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review, and its container view text passed a design review. **The changes for desktop first passed independent engineering review with minor fixes, now applied.** They cover clicks, saving in a browser, loading, speech, the checker and picture sizes. The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. An independent reviewer then asked for changes to the text on saving and the keyboard grid, which are included. **The text on found objects leaving the picture was added on 28 Dec 2026. It passed independent review with minor fixes, which are included.** Joff has not approved an engine or this structure.
 
 **PROPOSED: keep each case as a package of data, text and art that no engine owns, and build one player that can play any package.** A new case is then new files, not new code. A program can check every scene before anyone opens the game, and the content survives if the engine changes.
 
@@ -62,7 +62,7 @@ The shape and the square together are the **selection area**. Under AX-18, the 1
 
 The order of tests follows [Rules 2](../design/gameplay/hidden-object-rules.md#2-a-tap-has-one-result): guard, interface, visible shape, square with the nearest center, spent item, then wrong tap. The engine page explains [real millimeters on phones](engine-comparison.md#phones-report-real-millimeters-unreliably).
 
-**Drawing:** use one uncompressed picture with smaller copies for the zoomed-out view, which stops fine detail from shimmering. Add tiles only if art is wider than 4,096 pixels. Add GPU compression only if a test shows a need, and only after the Art Director compares the results.
+**Drawing:** use one uncompressed picture with smaller copies for the zoomed-out view, which stops fine detail from shimmering. Add tiles only if art is wider than 4,096 pixels. Add GPU compression only if a test shows a need, and only after the Art Director compares the results. **One picture is enough only if found objects stay in it.** That choice is `OPEN`, and [removing them](#if-found-objects-leave-the-picture) needs more pictures.
 
 ## A level as data
 
@@ -106,6 +106,8 @@ A shortened example. **TEST ONLY, NOT CANON.** The names come from the interface
 }
 ```
 
+**This example assumes that found objects stay in the picture.** [If they leave](#if-found-objects-leave-the-picture), `scene.art` becomes the picture without them, and each one gets its own layer.
+
 **A container opens in one of two ways**, as [Rules 5](../design/gameplay/hidden-object-rules.md#5-containers) explains. `opens` is `in-place`, as above, or `view` for a container view. If the drawer above had a view, these two items would replace its own and the envelope's:
 
 ```json
@@ -147,6 +149,34 @@ Text lives apart, one file for each language, with the same keys:
 - **IDs never change or get reused** after release, because saves refer to them. An object or trace with a new meaning gets a new ID. IDs are compared alphabetically where the rules ask for the lower one.
 
 **The case's data file** lists its levels and cutscenes in order, and what each one unlocks. It needs no branching, because no approved design asks for it.
+
+### If found objects leave the picture
+
+**This section applies only if Joff chooses that for the finished game, which is `OPEN` ([Q-012](../management/open-questions.md)).** He asked for it in the rough prototype ([D-041](../management/decision-register.md#d-041-keep-the-prototypes-play-and-mood-and-change-how-it-is-presented)). If found objects stay, skip this section. Everything below is `PROPOSED`.
+
+**Each scene then needs one finished background without its listed objects, and a layer for each object.** That is up to 10 layers a level, and up to 60 in a generic case of six levels. If a second object also counts for the same entry, it needs its own layer too, because the player may find either one. Only the one they find leaves. The trace stays, so it needs no layer.
+
+```json
+{
+  "scene": { "art": "test-scene-01-empty", "units": [3840, 2160] },
+  "items": [
+    {
+      "id": "mirror",
+      "layer": { "art": "test-mirror-layer", "box": [[580, 1210], [1020, 1590]] }
+    }
+  ]
+}
+```
+
+- **This shows only what changes.** Shapes, centers and hint circles stay as they are.
+- **The layer is a small picture with transparency,** cut to `box`, which is in scene units. It holds the part of the object that the player can see, and the shadow and reflection that must leave with it. A full-size layer for each object would waste [far more memory](engine-comparison.md#object-layers-add-little-if-they-are-cut-to-size).
+- **The background must be finished behind every object,** including the surface, its light and anything the object hid. Nothing may rest on a listed object, or it would float afterwards.
+- **If a container opens in place, its object lies over the picture of the open container.** That picture must be finished without the object.
+- **In a container view, the object need not leave,** because the view closes one second after the find. That picture needs no version without it. [Rules 3](../design/gameplay/hidden-object-rules.md#3-finding-an-object) says the same. The scene's own picture of that open container never shows the object.
+- **Layers load with their scene** and are drawn in the order the file lists them.
+- **Saving does not change.** The save already lists found objects, so a resumed level leaves their layers out.
+
+**The strongest alternative keeps the complete picture, and stores a small patch of finished background for each object.** It needs the same finished background and about the same space, and the approved picture is shown unchanged at the start. The rough prototype works this way in one room, with patches cut so that they touch no other object. We prefer layers for scenes where shadows and objects meet, because a patch of empty background would erase part of any unfound object it overlaps. A patch that still showed that object would bring it back after it was found. Choose patches if every scene can keep them apart.
 
 ## Cutscenes
 
@@ -289,15 +319,16 @@ Build these in from the first slice, because each is costly to add later:
 
 - An ID is repeated, an ID that was not in the last release matches one from an earlier release, or a picture, name, text or recording is missing in any launch language.
 - A listed object has no shape, or a selection area leaves its picture.
+- **Only if found objects leave the picture:** a listed object that must leave has no layer, or its layer does not cover its whole shape or leaves its picture. The background is missing, has a hole, or still shows an object, so that the picture looks the same with and without that object's layer. The background with every layer in place does not match the approved picture.
 - Selection areas that are live together overlap or sit closer than 35 units at 1×, with squares of 154 units. For mobile later, the test is 2 mm and 9 mm on each test phone. Marks of one trace may overlap. If the game offers 14 mm, it checks that too, at full zoom.
 - A container view fails its own checks, which are separate from the scene's. In the view at 1×, the object must be whole and at least 142 units across its short side (5 mm on a phone, later), and its selection area must be clear of "Back to the scene". In the scene, the open container must pass the same size, overlap and gap checks as when it is closed.
-- There are too few unlisted props, or a listed one overlaps a selection area.
+- There are too few unlisted props, or a listed one overlaps a selection area. If found objects leave the picture, this includes too few props of similar size [near the trace](../design/gameplay/hidden-object-rules.md#the-emptied-picture).
 - Counts, spread, depth, hiding factors or containers break the [scene requirements](../design/gameplay/hidden-object-rules.md#requirements-for-every-scene).
 - A hint circle is too small, does not hold its target's whole selection area, or has its center inside that area, at the largest tap size offered. For a container with a view, this covers its closed and its open shape.
 - The art of a scene or container view is too narrow for the chosen zoom.
 - A cutscene has no summary, text version or still version, or a subtitle is too long.
 
-**It also draws a picture for people:** the scene and each container view at each example screen's size, with every shape, square and hint circle on top. A person compares it with the art (QT-06), because a program cannot tell whether a shape sits on the right object.
+**It also draws a picture for people:** the scene and each container view at each example screen's size, with every shape, square and hint circle on top. A person compares it with the art (QT-06), because a program cannot tell whether a shape sits on the right object. If found objects leave the picture, it also draws the scene without each one and without all of them. A person checks for edges, leftover shadows and unfinished background, which a program cannot judge.
 
 **It cannot judge** whether an object is recognizable, fair, well drawn or culturally right. Those checks stay with people and reviewers.
 
@@ -307,7 +338,7 @@ For the slice, about a dozen finds and one container can be typed in and checked
 
 This is the technical part. The Art Director owns creation and review, in the [consistency strategy](../art/consistency-strategy.md).
 
-1. **Master.** The approved original at full size, with layers if it has them. It is never edited in place; a change makes a new version.
+1. **Master.** The approved original at full size, with layers if it has them. If found objects leave the picture, it needs a layer for each one. It is never edited in place; a change makes a new version.
 2. **Record.** One small file for each version, with every field in [section 16.2](../management/master-prompt.md) and a checksum of the master.
 3. **Export.** A program makes the game's copies from the master, always with the same settings. Nobody edits an export by hand.
 4. **Check.** The program confirms that the record says approved, the checksum matches, the size is right and the color profile is sRGB.
@@ -321,7 +352,7 @@ This is the technical part. The Art Director owns creation and review, in the [c
 
 **PROPOSED:** frame each scene for desktop, and give mobile its own closer views or shorter lists when its turn comes. This needs three habits now, and no extra building:
 
-- Keep layered masters, with clean background behind movable objects.
+- Keep layered masters, with clean background behind movable objects. **Desktop may need this too:** if [found objects leave the picture](#if-found-objects-leave-the-picture), every listed object needs its own layer and a finished background from the first version.
 - Keep item IDs separate from places in the picture. A mobile layout can then reuse the same items with its own shapes.
 - Note possible closer crops in each scene record. Half the width of a 3,840-pixel master still has 1,920 pixels.
 
