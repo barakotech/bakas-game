@@ -1,6 +1,6 @@
 # Hidden-object rules
 
-**Owner:** Gameplay Designer. **Version:** 0.28, 28 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Version 0.17 added the container view in section 5 and an untested estimate about real object sizes. Both passed independent review with minor fixes, which version 0.18 applies. The review did not reproduce the estimate. Version 0.19 adds points about the container view from the accessibility check, and a limit of the size estimate. They passed independent review with minor fixes, which version 0.20 applies. Version 0.21 says that the Size, Room and Hint circles checks cover every layout the game offers. That wording passed independent review with minor fixes, which are included. Version 0.22 makes two small edits from the independent reviewer. Version 0.23 plans for desktop first ([D-037](../../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)), sets 10 objects a level, and rewrites when the game saves and what happens if saving fails. The independent review asked for changes. Version 0.24 makes them, uses the independent check of the layout trial, and includes the changes from a second independent review of the text on saving and the keyboard grid. It also adds later rulings on saving. The same reviewer then checked the changes to that text. Version 0.25 says that the layout trial did not test the Spread check, and that no first-level layout we checked passes it. That change passed independent review with minor fixes, which are included. Version 0.26 adds [scripted events](#12-scripted-events), says how to measure depth, and allows more than one light source. It also says that the rearranged first-level room now passes the Spread check in the model. The UI/UX Designer and the Accessibility Specialist checked the rule for scripted events and asked for changes, which are included. The Game Design Expert reviewed scripted events, depth and light and asked for changes, which are included. The Expert then passed the revised text with minor fixes, which are included. Later wording changes from the Accessibility Specialist, about the lasting change and the caption, are also included, and the Expert has not seen them. Version 0.27 proposed that a found object leaves the picture and added the [emptied picture](#the-emptied-picture) check. The independent review asked for changes. Version 0.28 makes them. It passed an independent recheck with minor fixes, which are included. Joff has not approved this page.
+**Owner:** Gameplay Designer. **Version:** 0.31, 29 Dec 2026. **Phase:** pre-production. The Game Design Expert's review passed v0.6 on 27 Dec 2026. Version 0.7 changed the scene checks to match the QA review and clarified the return control. Version 0.8 split the paper test into experienced players and newcomers. That split passed independent review with minor fixes, which version 0.10 applies. Version 0.13 added the rule for game updates in section 11. It passed independent review with minor fixes, which version 0.14 applies. Version 0.15 marked the picture in a description as open. It passed independent review with minor fixes, which version 0.16 applies. Version 0.17 added the container view in section 5 and an untested estimate about real object sizes. Both passed independent review with minor fixes, which version 0.18 applies. The review did not reproduce the estimate. Version 0.19 adds points about the container view from the accessibility check, and a limit of the size estimate. They passed independent review with minor fixes, which version 0.20 applies. Version 0.21 says that the Size, Room and Hint circles checks cover every layout the game offers. That wording passed independent review with minor fixes, which are included. Version 0.22 makes two small edits from the independent reviewer. Version 0.23 plans for desktop first ([D-037](../../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)), sets 10 objects a level, and rewrites when the game saves and what happens if saving fails. The independent review asked for changes. Version 0.24 makes them, uses the independent check of the layout trial, and includes the changes from a second independent review of the text on saving and the keyboard grid. It also adds later rulings on saving. The same reviewer then checked the changes to that text. Version 0.25 says that the layout trial did not test the Spread check, and that no first-level layout we checked passes it. That change passed independent review with minor fixes, which are included. Version 0.26 adds [scripted events](#12-scripted-events), says how to measure depth, and allows more than one light source. It also says that the rearranged first-level room now passes the Spread check in the model. The UI/UX Designer and the Accessibility Specialist checked the rule for scripted events and asked for changes, which are included. The Game Design Expert reviewed scripted events, depth and light and asked for changes, which are included. The Expert then passed the revised text with minor fixes, which are included. Later wording changes from the Accessibility Specialist, about the lasting change and the caption, are also included, and the Expert has not seen them. Version 0.27 proposed that a found object leaves the picture and added the [emptied picture](#the-emptied-picture) check. The independent review asked for changes. Version 0.28 makes them. It passed an independent recheck with minor fixes, which are included. Version 0.29 proposes that the game [always asks the trace question](#why-the-question-is-always-asked), even if the player noticed the trace early. The Game Design Expert agreed with that default for every level and asked for changes to the text. Version 0.30 makes them in the Expert's wording, including that every trace question must give a new fact or a new reason to look. Version 0.31 adds two connected changes. A player who noticed the trace early gets a reminder with the question, and one press of Hint then outlines the trace, as the Accessibility Specialist asked. The question also never states everything the trace shows, as the Game Planning Lead asked. The Expert passed both, and that wording is included. The version also adds two points from QA, on retesting a scene and on scoring readers, and updates the [table of changes](#changes-to-send-to-the-game-planning-lead). The Expert then reviewed version 0.31 as a whole, together with the other pages that changed with it, and passed it with fixes, which are included. No player has tested it. Joff has not approved this page.
 
 **Recommendation (PROPOSED):** the player finds every object on a list, then the game asks for one last discovery, the trace. List 10 objects and the trace in each level on desktop. Eight is the strongest alternative for a first level. Twelve is an option only where a measured layout shows room for it.
 
@@ -28,7 +28,8 @@ All three options use the same picture, objects and trace, and all three end by 
 
 - **Find:** a listed object or the trace.
 - **Item:** anything in the picture that can react to a tap: a listed object, the trace or a container that opens.
-- **Live item:** an item that can still react. A found object that has not left the picture yet, a found trace and a container that has opened in place are **spent**. A container with a container view is spent only when its object is found.
+- **Live item:** an item that can still react. A found object that has not left the picture yet, a found trace, a noticed trace until Ask begins, and a container that has opened in place are **spent**. A container with a container view is spent only when its object is found.
+- **Noticed trace:** in option A, a trace that the player tapped during Search. It has not answered the trace question. For saving, the keyboard grid and the offer of help, noticing it counts as a find.
 - **Container view:** a separate, larger picture of one open container. It is part of the search, unlike the close view that explains the trace.
 - **Unlisted prop:** anything else in the picture. It never reacts.
 - **Selection area:** the item's visible shape plus a square centred on it, as RB-03 defines. On desktop and web the square is 154 pixels wide in the 3,840-pixel picture. On phones it is 9 mm. The square keeps its size on screen at every zoom.
@@ -43,13 +44,13 @@ All three options use the same picture, objects and trace, and all three end by 
 |---|---|---|
 | Arrive | One or two lines appear over the picture. Taps on the picture do nothing | The player presses Start |
 | Search | The level clock runs. The trace and every listed object are live, except objects in closed containers and objects that can be collected only in a [container view](#the-container-view). A hint is ready | The last listed object is found |
-| Ask | One sentence replaces the list and asks for the trace. The level clock runs. A hint is ready | The trace is found |
+| Ask | One sentence replaces the list and asks for the trace, even if the player already noticed it. In that case a [reminder](#6-the-trace) comes with it. The level clock runs. A hint is ready | The trace is found |
 | Understand | A close view shows the trace with one or two sentences. The game saves the level as complete before this opens. If that save [fails](#if-saving-fails), it opens anyway | The player presses Continue |
 | Done | The trace joins the case file. The cutscene plays | |
 
-If the player already found the trace, Search goes straight to Understand. After the find that ends Search or Ask, the game waits 1 second so the player can see it. During that second the level clock stops, the picture and every button ignore input, and nothing counts as a wrong tap. **Nothing has a time limit.**
+**Search always leads to Ask (`PROPOSED`).** A noticed trace is live again there, and the player taps it to answer. [Below](#why-the-question-is-always-asked) are the reasons and the alternatives. After the find that ends Search or Ask, the game waits 1 second so the player can see it. During that second the level clock stops, the picture and every button ignore input, and nothing counts as a wrong tap. **Nothing has a time limit.**
 
-Options B and C change this table and the first point of rule 6. In B, the evidence is an ordinary named entry, and Search ends when the last entry is found. In C, the question is the last entry on the list, so hints can point to the trace, and Search ends when every entry is complete. Neither has an Ask state.
+Options B and C change this table and the points of rule 6 about the list and an early tap. In both, tapping the trace at any time completes its entry. In B, the evidence is an ordinary named entry, and Search ends when the last entry is found. In C, the question is the last entry on the list, so hints can point to the trace, and Search ends when every entry is complete. Neither has an Ask state, so wherever this page says that Search leads to Ask, it leads to Understand instead. In both, a trace found before the end keeps its mark until Understand.
 
 ### 2. A tap has one result
 
@@ -80,7 +81,7 @@ A scene passes only if the selection areas of live items do not overlap. The nea
 - The object gets an outline and a check mark, its name appears for 1 second, and a sound plays. Its list entry gets a check mark and is crossed out.
 - **The object then leaves the picture (`PROPOSED`, and open for the finished game).** It is gone, with its shadow, by the end of that second, and stays gone until the level ends. A container view closes at the end of that second, so its picture needs no version without the object. Joff asked for this in the rough prototype only ([D-041](../../management/decision-register.md#d-041-keep-the-prototypes-play-and-mood-and-change-how-it-is-presented)). He has not said whether it binds the finished game. [Below](#does-a-found-object-leave-or-stay) are the alternatives.
 - **How it leaves.** It fades, or moves to its name on the list. If its name is not showing, it moves to the List button. With reduced motion on, it only fades in place. Clicks work as usual under a moving object. Until it is gone, its selection area is spent. After that, the place reacts like any other part of the picture.
-- **What never leaves.** The trace stays, with its own mark if it was found early. A container stays, open and empty, with a small check mark once its object is found.
+- **What never leaves.** The trace stays. If the player noticed it early, its mark stays until Ask begins. A container stays, open and empty, with a small check mark once its object is found.
 - **Leaving means "done", not "taken".** Unless the story says so, nobody in the story has removed the object. Close views, cutscenes and return visits may show it in its place.
 - A resumed level opens without the found objects, and nothing replays.
 - Every visible listed object can be found from the start, even when its entry is not on screen.
@@ -125,11 +126,11 @@ A scene passes only if the selection areas of live items do not overlap. The nea
 - **Returning.** A worded control, **"Back to the scene"**, returns at any time, and so does Back. It is separate from the return control that restores the zoom after a hint. The scene keeps the place and zoom it had.
 - **Opening again.** The container stays live until its object is found, so another tap opens the view again. Leaving and opening again cost nothing.
 - **After the find,** the object is marked for 1 second and the view closes by itself. In the scene, the container then carries the small check mark, because its object cannot be seen there. During that 1 second the level clock stops, the picture and every button ignore input, and nothing counts as a wrong tap.
-- **If that was the last listed object,** the same second also ends Search. The view closes into Ask, or into Understand if the trace is already found. There is no second wait.
+- **If that was the last listed object,** the same second also ends Search. The view closes into Ask. There is no second wait.
 - **A wrong tap** works as in the scene: a small ring, a quiet sound and no penalty. It never closes the view.
 - **The list, descriptions and zoom** work as in the scene. The scene and the view each keep their own place and zoom, and zooming in one never changes the other. Each time the view opens, it starts at 1×, and that counts as the zoom the player last chose there. Closing the list or a description returns to the view. Opening the view does not change the chosen entry.
 - **Leaving the game.** The opened container is already saved. The level resumes in the scene at 1× with the view closed, the container drawn open and still live, and any hint in use kept. If the player only pauses and resumes, or returns from the background while the game is still in memory, the view is still open.
-- **Reading aloud.** On opening, it says the container's name, that it is open and how to return. It never says what is inside or where. On returning, it says that the player is back in the scene. If a hint closed the view, the hint's message follows. If the player comes back from another app with the view still open, a short reminder gives the container's name and how to return, and never says what is inside. After a find, it says the object's name first. If that was the last find, the question or the explanation follows instead. The view never waits for speech, and closing it never cuts off the object's name.
+- **Reading aloud.** On opening, it says the container's name, that it is open and how to return. It never says what is inside or where. On returning, it says that the player is back in the scene. If a hint closed the view, the hint's message follows. If the player comes back from another app with the view still open, a short reminder gives the container's name and how to return, and never says what is inside. After a find, it says the object's name first. If that was the last listed object, the question follows instead, then any [reminder](#6-the-trace). The view never waits for speech, and closing it never cuts off the object's name.
 
 [Hints](#8-hints) and the [collect setting](#collecting-a-hinted-object-with-the-button) have their own points for this view.
 
@@ -145,8 +146,39 @@ A scene passes only if the selection areas of live items do not overlap. The nea
 ### 6. The trace
 
 - It is live and visible from the start, and in option A it is never on the list.
-- If the player taps it early, it gets its own mark and sound with the line "You noticed something." The game saves it and explains it only in Understand, so everyone gets the meaning at the end.
-- A trace made of several marks, such as footprints, is one item. Each mark has its own selection area, these may overlap each other, and a tap on any of them finds the trace.
+- **If the player taps it early,** it gets its own mark and sound with the line "You noticed something. It may matter later." The game saves that and explains nothing yet. The line never opens a page or needs a press. Where space is tight, a shorter line may show, with the full one on the list and read aloud. Until Ask begins, another tap on it does nothing.
+- **The game still asks the question at the end (`PROPOSED`).** The early mark and its line go before the question appears, any speech of that line stops, and the trace is live again. The player answers by tapping the trace, and can use the hint first. That tap shows the mark and plays the sound again, without the early line. If they noticed the trace early, a line after the question says "You noticed something earlier. Hint shows where." It stays with the question until the trace is found, is read aloud after the question, and returns when a level resumes in Ask. Their first Hint press then [outlines the trace at once](#8-hints). They still choose the trace to answer.
+- **The player can reopen the question and this reminder together,** and read or hear both again, at any time until they answer. The [interface page](../../ui/interface-direction.md) decides where they appear.
+- **Reading aloud gives the last object's name, then the question, then the reminder.** The change to Ask cuts off only the early line, never these three.
+- The game explains the trace only in Understand, so everyone gets the meaning at the end.
+- A trace made of several marks, such as footprints, is one item. Each mark has its own selection area, these may overlap each other, and a tap on any of them counts as a tap on the trace.
+
+#### Why the question is always asked
+
+| | Always ask (recommended) | Ask, then show the answer | Skip the question (the rule before 0.29) |
+|---|---|---|---|
+| A player who noticed the trace early | Reads the question and a reminder, then taps the trace again, with one press of Hint to see it if needed | Reads the question with the trace already outlined, and presses Continue | Goes from the last listed object to the explanation |
+| Strength | Every player gets the question, and a chance to make the link before the game explains it | Every player gets the question, and nobody repeats a tap | The shortest ending |
+| Weakness | They must choose again something they already noticed, and the reminder suggests that it is the answer | The game makes the link for them | They never see the question or any fact in it |
+| Choose it if | Players who noticed early can say how the trace answers the question | They call the second tap a chore, or think the game forgot the first | They also call reading the question a delay, and still explain the trace as well as others |
+
+**We recommend always asking, in every level.** An early tap shows at most that the player saw something. It does not show that they know why it matters. The second tap does not prove it either: only the trace answers an early tap with a mark and a line, so a player may simply guess that it is the answer. A question can also carry a fact. The GDD's own example, "Something here shows he did not leave alone", does. Unless the explanation repeats that fact, skipping the question hides it from players who may have looked most closely. It also takes the trace's own moment from them, which is our reason for option A.
+
+**We do not limit this to levels with a prominent trace.** Someone would have to decide which traces count as prominent, and the makers of two hidden-object games say that scene makers cannot judge their own scenes' difficulty, or learn it only by watching players ([RB-02](../../research/hidden-object-games.md)). We expect the same of prominence. Players would also see the same early tap lead to two different endings.
+
+**The cost is finding and tapping the trace again.** With a mouse, that is one click for a player who remembers the place. With the keyboard grid, it is five key presses. A player who tapped by chance, or comes back after a break, may not remember the place, because the mark is gone. The reminder says that they noticed something, and one Hint press outlines it. It may still feel as if the game forgot. That is why the early line promises a use and the reminder keeps that promise. If testers still say so, show the answer.
+
+**The reminder and the one-press hint also remove a barrier.** Without them, players with memory difficulties, players who use magnification and players who rely on reading aloud might search again without knowing that they had already found the trace. The Accessibility Specialist judged this from the text and published guidance, not from a test.
+
+**The reminder suggests the answer.** For a player who noticed early, the question is about why the trace matters, not where it is. If testers press Hint at once and cannot say what the trace showed, shorten the line to "You noticed something earlier." and keep the one-press outline. Before shortening it, check with players who have memory difficulties that they still find the hint, and change [AX-06](../../ui/accessibility.md).
+
+**This is still not "Ask, then show the answer".** There, the game outlines the trace for every player who noticed it early, and they choose nothing. Here, it is outlined only if they press Hint, and they still choose it. For a player who always presses Hint, the two are nearly the same.
+
+**Always asking does not excuse a trace that most players notice early.** For them the search for it is already over. So every trace question must give a new fact or a new reason to look, as the [scene requirements](#requirements-for-every-scene) say. This matters most where the trace is prominent.
+
+**The question never states everything the trace shows.** The question adds one fact or reason to look, and the explanation adds another fact. So a question passes only together with its trace and explanation. Example, not story: the trace is two sets of footprints, counted as one trace. The question is "What shows he did not leave alone?" Both sets leave together. The explanation adds that the second set first comes in from the road, so someone came to him from there. The example works only if people can see which way the prints point, in the scene and without zooming. Otherwise nobody could work the fact out before the game explains it, and on this page [zoom is never needed](#10-zoom).
+
+This is reasoning, not a test. In one private check, two of three AI readers were drawn to a prominent trace while they searched. That is a hint only. No test with people has compared these three rules.
 
 ### 7. Wrong taps
 
@@ -156,11 +188,12 @@ A small ring appears at the point and fades within half a second, with a quiet s
 
 ### 8. Hints
 
-The [GDD](../game-design-document.md#how-hints-work) owns the rule: two steps, one 30-second recharge and a 5-second pause. [Why 30 seconds](#why-the-recharge-starts-at-30-seconds) is explained below. This table says what the button does at every moment.
+The [GDD](../game-design-document.md#how-hints-work) owns the rule: two steps, one 30-second recharge and a 5-second pause. A trace noticed early is the one exception. [Why 30 seconds](#why-the-recharge-starts-at-30-seconds) is explained below. This table says what the button does at every moment.
 
 | Moment | Button shows | A press does this |
 |---|---|---|
-| A hint is ready | Hint | Fixes the target: the chosen entry, or the trace in Ask. Closes the list or description, shows a circle and starts the recharge and the pause |
+| A hint is ready | Hint | Fixes the target: the chosen entry, or the trace in Ask, except in the case below. Closes the list or description, shows a circle and starts the recharge and the pause |
+| Ask, if the player noticed the trace early, and no hint is in use | Hint | Outlines the trace at once, with no circle and no 5-second pause. Closes the list or description and starts the recharge. The button then works as it does for any outlined target |
 | The 5-second pause is running | The seconds left | Brings the circle back into view. The press is not saved for later |
 | The pause is over | Show me | Outlines the target |
 | The target is outlined | Show again | Brings the target back into view. The [collect setting](#collecting-a-hinted-object-with-the-button) changes this press |
@@ -175,14 +208,14 @@ The [GDD](../game-design-document.md#how-hints-work) owns the rule: two steps, o
   - In the view, step one is a line around the visible picture area, at any zoom, so nothing moves. It is a light line beside a dark line, and a short text says "It is in here." The rules for circles do not apply to it. The line and the text stay until step two. They are always in sight, so a press during the 5-second pause changes nothing. With reading aloud on, that press also repeats the text. "Show me" outlines the object.
   - Opening the view keeps the step. If the container is outlined, the outline moves to the object at once. Returning without the object moves it back to the container.
   - If the target is somewhere else, any hint press that shows a mark first closes the view. The mark then appears in the scene as usual, in the same press. This includes a press during the 5-second pause: it closes the view and shows the circle in the scene. It does not use another hint or restart the pause or the recharge. With the collect setting on, a press that closes the view opens and collects nothing.
-- With No wait, the recharge and pause are 0, and the two presses remain.
+- With No wait, the recharge and pause are 0, and the two presses remain. A trace noticed early takes one press at every hint speed.
 - Holding does not repeat. Releasing counts as one press. The half-second guard in rule 2 applies to the button.
 
 **The view.** At 1× it never moves. When the player is zoomed in:
 
 - **A press that shows the circle** centres the view on the circle, not the object. It keeps the zoom, or zooms out only as far as needed to show the part of the circle that lies inside the picture, with its line.
 - **Whenever a hint press zooms out,** one press of a separate return control restores the place and zoom the player last chose, never a view that a hint set. This lasts until the player moves or zooms the view, or the next hint step. Zoom-in keeps its normal job.
-- **"Show me" and "Show again"** use the zoom the player last chose, never one that a hint set. Using the return control counts as choosing, and a resumed level starts from 1×. The view centres on the object and zooms out only if its outline does not fit.
+- **"Show me", "Show again" and a first press that outlines a trace noticed early** use the zoom the player last chose, never one that a hint set. Using the return control counts as choosing, and a resumed level starts from 1×. The view centres on the object and zooms out only if its outline does not fit.
 - If the circle, or the outline at the zoom the player last chose, is already fully in view, nothing moves. The view moves only on a press, so the player can look elsewhere at any time.
 - With reduced motion on, the view cuts instead of sliding.
 
@@ -230,7 +263,7 @@ After 90 seconds without a find, a newly opened container or a hint press, the h
 - The half-second guard starts when the result appears.
 - **The waits are the one exception.** The recharge, the pause and the time toward the offer of help keep running between saves. After a sudden close, they resume from the last save, so a wait may be longer than the player last saw, but never shorter. There are two exceptions. If storage failed and the game said so, the last save may be older than a hint press or a find. An update that restarts the level also clears the waits.
 - Wrong taps, zooming, moving the view and rereading an entry save nothing.
-- It saves the state, found objects, opened containers, trace, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, whether the [scripted event](#12-scripted-events) has played, and whether the offer was dismissed, so a resumed level does not show it again. It also saves the ID, type, container and completed entry of every item in the level, including the trace, and whether the [restart message](#when-an-update-changes-an-unfinished-level) is still waiting to be shown. For each completed level, it keeps a trace ID for the "updated" mark, explained below. The level resumes at 1× with descriptions closed, unless [an update forces a restart](#when-an-update-changes-an-unfinished-level).
+- It saves the state, found objects, opened containers, whether the trace was noticed, chosen entry, revealed names, hint target and step, remaining recharge and pause, time toward the offer of help, whether the [scripted event](#12-scripted-events) has played, and whether the offer was dismissed, so a resumed level does not show it again. It also saves the ID, type, container and completed entry of every item in the level, including the trace, and whether the [restart message](#when-an-update-changes-an-unfinished-level) is still waiting to be shown. For each completed level, it keeps a trace ID for the "updated" mark, explained below. The level resumes at 1× with descriptions closed, unless [an update forces a restart](#when-an-update-changes-an-unfinished-level).
 - A player who leaves during Understand returns to Understand.
 - **A replay** starts at Arrive with the same objects and trace, and plays no cutscene. Continue in Understand returns to the screen where the replay was started.
 - A replay has its own save. The screen where replays start offers Resume or Start again for it. Finishing it, or starting another replay, removes it. It never changes a level in progress, case progress, unlocks or the case file.
@@ -259,7 +292,7 @@ Closing a browser tab or a crash may give no warning. So while the sign shows, a
 
 - **When the game checks.** When the player next opens the level, the game compares its items with those in the save: their IDs, types, containers and the entries they complete. Several updates in between count as one. Each level is checked alone, so a change to one never restarts another, even if both show the same place.
 - **If progress is kept,** every find, opened container and hint in use stays with its object, wherever the object has moved. The hint keeps its step and its remaining waits, and whatever it was showing, the circle or the outline, appears at the new position. If the way of opening changed, the mark appears on what the scene now shows: the container if it has a view or is still closed, or the object if its container is open in place.
-- **If the level restarts,** it goes back to Arrive, and everything from the old search is cleared: finds, opened containers, an early trace, the chosen entry, revealed names, the hint and its waits, the time toward the offer of help, whether the offer was dismissed and whether the scripted event has played. Search then begins as on a first visit, with the first entry chosen and a hint ready. No cutscene plays. One line at Arrive explains why, for example: "This level was updated, so this search starts again. Your case progress is safe." Leave the line out if there was no search to lose, because the player had never pressed Start. Otherwise keep showing it until they press Start, even if they leave and return or another update arrives. The save marks the message as waiting in the same step as the restart, and pressing Start clears the mark. An unfinished replay has its own mark. Choosing Start again for that replay removes the mark with the old replay save, so no message appears, because the player chose to start over.
+- **If the level restarts,** it goes back to Arrive, and everything from the old search is cleared: finds, opened containers, a noticed trace, the chosen entry, revealed names, the hint and its waits, the time toward the offer of help, whether the offer was dismissed and whether the scripted event has played. Search then begins as on a first visit, with the first entry chosen and a hint ready. No cutscene plays. One line at Arrive explains why, for example: "This level was updated, so this search starts again. Your case progress is safe." Leave the line out if there was no search to lose, because the player had never pressed Start. Otherwise keep showing it until they press Start, even if they leave and return or another update arrives. The save marks the message as waiting in the same step as the restart, and pressing Start clears the mark. An unfinished replay has its own mark. Choosing Start again for that replay removes the mark with the old replay save, so no message appears, because the player chose to start over.
 - **Completed levels, the case file and settings always stay.** A level is complete once Understand opens. If the trace was replaced, a player in Understand sees the new explanation, and the case file shows the new version for every completed level, because the game no longer has the old one. Mark that entry as updated until the player opens it.
 - **The "updated" mark** appears when a completed level's current trace has a different ID from the one in the save. The saved ID is set when the level is completed, and after that it changes only when the player opens the entry in the case file. Seeing the new trace in Understand or in a replay does not clear the mark.
 - **An unfinished replay** follows the same rule.
@@ -344,19 +377,19 @@ Watch for this in every test. If players stop or complain with one or two object
 
 This is a check of the text, not a test. The level has 10 listed objects, one of them in a drawer.
 
-1. The player presses Start, finds 5 objects and taps the trace by chance. It is saved without explanation.
+1. The player presses Start, finds 5 objects and taps the trace by chance. The game says "You noticed something. It may matter later", marks it and saves that, without explanation.
 2. The player opens the entry for the object in the drawer, closes it and zooms in elsewhere. The list still marks that entry. They press Hint. The view centres on the circle around the closed drawer, zooming out just enough to show it, and the recharge starts.
 3. They look elsewhere and press again after 2 seconds, and the view returns to the circle. After 5 seconds the button shows "Show me", and a press outlines the drawer at the zoom the player last chose. A shaky double tap opens it and does nothing more. The object inside is outlined, and the player finds it.
 4. The first unfound entry is now chosen. The player finds 3 more and leaves with 11 seconds of recharge left. On return, 11 seconds remain and the 9 found objects are gone from the picture.
-5. The tenth is found. For one second nothing reacts. The trace is already saved, so Understand opens and the level is complete.
-6. **Without step 1's early find,** Ask opens with a hint ready. The player presses Hint, the clock runs for 5 seconds, and "Show me" outlines the trace.
+5. The tenth is found. For one second nothing reacts. The early mark goes, and Ask opens with the question, the reminder and a hint ready. The player taps the trace again. After one more second, Understand opens and the level is complete.
+6. **If the player does not know the answer,** they press Hint. After step 1's early tap, that outlines the trace at once. Without it, the circle appears, the clock runs for 5 seconds, and "Show me" outlines the trace.
 
 **The same level with a container view instead of the drawer:**
 
 1. The player taps the container, looks inside, taps beside the object by mistake and returns. The container is drawn open and still reacts.
 2. They choose its entry and press Hint, then "Show me". The circle and then the outline show the container. They tap it, and the outline moves to the object.
 3. They leave the game without collecting it. On return they are in the scene, with the container outlined. One tap opens the view, with the object outlined.
-4. They collect it as the last find. After one second the view closes into Ask, or into Understand if the trace is already found.
+4. They collect it as the last find. After one second the view closes into Ask.
 
 **No dead end was found.** Every listed object can be reached by a hint, a hinted container leads to its contents, and Ask always starts with a hint ready.
 
@@ -366,7 +399,9 @@ This is a check of the text, not a test. The level has 10 listed objects, one of
 |---|---|---|---|
 | Trace after the list | Gives the trace its own final search | Option C, asked from the start | The paper test's C row, then a software test |
 | Every object required | One clear ending, and story objects are always seen | "Move on" with one or two left | Players stop at the last one or two objects |
-| All objects live from the start | Noticing early is never punished | A short list that refills, which suits small screens | Players lose track of a list that does not fit on screen |
+| Trace question always asked | Every player gets the question, with any fact in it, and a chance to make the link | Ask, then show the answer to a player who noticed early | Players who noticed early call the second tap a chore, or think the game forgot the first |
+| Reminder and one-press hint for a trace noticed early | Nobody has to remember the place or search for it twice | "You noticed something earlier." alone, with the same hint, once players with memory difficulties are shown to still find it | Testers press Hint at once and cannot say what the trace showed |
+| All objects live from the start | A listed object noticed early counts at once, and an early tap on the trace is never treated as wrong | A short list that refills, which suits small screens | Players lose track of a list that does not fit on screen |
 | 10 listed objects | On desktop, leaves natural places, fair light and quiet space, and keeps a level short enough for a newcomer | 8, for a shorter first level; or 12 where a measured layout shows room | Scene briefs that fit 12 comfortably, or testers who find 10 sparse, crowded or tiring |
 | Hint follows the name on screen | The player always knows what a hint is for | Ask which object after each press | Players get hints for the wrong object |
 | The clock runs while reading | Slow readers do not wait longer | Stop it for descriptions on every device | Players sit in the list to pass the time |
@@ -473,7 +508,7 @@ These apply to artists and scene designers. The object rules in the [GDD](../gam
 | Light | Believable sources light every find. At least one is visible. A source outside the picture, such as a side window, shows clearly in the light it casts. Each find can be named in a grayscale copy |
 | Containers | Closed: looks openable, passes as an item and shows nothing of its object. Open in place: its object lies fully inside the opening and passes the size check at 1×, and the open container covers no other find. Container and contents share one place in the layout |
 | Container views | A 16:9 picture of the open container. At 1×, the object is whole, has a short side of at least 142 pixels in a 3,840-pixel view, and has a full selection area. That area is clear of the "Back to the scene" control at the largest text size and with the larger tap setting on. Nothing else in the view fits a listed name. The object also passes RB-03's contrast checks, and the picture passes the sharpness check below. In the scene, the open container shows nothing of the object, covers no other find, and passes the size, room and overlap checks in its open shape |
-| Trace | Has at most one hiding factor and no glow. No listed name could describe it. It is visible from the start |
+| Trace | Has at most one hiding factor and no glow. No listed name could describe it. It is visible from the start. Its question gives a fact, or a reason to look, that the level had not given before. "What was left here?" alone does not pass. The question never states everything the trace shows. The explanation still adds something new, and the player can see the evidence for it in the trace, in the scene at the starting zoom. Any detail that this evidence depends on passes the [size and light checks](../../ui/object-size.md) for an identifying cue. The close view may show it more clearly, but never for the first time. The scene brief writes down both facts, and one plain question that checks whether [fresh readers](#hiding-factors-and-scene-checks) can see that detail |
 | Hint circles | Each circle contains its target's selection area, and its centre lies outside it. For a container with a view, this holds for both its closed and its open shape |
 | Difficulty | Matches the hiding factors in the [level map](level-progression.md#level-map) |
 | Sharpness | An original 3,840 × 2,160 pixels, kept in layers. That is sharp at 2× on both desktop examples, which need 3,072 and 2,176 pixels. Nobody has shown that an image tool delivers this much real detail. For other screens, 2× takes twice the picture's width on screen: 2,176 pixels for the iPhone SE, 2,272 for the Galaxy A07, 4,320 for the example tablet in the preferred full-width layout (3,584 with a side column) and 8,192 for RB-03's desk display. At 3×, multiply those by 1.5 |
@@ -518,9 +553,11 @@ These match the position, overlap and context that the GDD allows. Small size is
 **Before a scene passes,** four fresh readers check the finished picture at the size the laptop example shows it, 247 × 139 mm. A fresh reader has not seen the place, its layout or its list.
 
 1. **Without names, two readers:** we point to each item's place, and they say what it is and how they know.
-2. **With the list, two other readers:** they find every item and say whether it was visible and fairly named. The trace is not on the list, so it comes last: they see the emptied picture and the trace question, answer it and say how they knew.
+2. **With the list, two other readers:** they find every item and say whether it was visible and fairly named. The trace is not on the list, so it comes last: they see the emptied picture and the trace question, answer it and say how they knew. If a reader points out the trace before then, the checker notes it, says nothing about it and still asks the question. If both readers do, the scene's designer checks that the question still gives them a new reason to look.
 
-A reader misses the trace by not choosing it, or by giving another answer. If one reader misses it, the second-look rule below applies. The trace question fails at once if both miss it, or if both choose it only because little else is left. If the scene brief does not rule out a wrong answer, fix the scene or the question before the second look.
+After the trace question, these two readers also answer the brief's plain question about the detail behind the added fact, then point to the evidence, without the close view. The [QA plan](../../playtesting/qa-and-playtest-plan.md) gives the steps (QT-72).
+
+A reader misses the trace by not choosing it, or by giving another answer. If one reader misses it, the second-look rule below applies. The trace question fails at once if both miss it. It also fails at once if both choose it but give no reason except that little else was left, or that they had already noticed it. If the scene brief does not rule out a wrong answer, fix the scene or the question before the second look.
 
 For an object inside a container, the first check uses the picture with the container open, or its container view. In the second, we show that picture once the reader points to the container. Not finding the container counts as missing the object.
 
@@ -605,8 +642,8 @@ The strongest alternative drops B and gives all eight people C. Nothing would be
 
 1. Follow QA's consent steps. Record a tester number and group, not a name. Head each round's sheet with the option, scene, order and pause.
 2. Read the same short introduction to everyone. It says: "Find the things on the list. You may also point at anything else that seems odd, even if it is not on the list. Hints are free, and you can ask for one at any time. Point at each thing as you check it, and say its name when you choose it." Seat the tester about 50 cm from the picture.
-3. The tester points with a pencil. Only a named choice counts as a find or a wrong choice. The facilitator marks finds and applies the hint rule with a second stopwatch. Do not help or explain.
-4. Start the stopwatch when the tester first sees the picture and list, and let it run while they read. For **every find by every tester**, the observer marks the object on the sheet and writes the stopwatch time and whether it had a hint. They also write the time of each wrong choice, opened description, hint step and early trace, and of the trace question in option A.
+3. The tester points with a pencil. Only a named choice counts as a find or a wrong choice. The facilitator marks finds and applies the hint rule with a second stopwatch. Do not help or explain. **If a tester chooses the trace before the list is complete in option A,** say only "You noticed something. It may matter later." After the tenth object, give the trace question, then say "You noticed something earlier. A hint shows where." Repeat both if asked. If they ask for a hint, point to the trace at once, without a ring. Let them choose again. In options B and C, that early choice counts as finding it.
+4. Start the stopwatch when the tester first sees the picture and list, and let it run while they read. For **every find by every tester**, the observer marks the object on the sheet and writes the stopwatch time and whether it had a hint. They also write the time of each wrong choice, opened description, hint step and early trace. For the trace question in option A, they write when it was given, each choice made, any hint, and when the tester chose the trace.
 5. For each hint, the observer notes whether the tester **searched the ring**: before asking for step two, they pointed at or named at least one thing inside it. Silent looking cannot be counted reliably, so remind a tester once per round if they stop pointing.
 6. After each round ask: "What did you learn about this place?" and "How did the last part feel?" Do not say "trace" or "delay" first.
 7. After both rounds ask which one they would play again and why. Show the same print again and ask whether each missed object was visible and fairly named.
@@ -615,16 +652,23 @@ The strongest alternative drops B and gives all eight people C. Nothing would be
 
 These limits are set now so nobody can bend them later. Report counts, not percentages. If testers had no real preference, 3 or more of 4 would still choose the rival about one time in three. The test therefore chooses what to try next in software and settles no rule.
 
-For the choice between A, B and C, use the first row that fits:
+**Before using the table below, check how many testers noticed the trace early in option A.** Four testers see each scene there. If 6 or more of the 8 noticed it, or all four in one scene did, fix each scene where 3 or more did. Retest with people who have not seen that scene, and do not use the table on the first results.
+
+For the choice between A, B and C, use the first row that fits. Count a tester as calling the question a delay if they call it slow, a chore, or a repeat of something they had already done. Count a tester as able to say what the trace showed only if they give the fact that the explanation adds. Repeating the question does not count.
 
 | Result | What we do |
 |---|---|
+| 3 or more of 8 call the question in option A a delay, and more than half of those had noticed the trace early | No answer yet, because choosing the trace twice may be the cause. In software, compare always asking with ["Ask, then show the answer"](#why-the-question-is-always-asked) and with option C. Add option B if the B row below also fits |
 | 3 or more of 8 call the question in option A a delay, and 3 or more of testers 5 to 8 prefer C | Make C the lean, and compare it with A in software |
 | 3 or more of testers 1 to 4 prefer B and recall its evidence as well as A's | Make B the lean, and compare it with A in software |
 | 6 or more of 8 can say what the trace showed in option A, at most 2 call the question a delay, fewer than 3 of testers 5 to 8 prefer C, and fewer than 3 of testers 1 to 4 prefer B | Keep A as the lean |
 | Any other pattern | No answer. Compare A and C in software |
 
+**Beside the result, give the same counts for testers who noticed the trace early in option A and for those who did not:** how many there were, how many called the question a delay, and how many could say what the trace showed. For those who noticed it early, also say how many asked for a hint before choosing. If both groups called it a delay about as often, say that the test gives no sign that choosing twice is the cause.
+
 For hints, count only each tester's first three uses in each pause setting, and report the rest beside them, so that one heavy user cannot decide the result. Draw no conclusion until each pause setting has at least 10 counted uses from at least 4 testers. With fewer, leave the question to the software test. That may well happen, because eight testers can give at most 24 counted uses in each setting, and experienced players may rarely ask for a hint. Say how many uses came from each group, because newcomers may supply most of them.
+
+Leave out hints that pointed straight to a trace noticed early, because they had no ring and no pause.
 
 | Result | What we do |
 |---|---|
@@ -638,7 +682,7 @@ For the scenes:
 
 | Result | What we do |
 |---|---|
-| In option A, nobody notices the trace early, or 6 or more do | Make the trace easier or harder to notice, then retest. Report first-round and second-round testers separately |
+| In option A, nobody notices the trace early, 6 or more do, or all four testers of one scene do | Make the trace easier or harder to notice, then retest. Report first-round and second-round testers separately |
 | Across all eight testers, the middle search time for hard finds is no longer than for easy ones | Rewrite the hiding factors. If "at least" times could change this answer, or fewer than half of the hard finds have a time, give no answer |
 | 2 or more testers call the same object hidden or misnamed | Redesign that object |
 
@@ -674,7 +718,7 @@ They cannot:
 
 So **case length stays `OPEN` after this test.** Timing both groups in a finished level on a desktop computer would give the first pace worth planning with. Only a whole case, played through, shows its real length. Both need work that Joff has not approved.
 
-**What else paper cannot show:** objects that leave the picture, because a print keeps them all, tap accuracy, zoom, blind tapping, sound, whether 30 seconds feels fair or how a real screen looks. Line drawings also leave out night light and reflections, so **this test cannot compare indoor with outdoor places.** Those questions need the small software test in Q-004 or real scene images, which Joff has not approved.
+**What else paper cannot show:** objects that leave the picture, because a print keeps them all, an early mark that goes before the question, tap accuracy, zoom, blind tapping, sound, whether 30 seconds feels fair or how a real screen looks. Line drawings also leave out night light and reflections, so **this test cannot compare indoor with outdoor places.** Those questions need the small software test in Q-004 or real scene images, which Joff has not approved.
 
 ## Changes to send to the Game Planning Lead
 
@@ -696,6 +740,16 @@ Version 0.18 of the GDD and version 0.14 of the pre-production plan include thes
 | Plan | Paragraphs on a 12-object level and the strongest alternative | Every level lists 10, so the slice's level has the size of every other. The strongest alternative for the slice is 8 |
 
 Between them, version 0.22 of the GDD and version 0.20 of the pre-production plan also include the changes from versions 0.26 to 0.28 of this page: scripted events, how depth is measured, found objects that leave the picture, and the cost of their backgrounds.
+
+**Version 0.23 of the GDD includes these changes from versions 0.29 to 0.31 of this page (`PROPOSED`):**
+
+| Page | Place | Change |
+|---|---|---|
+| GDD | The trace, the point on an early tap | The game says "You noticed something. It may matter later" and saves that. It still asks at the end, with the reminder "You noticed something earlier. Hint shows where." The player taps the trace again to answer. The explanation comes only after that |
+| GDD | The trace, the point on asking for it | Every trace question gives a fact, or a reason to look, that the level had not given before. The question never states everything the trace shows: the explanation adds a new fact, and the trace shows the evidence for it. The GDD's own example passes if its trace also shows, for example, where the other person came from |
+| GDD | Edge cases: the player finds the trace before finishing the list | The early mark and its line go when the list is complete, and the game still asks. The level ends when the player answers |
+| GDD | How hints work, the point on the trace | If the player noticed the trace early, the first press outlines it at once, with no circle and no pause |
+| GDD | Question 1 for playtests | Also ask whether players who noticed the trace early feel that the game forgot it |
 
 ## Conflicts to settle
 

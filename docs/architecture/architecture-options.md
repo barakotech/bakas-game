@@ -1,6 +1,6 @@
 # How should BAKAS be built? (RB-08)
 
-**Owner:** Technical Architect · Topics 14 (technical part) and 19 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review, and its container view text passed a design review. **The changes for desktop first passed independent engineering review with minor fixes, now applied.** They cover clicks, saving in a browser, loading, speech, the checker and picture sizes. The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. An independent reviewer then asked for changes to the text on saving and the keyboard grid, which are included. **The text on found objects leaving the picture was added on 28 Dec 2026. It passed independent review with minor fixes, which are included.** Joff has not approved an engine or this structure.
+**Owner:** Technical Architect · Topics 14 (technical part) and 19 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review, and its container view text passed a design review. **The changes for desktop first passed independent engineering review with minor fixes, now applied.** They cover clicks, saving in a browser, loading, speech, the checker and picture sizes. The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. An independent reviewer then asked for changes to the text on saving and the keyboard grid, which are included. **The text on found objects leaving the picture was added on 28 Dec 2026. It passed independent review with minor fixes, which are included.** **The trace question and what a save keeps about the trace were changed on 29 Dec 2026 to match version 0.31 of the rules. They passed the Game Design Expert's joint review with no fixes.** Joff has not approved an engine or this structure.
 
 **PROPOSED: keep each case as a package of data, text and art that no engine owns, and build one player that can play any package.** A new case is then new files, not new code. A program can check every scene before anyone opens the game, and the content survives if the engine changes.
 
@@ -139,9 +139,11 @@ Text lives apart, one file for each language, with the same keys:
 |---|---|---|
 | `mirror.name` | Basag na side mirror | Broken side mirror |
 | `envelope.name` | Punit na sobre ng liham | Torn letter envelope |
-| `trace-01.question` | Ano ang naiwan dito? | What was left here? |
+| `trace-01.question` | Ano ang patunay na hindi siya umalis mag-isa? | What shows he did not leave alone? |
 
 - **Each object also needs** a description, a picture for it, accepted names and its identifying cue. The picture is either a clear drawing or a silhouette, as Joff chooses (AX-04, Q-029). An object listed as a silhouette needs its silhouette either way. The accepted names and the cue are for reviewers and stay out of the game.
+- **Every trace question must give a new fact or a new reason to look,** as the [scene requirements](../design/gameplay/hidden-object-rules.md#requirements-for-every-scene) say. It may not state everything the trace shows, because the explanation must add another fact. The question above is `PROPOSED`, and its Filipino still needs a native speaker's check.
+- **Lines that are the same in every level stay out of the case's files.** They belong to the program that plays the cases, in its own text files, one for each language. Two examples are the line for an early click on the trace and the reminder that later comes with the question. The [interface page](../ui/interface-direction.md) owns their wording. The checker also fails if one is missing in a launch language.
 - **A recorded line** uses the same key as its text, so a missing recording is easy to find.
 - **A trace with several marks** has a list of shapes and centers. **A second object that also counts** gets its own item, which names the entry it completes.
 - **Unlisted props** have an ID and shape, so the checker can count them and keep them outside selection areas. They never react. A prop that partly covers a find does not count toward the total and is not listed here.
@@ -197,7 +199,7 @@ Each shot names its picture layers, their start and end positions, a still versi
 | **A full snapshot after every action that saves (recommended)** | Simple to load and to test. It is only a few kilobytes | Rewrites the whole file each time |
 | A log of every action | Shows how a player got there | Must be replayed to load, and old logs can break when rules change |
 
-1. **Save first, then show.** Finish the save before the game marks, sounds or announces a find, an opened container, a hint press, a chosen entry, a revealed name, a dismissed offer of help or a change of state. Once the player has seen or heard the result, the action is finished and must not be lost (QT-22). All of this is `PROPOSED`:
+1. **Save first, then show.** Finish the save before the game marks, sounds or announces a find, a noticed trace, an opened container, a hint press, a chosen entry, a revealed name, a dismissed offer of help or a change of state. Once the player has seen or heard the result, the action is finished and must not be lost (QT-22). All of this is `PROPOSED`:
    - **While storage works, wait for the save,** up to five seconds. After one second, show a small "Saving…" sign, which confirms nothing about the tap. The five seconds is the Project Manager's judgment.
    - **If the save fails, or gives no answer after five seconds,** carry on as when storage is unavailable. A fault in the game itself never counts as unavailable storage. Show the result with a steady "Not saved" sign, which stays until the latest state is saved. Say it aloud too if reading aloud is on. While the sign shows, later results appear without waiting. After a failed save, try again within 10 seconds (a first value) and at each later save. Once the sign clears, results wait for their saves again. In a browser, also offer the save file, if Joff agrees to it. Only storage that is blocked, full or unavailable excuses a loss, and only if the game has said so.
    - **A save that finishes late must not undo or repeat anything.** It never replaces a newer save, and its result is not shown again. To make sure of this, run one save at a time. If more actions follow, only the latest state waits its turn. If a save never answers, later ones cannot run, so the sign stays until the game restarts. If a late save does finish, the sign clears only if that save holds the latest state. Count the five seconds from the player's action, even if its save had to wait its turn.
@@ -211,6 +213,19 @@ Each shot names its picture layers, their start and end positions, a still versi
 Each save starts with a format number. Together, the case and replay saves hold everything in [Rules 11](../design/gameplay/hidden-object-rules.md#11-leaving-and-replaying). **The case's save** holds its current level, including the ID, type, container and completed entry of each item and whether the [restart message](#when-an-update-changes-a-level) is still waiting. It also holds one trace ID for each completed level. **The replay's save** holds the same details for its own level only, and never the trace IDs of completed levels. The game must be able to read every save format it has ever released.
 
 **Opened is saved apart from found.** The save lists opened containers and found objects separately. It does not store how a container opens, or whether it is finished. The game works that out from the package: a container that opens in place is finished once it is opened, and one with a view only when its object is found. The save also never says that a view is open, so a resumed level starts in the scene.
+
+**Noticing the trace is saved apart from answering its question** (`PROPOSED`, [Rules 6](../design/gameplay/hidden-object-rules.md#6-the-trace)). The save holds one yes or no value: whether the player noticed the trace during the search. Never put the trace in the list of found objects. Otherwise a level resumed in Ask could treat the question as already answered, and the player could be stuck.
+
+- **During Search,** yes means that another click on the trace does nothing. A resumed level shows the trace's early mark, without its line or sound.
+- **The last listed find always saves Ask as the next state,** with a hint ready. It never saves Understand, even if the trace was noticed.
+- **During Ask,** the trace can be clicked again, whatever the value is. If it is yes, two things change:
+  - The question comes with the reminder "You noticed something earlier. Hint shows where." It stays until the player answers, and returns when a level resumes in Ask.
+  - If no hint is in use, a press of Hint [outlines the trace at once](../design/gameplay/hidden-object-rules.md#8-hints), without the circle or the 5-second pause. The recharge starts as usual. The player must still choose the trace to answer.
+- **The reminder and the shorter hint need nothing else in the save.** The game works both out from the state, this value and the hint's saved target and step. After that press, the save says that the trace is outlined, so a resumed level shows the outline and not the circle.
+- **Answering needs no value of its own.** One save moves the level from Ask to Understand, marks it complete and sets its trace ID. Noticing the trace does none of these.
+- **A restart after an update, or a new replay,** sets the value back to no.
+
+This fits option A in the rules, which they recommend. Options B and C have no Ask state, so there the trace is saved like any other find.
 
 **This covers the game being closed. Losing power is harder**, because Godot does not force data to the disk. The second copy helps, but several recent actions could still be lost. If that matters, add a small native call that forces the save to disk. T5 does not test power loss. QT-29 does, and it reports counts, not a pass. Cloud saves are left out until someone asks for them.
 
@@ -330,7 +345,7 @@ Build these in from the first slice, because each is costly to add later:
 
 **It also draws a picture for people:** the scene and each container view at each example screen's size, with every shape, square and hint circle on top. A person compares it with the art (QT-06), because a program cannot tell whether a shape sits on the right object. If found objects leave the picture, it also draws the scene without each one and without all of them. A person checks for edges, leftover shadows and unfinished background, which a program cannot judge.
 
-**It cannot judge** whether an object is recognizable, fair, well drawn or culturally right. Those checks stay with people and reviewers.
+**It cannot judge** whether an object is recognizable, fair, well drawn or culturally right, or whether a trace question gives a new fact or reason to look, leaves something for the explanation to add, and has one fair answer. Those checks stay with people and reviewers.
 
 For the slice, about a dozen finds and one container can be typed in and checked on the overlay. A drawing tool for shapes becomes worthwhile for a whole case.
 

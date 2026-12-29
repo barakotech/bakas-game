@@ -1,6 +1,6 @@
 # What should players hear while they search?
 
-Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 28 Dec 2026 · `PROPOSED`. The earlier desktop and D-039 revisions passed review. The D-041 revision passed independent review with minor fixes, which are included. The finished game's audio direction remains `OPEN`.
+Audio and Sound Designer · Stage 4, RB-09 · Topic 15 · [Q-017](../management/open-questions.md) · 29 Dec 2026 · `PROPOSED`. The earlier desktop and D-039 revisions passed review. The D-041 revision passed independent review with minor fixes, which are included. The [rules 0.31](../design/gameplay/hidden-object-rules.md#6-the-trace) audio changes passed the Game Design Expert's joint review without fixes. The Expert checked the added words, seconds and kilobytes, but not the earlier clip totals. The compact message clarification came after review. The finished game's audio direction remains `OPEN`.
 
 **APPROVED ([D-039](../management/decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)): BAKAS must feel scary.** Mystery Case Files is the reference for that feeling. The sounds, music and timing must be original.
 
@@ -80,17 +80,21 @@ Keep place sounds clearly different from this family. No place sound may come fr
 |---|---|---|
 | Find | A short pencil stroke ending in a tap. If the object moves to the list, start when the find is confirmed and land the tap as it arrives. With reduced motion, confirm immediately. | Show the name for one second and check the list entry. If the object stays, outline it. If it leaves, mark the change in the list even without animation. |
 | Wrong tap | A softer blunt touch without the stroke; do not overlap the sound on rapid taps; every wrong tap still shows its ring | Small ring at the tap, gone within half a second. No penalty. |
-| Hint | One soft sweep for the area, a tighter double touch for the outline | Named target, broad circle then exact outline. No directional listening. |
-| Trace | A page lift and settle, distinct even on an early tap. Reserve the break in ambience for the explanation. | Unique mark and neutral acknowledgment if early. Save it, then show the close view, explanation and case-file entry at the normal reveal. |
+| Hint | One soft sweep for the area, a tighter double touch for the outline. Skip the sweep when Hint goes straight to the outline. | Named target, broad circle then exact outline. If the player noticed the trace early, the first Hint press during the question outlines it immediately. The player still chooses the trace. No directional listening. |
+| Trace | Use the same page lift and settle for noticing the trace early and for answering the question. Both taps identify the same trace. Reserve the break in ambience for the explanation. | An early tap marks the trace and shows “You noticed something. It may matter later.” If both sentences do not fit, the message field shows a [shorter line](../ui/interface-direction.md), and List keeps the full message until the question. Further taps do nothing until the question. Always ask after the list is complete. Tap the trace to answer, even if noticed earlier. Show the mark without the early line, then explain the trace in the close view. Continue adds it to the case file. |
 | Container opens | Reuse the soft opening slide once, whether the container opens in place or in a larger view. Replay it on re-entry. Neither a find nor a miss. | Open in place by default. If the object would be hidden or too small under [rule 5](../design/gameplay/hidden-object-rules.md#5-containers), show the larger picture with “Back to the scene”. The container stays drawn open in the scene. |
-| Return from container view | One new, softer settling sound on return, without a closing click. Keep it below speech and the find or hint sound. | Restore the scene's position and zoom. After a find, mark the object for one second, then return automatically and check the container. If it was the last listed object, go straight to the trace question or explanation. |
+| Return from container view | One new, softer settling sound on return, without a closing click. Keep it below speech and the find or hint sound. | Restore the scene's position and zoom. After a find, mark the object for one second, then return automatically and check the container. If it was the last listed object, go straight to the trace question. |
 | Level complete | One brief closing stamp | The screen says Tapos na ang antas / Level complete |
 
 Reuse the [interface direction](../ui/interface-direction.md#feedback-still-works-with-sound-off) sounds for finds, wrong taps and hints in the view. A wrong tap leaves the view open. For a hint targeting the contents, the first step frames the visible picture and shows “It is in here.” The second outlines the object.
 
 Rotate variants without immediate repeats. Stagger long background loops with different lengths and irregular rests. Never stack wrong taps over a find. Shorten overlapping tails on rapid finds without dropping any confirmation. Lower music before a planned foreground sound, keep it low until the last overlapping sound ends and restore it gradually. Test the first instant of the sound as well as the average level. Speech comes first. Lower music, ambience and effects under it, including under the system screen reader, and bring them back gradually. Where the game cannot tell when that reader speaks, offer a persistent quieter mix. When effects compete, play trace, find, hint, then miss.
 
-Never drop a spoken find, trace or hint message: show it at once, and read it when the current line ends. A new press, or a change of focus made by the player, stops the current line. A change of focus that the game makes when a container view opens or closes never does, so the found object's name and the return message are always finished. Keep pending messages available. Finish a description before announcing an offer of help. Avoid simultaneous reader and actor delivery.
+Show find, trace and hint messages at once and queue their speech until the current line ends. Keep pending messages available **except for the early trace line**. Before the question appears, remove the early mark and line, stop any reading of that line and discard any pending playback or replay of it.
+
+**Read the last object's name, then the question.** Only if the player noticed the trace early, show and read this reminder after the question: “You noticed something earlier. Hint shows where.” The transition cuts off only the early line, never the name, question or reminder. Keep the reminder with the question on resume. Until they answer, players can reopen the question and any reminder together and hear them again in order.
+
+A new press, or a change of focus made by the player, stops the current line. A change of focus that the game makes when a container view opens or closes never does. Finish a description before announcing an offer of help. Avoid simultaneous reader and actor delivery.
 
 Pause stops all game sound, including the place, but the reader still works in the pause menu. A confirmed skip ends the cutscene's sound. If cutscene replay is added later, speech, captions and music restart together. No shock peaks or mandatory timed listening.
 
@@ -136,7 +140,7 @@ Tab or Shift+Tab moves focus, stops the question and speaks the focused button�
 
 If a screen reader is detected or declared, keep game speech off unless explicitly enabled. Leave labels accessible even then. The player may need to quiet one voice. Test both paths with the screen covered before music or effects start.
 
-**AX-13–15:** speaker-labeled subtitles default on, two lines maximum, up to 40 characters each, in both languages. The reader says the speaker's name whenever the speaker changes. Mirror reader text visibly. Separately switch captions for meaningful sounds or absences, including mood. Describe the event without interpreting it. Show required changes in the picture or text even with captions off. Complete muted; if two or more of five players answer a caption's question wrongly, it fails: rewrite it and test it with new players.
+**AX-13–15:** speaker-labeled subtitles default on, two lines maximum, up to 40 characters each, in both languages. The reader says the speaker's name whenever the speaker changes. Mirror reader text visibly. In the early trace field, a shorter line may stand in for it, while List holds the full text. The reader always uses the same recording of both full sentences. Separately switch captions for meaningful sounds or absences, including mood. Describe the event without interpreting it. Show required changes in the picture or text even with captions off. Complete muted; if two or more of five players answer a caption's question wrongly, it fails: rewrite it and test it with new players.
 
 **AX-16/28:** independent music, effects, ambience, acting and reading volumes; offer a mono setting and test it in either ear. Separate vibration off. At default levels log the highest momentary loudness and true peak of one normal unraised reader line, not the quiet first-launch invitation.
 
@@ -160,9 +164,9 @@ With softening on, any sound whose momentary loudness rises by more than 6 LU wi
 
 [SRC-200, MDN’s canPlayType](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/canPlayType) rules out a format with an empty answer. Neither “maybe” nor “probably” guarantees playback. Verify actual decoding, the first syllable, joined numbers and loop boundaries in each target browser and game export. Keep lossless masters separate. Fetch one working format, never both by default. Clear web delivery and caching rights first.
 
-**Download.** Keep both languages’ launch and failure lines with the opening page. Fetch the selected reader’s shared controls and next section ahead of use. Do not require both complete languages before play. For the 10-object example at 64 kb/s mono, budget **4.2–9.0 MB Filipino or 3.9–7.1 MB English** with joined numbers, **5.1–10.6 MB or 4.5–8.2 MB** with whole phrases. Those are full speech sets before overhead, not the first download, decoded memory or the whole game. Measure first visit, repeat visit and language switch separately, including new launch and error lines.
+**Download.** Keep both languages’ launch and failure lines with the opening page. Fetch the selected reader’s shared controls and next section ahead of use. Do not require both complete languages before play. Start with the [10-object speech estimates](#recorded-speech-and-offline-synthesis-proposed) and add the rules 0.31 adjustment below. Those are full speech sets before overhead, not the first download, decoded memory or the whole game. Measure first visit, repeat visit and language switch separately, including new launch and error lines.
 
-**No silent text failure.** With reading enabled, show the text immediately. If a clip is late, show and announce “Loading speech” once. Keep the line available for replay. Do not advance past it automatically or hold a timed picture open. If the player moves on, never interrupt the new line with a stale download.
+**No silent text failure.** With reading enabled, show the text immediately. If a clip is late, show and announce “Loading speech” once. Keep the line available for replay. Do not advance past it automatically or hold a timed picture open. The early trace line is the exception: discard it before the question even if it is still loading. If the player moves on, never interrupt the new line with a stale download.
 
 On timeout, missing file or decode failure, use a verified voice in the same language if available. Otherwise show “Speech unavailable” with Retry and a choice to continue without speech. Expose the notice and controls to the screen reader. If no reader is speaking and playback works, play the local failure line, independent of the failed download. Keep the text and place through retry. If neither voice can deliver the notice, leave it visible and accessible and mark the nonvisual test failed. Test blocked sound, a slow connection, a missing clip, a broken file and a lost connection during a hint and a cutscene.
 
@@ -182,7 +186,9 @@ Test all three on a real iPhone, offline, in both languages, when revisiting pho
 
 ### Recorded speech and offline synthesis (PROPOSED)
 
-The size comparison uses the original 10-object example with two launch lines. The [clip count](#how-much-sound-would-one-slice-need) below adjusts for the desktop and web choices. Recalculate bytes from the final translated inventory.
+The size table uses the original 10-object example with two launch lines, the shorter early trace line and no reminder. The [clip count](#how-much-sound-would-one-slice-need) below includes the desktop and web choices and the reminder. Recalculate bytes from the final translated inventory.
+
+**Rules 0.31 adjustment (PROPOSED):** replace the three-word English early line with seven words and add one seven-word reminder. Each complete line takes about 3.1–3.8 seconds at 110–135 words per minute. Add 11 words and one 0.35-second gap to either English estimate below: about 5.2–6.4 seconds or 42–51 kB at 64 kb/s. The question already has a clip. Reopening or resuming reuses the same recordings. Filipino also gains one clip; its timing and size change remain `OPEN` until translated.
 
 | PROPOSED route | Size and revisions | Rights and confidence |
 |---|---|---|
@@ -213,7 +219,7 @@ Reconsider synthesis if text becomes too variable for complete recorded coverage
 
 ### How much sound would one slice need?
 
-**PROPOSED planning estimate for both directions.** The desktop plan uses 10 listed objects in every level. The [one-level comparison](../planning/pre-production-plan.md) assumes one environment, one container that opens in a separate view, one separate trace and two cutscenes. The trace brings the example to 11 finds. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
+**PROPOSED planning estimate for both directions.** The desktop plan uses 10 listed objects in every level. The [one-level comparison](../planning/pre-production-plan.md) assumes one environment, one container that opens in a separate view, one separate trace and two cutscenes. That gives 11 distinct targets. Noticing the trace early plays its sound twice in all, once then and once at the answer. Count distinct deliverables, not plays. Reuse the location across cuts where the pictures match.
 
 | Type | Level | Both cutscenes together, additional |
 |---|---:|---:|
@@ -223,9 +229,9 @@ Reconsider synthesis if text becomes too variable for complete recorded coverage
 | Handling and movement matched to pictures | 0 | 2–4 |
 | Original music | A: 0. B: 2–3 short variations | 2 related short pieces, about one minute total. Each piece ends cleanly, and the place continues while the player reads. |
 | Acted dialogue | 0 | 0 recommended. For comparison, allow 2–4 lines for partial acting or 8–16 for full acting. These are totals per spoken language across both cutscenes, not per person. |
-| Desktop and web reader clips per language | About 193 if numbers are joined to phrases, or 223 if recorded whole, including shared settings, six launch clips and one container view | Allow 11 more clips per language, one per spoken card in the two draft cutscenes. Include the speaker’s name when the speaker changes. That brings the total to about 204 or 234 clips per language. |
+| Desktop and web reader clips per language | About 194 if numbers are joined to phrases, or 224 if recorded whole, including shared settings, six launch clips, one container view and the trace reminder | Allow 11 more clips per language, one per spoken card in the two draft cutscenes. Include the speaker’s name when the speaker changes. That brings the total to about 205 or 235 clips per language. |
 
-The original 10-object download estimate used 20 names and descriptions, 23 hints (two per object and trace plus one for the contents), 111 other prompts including two launch lines, and five container view clips. That gave 159 before numbers, 189 or 219 with 30 or 60 number clips, then 200 or 230 with the cutscenes. Replacing two launch clips with six adds four, assuming no label reuse. The possible seventh adds one more. Reserve the shortcut line, but omit it if unconfirmed. Check loading, failure and retry lines against the shared prompts before adding any new ones.
+The original 10-object download estimate used 20 names and descriptions, 23 hints (two per object and trace plus one for the contents), 111 other prompts including two launch lines, and five container view clips. That gave 159 before numbers, 189 or 219 with 30 or 60 number clips, then 200 or 230 with the cutscenes. Replacing two launch clips with six adds four, assuming no label reuse. The reminder adds one more. The possible seventh launch clip is extra. Reserve the shortcut line, but omit it if unconfirmed. Check loading, failure and retry lines against the shared prompts before adding any new ones.
 
 **Adjust per ordinary listed object, per language (PROPOSED).** Add or subtract a name, description and two hints. Allow 2–3, 8–15 and twice 5–10 English words respectively, or 20–38 total. Estimate Filipino at 1.1–1.3 times that, rounded to 22–50 words. Use 110–135 words per minute and 0.35 seconds per added gap. Hold the trace, container, cutscenes and shared controls fixed.
 
@@ -238,6 +244,6 @@ For a shorter list, subtract the same allowances. Joined counts assume the numbe
 
 **PROPOSED five extra clips:** “[Container name] is open” (one line), “Choose Back to the scene to return” (instruction), “Back to the scene” (control label), “It is in here” (first hint inside the view, distinct from the existing contents outline hint) and “You are back in the scene.” Opening never names or locates the hidden object. Reuse the same clips on repeat visits.
 
-If a hint closes the view, announce the return before the hint. After a find, read the existing object name first. The view never waits for speech, and closing it never cuts off the name. For the last listed object, follow the name with the existing trace question or explanation instead of the return line.
+If a hint closes the view, announce the return before the hint. After a find, read the existing object name first. The view never waits for speech, and closing it never cuts off the name. For the last listed object, replace the return line with the trace question, followed by the reminder if the player noticed the trace early.
 
 These estimates use the draft interface and rules, with some wording still guessed. One text unit may span several subtitle cards. Replace estimates with a string inventory and cutscene lengths after scope review. No scene cues or production work follow from this estimate.
