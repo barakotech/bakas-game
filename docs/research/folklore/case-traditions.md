@@ -1,6 +1,6 @@
 # Traditions Behind the Five Case Ideas
 
-**Brief:** RB-04. **Owner:** Folklore Researcher. **Last checked:** 27 Dec 2026. **Review:** the Cultural Authenticity Reviewer and the Historical Accuracy Reviewer reviewed this page, and their last required wording is in. The Project Manager compared the text with it on 27 Dec 2026.
+**Brief:** RB-04. **Owner:** Folklore Researcher. **Last checked:** 27 Dec 2026. **Review:** the Cultural Authenticity Reviewer and the Historical Accuracy Reviewer reviewed this page, and their last required wording is in. The Project Manager compared the text with it on 27 Dec 2026. [Harm to the dead](#harm-to-the-dead) and the related notes were added on 29 Dec 2026, and both roles reviewed them that day.
 
 The five cases are exploratory ([D-027](../../management/decision-register.md)), and nothing here is canon. Every recommendation is `PROPOSED`. [Sensitive Themes](sensitive-themes.md) covers harm and age ratings in more detail.
 
@@ -136,7 +136,7 @@ The strongest argument against Huling Biyahe as the first case is the driver's o
 
 **The idea:** disappearances and disturbances occur in a provincial community after midnight.
 
-**Finding: a being that divides its body at midnight is documented, but a wave of disappearances is not.** The sources centre on pregnancy, birth, infants and the sick. They also record that real people were accused and killed.
+**Finding: a being that divides its body at midnight is documented, but a wave of disappearances is not.** The sources centre on pregnancy, birth, infants and the sick, and several *asuang* records add [corpses](#harm-to-the-dead). They also record that real people were accused and killed.
 
 ### How versions differ
 
@@ -156,6 +156,34 @@ Two cautions apply to this table. Millington and Maxfield repeat distinctive wor
 
 The being is not always a woman. Lovely daughters who divide at the waist already appear in a tale Gardner printed in 1906, "The Four Asuangs of Capiz" (pp. 197–198). The tale is set in Capiz and repeats that label, so do not use its title or setting. Later collections and film, especially *Shake, Rattle & Roll* (1984), made the beautiful winged woman the usual image. The theory that friars invented the manananggal to demonize the babaylan is a modern interpretation, and [AP-iqui] argues against it from the male versions. Present it as disputed.
 
+### Harm to the dead
+
+**Finding: in several named places a being called *asuang*, *aswang*, *eke* or *iki* also threatens corpses.** Do not assume that each one is a manananggal. Of the accounts below, only Gardner's describes a body that divides. Santo Niño compares its being to a manananggal, and the others do not mention division. Four Batangas records describe a threat to the dead. Gardner's 1906 Tagalog article, collected in Mindoro, has three passages, one of them set in Baco. Other accounts name only living victims.
+
+| Name | Place or community | What it does to the dead | Source |
+|---|---|---|---|
+| *asuang* | Taal, Batangas, Tagalog, 1924 | Takes a dead person who is left in a room. | [Mandanas] p. 3, opened |
+| *eke* or *aswang* | Balayong, Bauan, Batangas, 1953 | Gets the dead person's liver unless people watch the body at night. | [Balayong] p. 4, opened |
+| *aswang* | Dahilig, Lemery, Batangas, 1953 | Might get the liver, so many people keep vigil at night. | [Dahilig] p. 4, opened |
+| *iki* or *aswang*, compared to a manananggal | Santo Niño, Taysan, Batangas, 1953 | Hovers over the dead and tries to get the liver with a tongue like a string. People place scissors near the body to cut the tongue. The writers say this custom "is rarely observed now". | [Santo Niño] pp. 6–7, opened |
+| *asuang* | Mindoro, Tagalog, 1906 | Human. May eat people who died natural deaths, as well as the living. | [Gardner] p. 193, opened |
+| *asuang* | Baco, Mindoro, in a tale printed in 1906 | A father digs up his own child after the funeral and turns the body into a fish. He is made to rebury it and is driven out. | [Gardner] pp. 199–200, opened |
+| *asuang* | Tagalog tale collected in Mindoro, no town named, printed in 1906 | A young man pays for a widow's burial and marries her daughter because he wants the body. | [Gardner] p. 197, opened |
+| *asuang*, imagined from the owl (*lechuza*) that follows the *tiktik*, a night bird | Tayabas, now Quezon, 1889 | Eats badly guarded corpses, lifting them to the roof with a tongue as fine as silk thread. It also takes the fetus and makes the sick worse. | [Mondragón] p. 133, opened |
+| *asuang* | Visayans, some on the Davao Gulf coast; home province not named, 1916 | Opens fresh graves and eats corpses. Enters the room of the dead by the window and sucks the blood. | [Benedict] p. 42, from conversations, opened |
+| *asuang* | Kapampangan; listed under Manila, 1925, no town named | Carries away an unattended corpse. | Juco p. 5, through [AP-creatures], secondary |
+| *asuwang na lakaw* | Bikol, 1949 | Listens for mourners to decide where to go that night. The summary does not say that it harms the dead. | Lynch, through [AP-creatures], secondary |
+| "Ghoul" type of aswang | Ramos's own category, not a local name; "many areas", none named | Digs up and eats the newly buried, and snatches mourners too. | Ramos 1990, through [AP-creatures], secondary |
+
+**Where these accounts disagree:**
+
+- **Living or dead prey.** The Visayan accounts of 1889 and 1906 name only living victims ([De los Reyes] pp. 248–250; [Millington] p. 206). Benedict's Visayans say it eats corpses. Gardner and Mondragón each name both. In Batangas, a paper filed under Lipa says the aswang eats the liver of the sick ([Altamirano] pp. 2–3), while the four Batangas records above concern the dead.
+- **What it takes.** It takes the whole body in Taal, the liver in the other three Batangas records, the flesh in Gardner's general account, and flesh and blood in Benedict.
+- **What it is.** Gardner says it is human and not a ghost. Altamirano calls it a spirit. Mondragón says imagination turned the owl into an *asuang*, but he also gives a test for a person who is one. Benedict's Visayans said that many were human neighbours, so this version also carries the harm of accusation.
+- **Whether Tagalogs had it.** Plasencia in 1589 and Benedict in 1916 (p. 261) say they did not. Other records disagree. Ortiz, c. 1731, describes the *usang*, a sorcerer blamed for children's deaths, but names no town ([Ortiz] no. 36). The belief is recorded in Tayabas in 1889, in Batangas in 1903 (the Census *iqui*, secondary) and in Mindoro in 1906. These dates show when it was written down, not when it began.
+
+Other beings also threaten corpses, such as the Bagobo *buso* ([Benedict] p. 42) and the Tagbanua *balbal* (Worcester, quoted by Ramos, through [AP-creatures], secondary). Keep their own names and communities, and do not call them aswang.
+
 ### What would be BAKAS fiction
 
 - Repeated disappearances across a community after midnight. The sources mention lone travellers and abandoned children as prey, but describe no such wave.
@@ -167,8 +195,10 @@ The being is not always a woman. Lovely daughters who divide at the waist alread
 - Accusation is part of the tradition itself. De los Reyes wrote in 1889 that Visayans tended to name "the deformed" and "ugly" as asuang, and that innocent people were murdered. He also reports murders of supposed *mangkukulam* and asuang in the Tagalog provinces and Pampanga (p. 251), so moving the case out of the Visayas does not remove the harm.
 - People are still killed after accusations of being an aswang or practising sorcery. [Sensitive Themes](sensitive-themes.md#accusing-a-neighbour) lists cases from 2014 to 2025.
 - Capiz carries a lasting stigma as the "home" of the aswang. Residents have described shame and insult ([Azuma], [Baes]).
+- One of Gardner's tales also calls Baco, a real town in Mindoro, "a village of asuangs" (p. 195). `PROPOSED`: do not repeat that label, name the town or use its tale of the father and child.
 - People with X-linked dystonia-parkinsonism (XDP), a movement disorder most common in Capiz, have been mistaken for aswang ([Jamora]).
 - Attacks on pregnant women, fetuses and infants would raise the age rating.
+- The beliefs about corpses belong to real wakes and burials. `PROPOSED`: do not play a family's vigil for shock or ridicule, or show it only as a defence against an aswang, and have a local reader check any use.
 
 ### Is it a sound first case?
 
@@ -328,9 +358,10 @@ These could replace a famous creature. They are not gentler: several kill or eat
 
 ## What we could not verify
 
-- We did not open the originals by San Buenaventura, De los Santos, Colín, Alzina, Ramos, Eugenio, Demetrio (*Encyclopedia*), Pajo, Potet, Magos, Jocano or Lynch, Scott's 1984 study, Salman or Garcia, or the 1903 Census. Claims from them are secondary. The Historical Accuracy Reviewer could not check most of them either, or the 1754 edition of Noceda.
+- We did not open the originals by San Buenaventura, De los Santos, Colín, Alzina, Ramos, Eugenio, Demetrio (*Encyclopedia*), Pajo, Potet, Magos, Jocano, Juco, Worcester or Lynch, Scott's 1984 study, Salman or Garcia, or the 1903 Census. Claims from them are secondary. The Historical Accuracy Reviewer could not check most of them either, or the 1754 edition of Noceda.
 - We found no fieldwork recording a tikbalang story about a tricycle or driver. It may exist in local or unpublished collections.
 - Machine-read text of the 1889 and 18th-century books has errors. Check the page image before quoting any passage in the game.
+- We read the Batangas school histories and student papers in one website's edited transcriptions, not in the scans. They do not show whether anyone holds these beliefs today.
 - No community member has read this page.
 
 ## Sources
@@ -359,6 +390,10 @@ The Research Lead assigns `SRC-` numbers. Until then, these keys are local to th
 | Arcega | Rafael Arcega, paper on Lian, Batangas, 1925. [Transcription](https://www.batangashistory.date/2019/06/miscellaneous-beliefs-in-lian-batangas-by-rafael-arcega-1925.html) | Opened |
 | Lipa | "Historical data" of a Lipa barrio, submitted by 1953. Local school history. [Edited transcription](https://www.batangashistory.date/2019/11/a-true-tigbalang-story-set-in-a-barrio-of-lipa-city.html) | Opened |
 | Talang | "Historical data" of Talang, Batangas, 1953. The barrio was then part of Taal and is now in San Nicolas. Local school history. [Transcription](https://www.batangashistory.date/2020/02/talang-san-nicolas-batangas-historical-data.html) | Opened |
+| Mandanas | Celestina Mandanas, "Beliefs in Taal", 20 November 1924. Tagalog Paper No. 470, Beyer Collection. [Edited transcription](https://www.batangashistory.date/2019/06/beliefs-in-taal-batangas-by-celestina-mandanas-1924.html) | Opened |
+| Balayong | "History and Cultural Life of Balayong", Bauan, Batangas, dated 1953 by the transcriber. Local school history. [Edited transcription](https://www.batangashistory.date/2019/08/balayong-bauan-batangas-historical-data.html) | Opened |
+| Dahilig | "Historical data" of Dahilig, Lemery, Batangas, dated 1953 by the transcriber. Local school history. [Edited transcription](https://www.batangashistory.date/2019/09/dahilig-lemery-batangas-historical-data.html) | Opened |
+| Santo Niño | "History and Cultural Life of the Barrio" of Santo Niño, Taysan, Batangas, dated 1953 by the transcriber. Local school history. [Edited transcription](https://www.batangashistory.date/2020/03/santo-nino-taysan-batangas-historical-data.html) | Opened |
 
 ### Later studies and finding aids
 
@@ -385,7 +420,7 @@ The Research Lead assigns `SRC-` numbers. Until then, these keys are local to th
 | AP-kapre | Jordan Clark, "Origin of the Kapre", The Aswang Project. [Page](https://www.aswangproject.com/kapre) | Opened in part; finding aid |
 | AP-agta | Jordan Clark, "Legend of the Agta", The Aswang Project, 2017. [Page](https://www.aswangproject.com/agta) | Opened; finding aid |
 | AP-Magos | Extract from Alicia Magos, *The Enduring Ma-aram Tradition*, 1992, on The Aswang Project. Ethnography of Mariit, Dao, Antique. The page also shows ritual material; see [restricted material](sensitive-themes.md#sacred-and-restricted-material). [Page](https://www.aswangproject.com/cosmogony-engkantu-ma-aram-beliefs-kinaray) | Opened in part; finding aid |
-| AP-creatures | "Creatures of Philippine Folklore and Mythology", The Aswang Project. [Page](https://www.aswangproject.com/creatures-mythical-beings-philippine-folklore-mythology) | Excerpt; finding aid |
+| AP-creatures | "Creatures of Philippine Folklore and Mythology", The Aswang Project. [Page](https://www.aswangproject.com/creatures-mythical-beings-philippine-folklore-mythology) | Opened in part; finding aid |
 | AP-Coguiton | Jordan Clark, "The Enchanted City of Coguiton", The Aswang Project, 2018. [Page](https://www.aswangproject.com/enchanted-city-coguiton) | Excerpt; finding aid |
 | AP-tikbalang | Jordan Clark, "Tikbalang", The Aswang Project. [Page](https://www.aswangproject.com/tikbalang) | Opened; finding aid |
 | AP-tiyanak | Jordan Clark, "Tiyanak", The Aswang Project, 2026. [Page](https://www.aswangproject.com/tiyanak/) | Opened; finding aid |
