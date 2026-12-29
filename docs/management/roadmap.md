@@ -39,7 +39,7 @@ Work in the first column cannot be **approved** until the items in the second co
 | Setting and period | Folklore, cultural and historical research | The choice needs reliable references for the place and years |
 | Supernatural rules | Folklore research; setting and period | Traditions differ by region, and a rule set for one case binds later cases |
 | Protagonist and recurring characters | Setting and period | Time and place shape clothing, work, technology and language |
-| Case stories | Supernatural rules; protagonist; folklore research | Each case must follow the same rules and suit the person investigating |
+| Case stories | Supernatural rules; protagonist; the larger story; folklore research | Each case must follow the same rules, suit the person investigating and move the larger story forward ([D-042](decision-register.md#d-042-relate-the-stories-to-one-big-narrative)) |
 | Hidden-object rules and number of levels | Game research; target audience; desktop screen size; launch languages | Player age, screen size and input method affect difficulty and object size, and language affects object names |
 | Framing of any game scene | Joff's choice between framing for desktop now and fitting a phone from the start ([Q-008](open-questions.md#for-joff-after-stage-4-research)); desktop screen size | The choice changes how large objects must be and how much of a place fits in every picture |
 | Art direction | Setting and period; hidden-object visibility needs | Each option must show believable places and readable objects |
@@ -120,7 +120,7 @@ We propose asking Joff for four smaller permissions earlier. **None is authorize
 The main decisions follow in this order:
 
 1. Setting and time period, target audience, age rating, the desktop screen to design for, operating systems and launch languages. Joff has already set the platform order: "Ok primary platform is desktop, web, then mobile" ([D-037](decision-register.md#d-037-put-desktop-first-then-web-then-mobile)). He has not said whether this is also the release order, which stays `OPEN`. Two questions follow from it. Both went to him with the reviewed proposal on 27 Dec 2026, and he has not answered: whether the web version is a free opening level or the whole game, and whether scenes are framed for desktop now or made to fit a phone from the start ([Q-008](open-questions.md#for-joff-after-stage-4-research)). The second must be settled before any scene is framed. If scenes are framed for desktop now, as the team proposes, phone sizes and how a phone is held can wait for the mobile version. If every scene must fit a phone from the start, he must settle both before any scene is framed.
-2. Supernatural rules and protagonist.
+2. Supernatural rules, protagonist and the larger story that joins the cases ([Q-031](open-questions.md#for-joff-after-stage-4-research)).
 3. Hidden-object rules and the number of levels in a case. A separate choice here is what picture an object's description shows, a clear drawing or a silhouette ([Q-029](open-questions.md#for-joff-after-stage-4-research)). The length of a case in minutes cannot be settled here. Planning it needs experienced hidden-object players and newcomers timed in a finished level on a computer. No finished level can exist before the slice is built, and both the build and the timing need Joff's permission. Only a whole case, played through, shows its real length.
 4. Art direction, then cutscene format.
 5. Interface direction, audio direction, engine and architecture.

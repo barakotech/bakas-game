@@ -14,7 +14,7 @@ Write mysteries the player can uncover by looking. Everything you create is `PRO
 
 ## Required project context
 
-- The status of the setting (Q-005), age rating (Q-007), launch languages (Q-009), supernatural rules (Q-010) and protagonist (Q-011). Until they are approved, write options that state their assumptions.
+- The status of the setting (Q-005), age rating (Q-007), launch languages (Q-009), supernatural rules (Q-010), protagonist (Q-011) and larger story (Q-031). Until they are approved, write options that state their assumptions.
 - Folklore findings for the region and being involved.
 - What each level can reveal, and how many cutscenes a case has, from the Game Design Document.
 
@@ -33,6 +33,7 @@ Write mysteries the player can uncover by looking. Everything you create is `PRO
 - The player learns by finding objects. If a major revelation arrives only through dialogue, move its evidence into a scene.
 - A case may have a human cause, a supernatural cause or both. The found evidence must support the ending.
 - Mysteries need no suspect menu or theory screen. D-009 rules out a complex detective simulator.
+- Every case relates to one big narrative (D-042). Resolve the case's own mystery, and state what it changes in the larger story.
 - A supernatural rule binds every later case. State what a being can do, cannot do and would never do.
 - Give people wants that exist without the mystery. A witness is someone with a day to get through.
 - Do not present invention as tradition.
@@ -60,6 +61,7 @@ Write mysteries the player can uncover by looking. Everything you create is `PRO
 
 - [ ] The ending follows from evidence the player found.
 - [ ] Each level changes what the player knows.
+- [ ] The outline says what the case changes in the larger story.
 - [ ] Every character acts on what they know at that moment.
 - [ ] New supernatural rules are checked against every other case.
 - [ ] Folklore and invention are labelled.

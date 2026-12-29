@@ -8,6 +8,8 @@ BAKAS is still being planned. Your work now is to research, propose, review or d
 
 **The game must feel scary, with *Mystery Case Files* as the reference** ([D-039](decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)). This is a feel, not an art style. Copy nothing from another game.
 
+**The stories relate to one big narrative** ([D-042](decision-register.md#d-042-relate-the-stories-to-one-big-narrative)). That is the goal, and no story is approved. What the narrative is stays open ([Q-031](open-questions.md#for-joff-after-stage-4-research)).
+
 **Plan for desktop first, then web, then mobile** ([D-037](decision-register.md#d-037-put-desktop-first-then-web-then-mobile)). Joff has not chosen an operating system, store or release date. The planning pages put desktop first. Use the phone figures they keep as evidence for the mobile version only.
 
 This page is for an agent or person joining the project, or returning after a break. It covers what to read, how to tell a fact from a proposal, how to ask for a decision and what the tools can do.
