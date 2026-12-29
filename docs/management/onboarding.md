@@ -2,9 +2,9 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-BAKAS is still being planned. Your work now is to research, propose, review or document. **Nobody may start game code, prototypes or production assets until Joff approves it.** The one exception is a rough local prototype, which comes first for now ([D-038](decision-register.md#d-038-make-a-rough-playable-version-first)). Keep its files out of this public repository.
+BAKAS is still being planned. Your work now is to research, propose, review or document. **Nobody may start game code, prototypes or production assets until Joff approves it.** The exceptions are a rough local prototype, which comes first for now ([D-038](decision-register.md#d-038-make-a-rough-playable-version-first)), and a second private preview ([D-041](decision-register.md#d-041-keep-the-prototypes-play-and-mood-and-change-how-it-is-presented)). Keep their files out of this public repository.
 
-**Art and asset design are the top priority** ([D-035](decision-register.md#d-035-put-art-and-asset-design-first)). For now that means written plans and reviews, because nobody may make an image until Joff approves it (Q-003). Only the prototype's own pictures are excepted, if the team makes them locally without paid image generation.
+**Art and asset design are the top priority** ([D-035](decision-register.md#d-035-put-art-and-asset-design-first)). For now that means written plans and reviews, because nobody may make an image until Joff approves it (Q-003). Only the pictures for those two previews are excepted, if the team makes them locally without paid image generation.
 
 **The game must feel scary, with *Mystery Case Files* as the reference** ([D-039](decision-register.md#d-039-make-it-feel-scary-like-mystery-case-files)). This is a feel, not an art style. Copy nothing from another game.
 
