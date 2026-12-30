@@ -1,6 +1,6 @@
 # Source registry
 
-**Owner:** Research Lead · Pre-production, 28 Dec 2026
+**Owner:** Research Lead · Pre-production, 30 Dec 2026
 
 Each source used in BAKAS research has one permanent `SRC-` number. We opened every source listed here. To add one, send the Research Lead its title, author, date, link, the passage you used and who gains from the claim.
 
@@ -8,7 +8,7 @@ Each source used in BAKAS research has one permanent `SRC-` number. We opened ev
 
 "Undated" means the page shows no date. Unless a row says otherwise, we opened it on 27 Dec 2026.
 
-Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-241.
+Missing numbers are held for unpublished research, so do not reuse them. New sources start at SRC-248.
 
 ## Players, platforms and money (RB-01)
 
@@ -131,6 +131,13 @@ The UI/UX Designer supplied these for the draft `docs/ui/object-size.md`. We ope
 | SRC-101 | Eric Mortensen, Geeky Hobbies, [Hidden Folks review](https://www.geekyhobbies.com/hidden-folks-indie-game-review) | 15 Feb 2017 | Game length at launch | B for what the reviewer saw; one opinion is not evidence about players in general |
 | SRC-102 | HowLongToBeat, [Wind Peaks](https://howlongtobeat.com/game/83483) | Dec 2026 | Game length | C: only nine player reports |
 | SRC-103 | Paul, Thumb Culture, [Wind Peaks review](https://www.thumbculture.co.uk/wind-peaks-review) | 3 Mar 2021 | Game length | B for what the reviewer saw; one opinion is not evidence about players in general |
+| SRC-241 | Margie Bissainthe, Gamezebo, [Mystery Case Files: Madame Fate walkthrough](https://www.gamezebo.com/walkthroughs/mystery-case-files-madame-fate-walkthrough-cheats-strategy-guide) | 9 Nov 2007 | Cost of wrong clicks, time bonus | B: one published walkthrough. "You will get penalized 30 seconds for each time you click on too many incorrect items at a time". We read this as a cost for a burst, not for each wrong click. It does not say how many clicks are too many. We found no second source for 30 seconds. Opened 30 Dec 2026 |
+| SRC-242 | Valerie Holliday, GameVortex, [Mystery Case Files: Ravenhearst review](https://www.gamevortex.com/psillustrated/soft_rev.php/3391) | Undated | Cost of wrong clicks, scope of the clock | B for what the reviewer saw; one opinion is not evidence about players in general. Clicking too quickly brings a warning and takes "five minutes off of the time you have to earn each diary page". We found no second source for five minutes. It says you need not beat the clock in Relaxed mode; SRC-243 and SRC-244 disagree. Opened 30 Dec 2026 |
+| SRC-243 | Erin Bell, Gamezebo, [Mystery Case Files: Ravenhearst review](https://www.gamezebo.com/reviews/mystery-case-files-ravenhearst-review) | 19 Dec 2006 | Timed modes, hint limit | B for what the reviewer saw; one opinion is not evidence about players in general. Both modes "have time limits for finding all the items, but Relaxed mode offers significantly extended time". No minutes given. Opened 30 Dec 2026 |
+| SRC-244 | Karmen, Jay Is Games, [Mystery Case Files: Ravenhearst review](https://jayisgames.com/review/mystery-case-files-ravenhearst.php) | 3 Mar 2007 | Timed modes, cost of wrong clicks | B for what the reviewer saw; one opinion is not evidence about players in general. It warns that "random, rapid-fire clicking may cause you to lose time", and says Relaxed mode is "still timed, but at a much slower rate". No amounts given. Opened 30 Dec 2026 |
+| SRC-245 | Flying Omelette, [Mystery Case Files: Huntsville review](https://flyingomelette.com/games/hog/reviews/mcfhuntsville.html) | Undated | Length of a time limit, cost of wrong clicks | B for what the reviewer saw; one opinion is not evidence about players in general. The last case allows "only 4 minutes to find 8 items and solve a tile puzzle". The limit covers a whole case, not one scene. It also reports "a misclick penalty of losing time", with no amount. Opened 30 Dec 2026 |
+| SRC-246 | Joel Brodie, Gamezebo, [Hidden Expedition: Titanic review](https://www.gamezebo.com/reviews/hidden-expedition-titanic-review) | 24 July 2006 | Length of a time limit, cost of wrong clicks and hints | B for what the reviewer saw; one opinion is not evidence about players in general. Not a *Mystery Case Files* game. About 20 to 30 minutes for two or three rooms and a mini-game; 10 seconds lost for each wrong click and two minutes for each hint. Opened 30 Dec 2026 |
+| SRC-247 | JohnB, Jay Is Games, [Mystery Case Files: Madame Fate review](https://jayisgames.com/review/mystery-case-files-madame-fate.php) | 9 Nov 2007 | Cost of wrong clicks | B for what the reviewer saw; one opinion is not evidence about players in general. "You have a generous time limit that gets depleted if you click too fast." No amounts given. Opened 30 Dec 2026 |
 
 ## Period and regions (RB-05)
 
