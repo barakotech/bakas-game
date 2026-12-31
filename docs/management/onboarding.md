@@ -2,7 +2,7 @@
 
 **Owner:** Canon and Documentation Steward. **Last checked:** 27 Dec 2026.
 
-BAKAS is still being planned. Your work now is to research, propose, review or document. **Nobody may start game code, prototypes or production assets until Joff approves it.** The exceptions are a rough local prototype, which comes first for now ([D-038](decision-register.md#d-038-make-a-rough-playable-version-first)), and a second private preview ([D-041](decision-register.md#d-041-keep-the-prototypes-play-and-mood-and-change-how-it-is-presented)). Keep their files out of this public repository.
+BAKAS is still being planned. Your work now is to research, propose, review or document. **Nobody may start game code, prototypes or production assets until Joff approves it.** The exceptions are a rough local prototype, which comes first for now ([D-038](decision-register.md#d-038-make-a-rough-playable-version-first)), and a second private preview ([D-041](decision-register.md#d-041-keep-the-prototypes-play-and-mood-and-change-how-it-is-presented)). The team has since joined the two into one private preview. Keep their files out of this public repository.
 
 **Art and asset design are the top priority** ([D-035](decision-register.md#d-035-put-art-and-asset-design-first)). For now that means written plans and reviews, because nobody may make an image until Joff approves it (Q-003). Only the pictures for those two previews are excepted, if the team makes them locally without paid image generation.
 

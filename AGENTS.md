@@ -8,7 +8,7 @@ Joff is the project owner. Only he approves major creative, narrative, gameplay,
 
 **Art comes first.** Joff's standing priority is "Design of assets and all images and art is our top most priority" (D-035). The Space reads this as putting visual quality and consistency first while other pre-production work continues in parallel. It does not approve a style, making or publishing assets, spending or production.
 
-**For now, make a rough playable version first.** Joff's words are "Make it exist first, let's make it better later after I see the playable results and story" (D-038). By the Space's instruction, this allows one rough prototype, built and tested locally with pictures the team makes itself. On 29 Dec 2026 he wrote, "Proceed with other chapters", which the Space reads as also starting a second private preview (D-041). The team applies the same limits to it. Keep its details out of this repository. Separate art tests stay on hold until the Space says otherwise. It does not allow paid assets, pushing the prototype to this public repository, deployment or production. Nothing in the prototype is canon.
+**For now, make a rough playable version first.** Joff's words are "Make it exist first, let's make it better later after I see the playable results and story" (D-038). By the Space's instruction, this allows one rough prototype, built and tested locally with pictures the team makes itself. On 29 Dec 2026 he wrote, "Proceed with other chapters", which the Space reads as also starting a second private preview (D-041). On 31 Dec he asked for "a unified one version to test", so the team joined the two into one private preview. The same limits apply to it. Keep its details out of this repository. Separate art tests stay on hold until the Space says otherwise. It does not allow paid assets, pushing the prototype to this public repository, deployment or production. Nothing in the prototype is canon.
 
 **Make it scary.** Joff rejected the look of the first prototype and wrote, "the requirement of horror and mystery case files was pretty clear" (D-039). By the Space's reading, *Ravenhearst* is a reference for how the search and interface are presented, and the forest concept (D-034) is the benchmark for detail and dread. This sets a feel, not an art style. Copy nothing from another game. Joff then accepted the darker 3D pictures in the prototype's second version: "Ok with that new images. Keep it consistent" (D-040). By the Space's reading, that look is the direction for the prototype, and recurring objects and places must match between its pictures. The final art style is still open (Q-014).
 
@@ -42,8 +42,8 @@ Joff is the project owner. Only he approves major creative, narrative, gameplay,
 
 Get his explicit approval before you:
 
-- start game code or a prototype, except the rough local prototype in D-038 and the second private preview in D-041, or start production assets or full production;
-- make concept images for BAKAS (a team safeguard until Joff settles Q-003), except the pictures for those two previews, made locally without paid image generation (D-038);
+- start game code or a prototype, except the rough local prototype in D-038 and the second private preview in D-041, now joined into one, or start production assets or full production;
+- make concept images for BAKAS (a team safeguard until Joff settles Q-003), except the pictures for that private preview, made locally without paid image generation (D-038);
 - build any other gameplay test (Q-004);
 - choose an engine, operating system, store, art style, setting, protagonist, supernatural rule or major gameplay rule, or change the platform order;
 - add a feature that moves the game toward an RPG, open world, combat game or complex detective simulator;
