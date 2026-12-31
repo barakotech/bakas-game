@@ -16,7 +16,7 @@ Joff is the project owner. Only he approves major creative, narrative, gameplay,
 
 **Connect the stories.** On 29 Dec 2026 Joff wrote, "aren't we supposed to relate the stories to a one big narrative? I thought that was the goall" (D-042). By the Space's reading, the cases are separate local mysteries in one continuous story, and each moves the same main character's story forward. What that story is, who the main character is and whether players must follow the cases in order are open (Q-011, Q-031). Keep the team's drafts of that story out of this repository.
 
-**Desktop comes first, then web, then mobile.** Joff's words are "Ok primary platform is desktop, web, then mobile" (D-037). He has not chosen an operating system, store or release date. By the Space's instruction, phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. If a page disagrees with this order, follow D-037 and tell the Steward.
+**Desktop comes first, then web, then mobile.** Joff's words are "Ok primary platform is desktop, web, then mobile" (D-037). He has not chosen an operating system, store or release date. By the Space's instruction, phone limits no longer decide the desktop sample, and phone calculations are evidence for the mobile version only. If a page disagrees with this order, follow D-037 and tell the Steward. On 31 Dec, after a comparison with Godot, he wrote, "Ok keep the current" (D-041). By the Space's reading, the private preview stays a browser page. That neither chooses the finished game's engine nor permits an engine test (Q-018).
 
 ## Before you start work
 
