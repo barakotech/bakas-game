@@ -1,25 +1,55 @@
 # Which engine should BAKAS use? (RB-08)
 
-**Owner:** Technical Architect · Topic 18 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review. **This version is rewritten for desktop first. It passed independent engineering review with minor fixes, now applied.** The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. The Technical Architect accepted them, and nobody else has checked them. **The text on found objects leaving the picture was added on 28 Dec 2026. It passed independent review with minor fixes, which are included.** Joff has not approved an engine or this structure.
+**Owner:** Technical Architect · Topic 18 · Pre-production, 27 Dec 2026 · **PROPOSED.** An earlier version for phones first passed independent engineering review. **This version is rewritten for desktop first. It passed independent engineering review with minor fixes, now applied.** The reviewer also wrote the new text on saving. A second reviewer then checked it in a last joint check of the six desktop pages, and made small edits. The Technical Architect accepted them, and nobody else has checked them. **The text on found objects leaving the picture was added on 28 Dec 2026. It passed independent review with minor fixes, which are included.** **The recommendation changed on 31 Dec 2026: it no longer plans around Godot first, and proposes a one-room test against a game made as a web page. An independent review asked for changes to that text. The reviewer rechecked the revised text and passed it with minor fixes, which are included.** Joff has not approved an engine or this structure.
 
-**PROPOSED: plan around Godot 4.8, and confirm it with a small test on a desktop computer and in browsers before anyone builds the slice.** It is free, it lets us arrange light and effects in a visual editor, and its license puts no limit on how our agents work. Our agents could also build the Windows, Mac, Linux and browser versions from one Linux computer. **Its weak point is the browser: Godot has no screen reader support there.** Unity has the same gap. Flutter does not, but it is weaker for layered art.
+**PROPOSED: test Godot 4.8 on one room, beside the same room made as a web page, before anyone builds the slice.** The [test](#start-with-one-room-beside-the-browser-version) only helps decide which option we propose for the later tests, T1 to T5. If both versions work and Godot shows a clear advantage, that is Godot. If both work and it does not, it is a [browser-made game](#a-browser-made-game-is-godots-main-rival), which we have researched least. The test's table covers the other results. **No result chooses the engine, which stays `OPEN` until Joff decides** (Q-018).
 
-Joff put desktop first, then web, then mobile ([D-037](../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)). This page compares the engines on that order. It informs Q-008 (platforms) and Q-018 (engine) in [Open Questions](../management/open-questions.md), and Joff decides both. [Architecture options](architecture-options.md) covers how the game would be built. Nothing here approves a prototype, purchase, account or code.
+Until the test, we advise keeping the private preview in the browser, because its story and searches are still changing.
+
+**Joff has agreed only to keep the private preview as it is.** On 31 Dec 2026 he wrote, "Ok keep the current" ([D-041](../management/decision-register.md#d-041-keep-the-prototypes-play-and-mood-and-change-how-it-is-presented)). By the Space's reading, that covers only the private preview. He has not chosen an engine for the finished game or approved a Godot test.
+
+**Why Godot is still worth a test:** it is free, it lets us arrange light and effects in a visual editor, and its license puts no limit on how our agents work. Our agents could also build the Windows, Mac, Linux and browser versions from one Linux computer. **Its weak point is the browser: Godot has no screen reader support there.** Unity has the same gap. Flutter does not, but it is weaker for layered art.
+
+Joff put desktop first, then web, then mobile ([D-037](../management/decision-register.md#d-037-put-desktop-first-then-web-then-mobile)). This page compares the engines on that order. It informs Q-008 (platforms) and Q-018 (engine) in [Open Questions](../management/open-questions.md), and Joff decides both. [Architecture options](architecture-options.md) covers how the game would be built. Nothing here approves a test, purchase, account or code.
 
 ## The choice
 
-| | Godot 4.8 (recommended) | Unity 6.7 LTS (strongest alternative for desktop) | Flutter 3.50 (strongest alternative for the web) |
+This table compares the three toolkits we researched in full. The [next section](#a-browser-made-game-is-godots-main-rival) compares Godot with a browser-made game.
+
+| | Godot 4.8 | Unity 6.7 LTS | Flutter 3.50 |
 |---|---|---|---|
 | What it is | Free game engine with a visual editor | Commercial game engine | Free app toolkit from Google |
 | Best at | Layered 2D art, light and effects | Cutscene and content tools, long support | Text, settings and browser screen readers |
 | Main weakness | No screen reader support in a browser, and slow screen reader speech is reported on desktop | Unclear license terms for a team of AI agents. No screen reader support in a browser | No visual editor for effects. Sound, speech and full screen come from community packages |
-| Choose it if | The desktop and browser tests pass | Cutscenes need its editor or Godot fails on desktop, and Unity confirms the license in writing | The browser version must work fully with a screen reader, and our own fix for Godot fails |
+| Choose it if | The one-room test, or a later failure of the browser-made game, points to it, and it passes T1 to T5 | Cutscenes need its editor, or Godot and the browser-made game both fail on desktop, and Unity confirms the license in writing | The browser version must work fully with a screen reader, and both Godot with our own fix and the browser-made game fail |
 
-**Is Unity now the main alternative? For desktop, yes. For the web, no.** On desktop, Flutter's screen reader advantage is smaller, because two open reports describe faults there too, and Unity has the best cutscene tools. In a browser, Unity shares Godot's biggest gap, so moving to Unity would not fix it.
+**Unity and Flutter are now fallbacks.** Unity comes first on desktop and Flutter on the web. On desktop, Flutter's screen reader advantage is smaller, because two open reports describe faults there too, and Unity has the best cutscene tools. In a browser, Unity shares Godot's biggest gap, so moving to Unity would not fix it.
 
-**All three can show the art equally sharply.** By our calculation, a scene handing over to a cutscene needs about 170 MB for pictures, so no engine forces us to lower picture quality on desktop.
+**All three can show the art equally sharply.** By our calculation, a scene handing over to a cutscene needs about 170 MB for pictures, so no engine forces us to lower picture quality on desktop. **Godot would not make the same pictures look better by itself.**
 
-**Why Godot, given that art comes first (D-035):** light, mist and particles can be arranged and previewed in an editor. In Flutter we would write them in code. The advantage is smaller for shot timing, because our architecture describes shots in data and needs its own player and preview in any engine. Test T4 shows how much the editor helps. Between Godot and Unity, the deciding point is our unconfirmed reading of Unity's license.
+**Why Godot, given that art comes first (D-035):** light, mist and particles can be arranged and previewed in an editor. In Flutter or a web page we would write them in code. The advantage is smaller for shot timing, because our architecture describes shots in data and needs its own player and preview in any engine. Test T4 shows how much the editor helps. Between Godot and Unity, the deciding point is our unconfirmed reading of Unity's license.
+
+## A browser-made game is Godot's main rival
+
+A browser-made game is written as a web page, with no engine. For desktop, a wrapper such as [Electron][w-electron] puts the page and its own copy of a browser into an app. **Earlier versions of this page left this option out of the full comparison. The rough private preview now makes it a stronger rival,** because searches, dialogue, moving rain and sound already run that way.
+
+| | Godot 4.8 | Browser-made game |
+|---|---|---|
+| **Desktop, first** | Builds for Windows, Mac and Linux, and has a visual editor for light, mist and movement. Adds about 37 MB on Windows, measured | Electron makes apps for [Windows, Mac and Linux][w-electron]. Effects are written in code. The wrapper adds about 159 MB on Windows, measured. We have not wrapped anything yet |
+| **Web, second** | Runs in a browser, but adds about 9.6 MB, measured. No screen reader support there | Already runs in Chromium, with no engine to download. Ordinary page text and buttons can work with screen readers, but nobody has tried one on the preview |
+| **Mobile, third** | Builds for phones. A [screen reader fault on iPhone](#the-iphone-screen-reader-fault-becomes-a-condition-for-the-mobile-release) is reported | On 31 Dec 2026 Joff wrote that "the mobile layout is broken" in the preview. The team has changed it and checked it on emulated phones and in an iPhone simulator, but not on a real phone. We have not studied how to ship it as a phone app |
+
+**What the preview shows, and what it does not:**
+
+- **It shows** that this approach can carry a rough version of the game. The whole preview is one page of about 4.2 MB, which includes its pictures. We made them small to fit the private page's size limit, so this says little about a finished game's size.
+- **It does not show** that a finished game would run well. We found no measurement of its smoothness, and it keeps no progress between visits. No player has tested it.
+- **It says nothing about Godot,** which we have never run.
+
+**What would carry over to Godot:** the story, dialogue, pictures, item lists, level plans and object positions. They sit inside the page's code today, so they would first need to move into separate files. The [architecture proposal](architecture-options.md) asks for that with any engine.
+
+**What would need rebuilding:** screens, clicks, hints, the clock, scene changes and sound, which the page's code creates as it plays. Saved progress must be built either way.
+
+**The biggest reason to wait** is that a move now would pause story and level work to rebuild what already runs. This saves work on the finished game only if the preview's code may be reused, which is `OPEN` ([Q-004](../management/open-questions.md#for-joff-before-specific-work-starts)). **The biggest reason to move** is that desktop comes first, and Godot's editor may give better light and movement there. If we do move, moving gets more expensive with every finished chapter. So the test belongs before the slice, not after it.
 
 ## No engine does all three platforms equally well
 
@@ -93,7 +123,7 @@ This table names systems only to compare the engines. Joff has not chosen any op
 
 **The gap is real.** An experimental community add-on, [godot-aria][g-aria], shows one way around it: it puts hidden page elements over the game that a screen reader can use. Its author says NVDA works well and VoiceOver is not supported yet. It was last changed in July 2025.
 
-**PROPOSED: build a small layer of our own.** Ordinary page elements would repeat the game's buttons, list, hints and dialogue. Our [architecture](architecture-options.md#the-parts) keeps the interface apart from the picture, which makes this possible in Godot or Unity. It is extra work that Flutter would not need, and nobody has tried it here. If it fails, the browser version could still read everything aloud itself, but it would offer nothing to braille users, and we would have to say so.
+**PROPOSED: build a small layer of our own.** Ordinary page elements would repeat the game's buttons, list, hints and dialogue. Our [architecture](architecture-options.md#the-parts) keeps the interface apart from the picture, which makes this possible in Godot or Unity. It is extra work that Flutter would not need, and a browser-made game should not. Nobody has tried it here. If it fails, the browser version could still read everything aloud itself, but it would offer nothing to braille users, and we would have to say so.
 
 **Sound can start from a "Turn on sound" button.** Browsers [block sound until the player acts][w-autoplay]. All three engines let us put an ordinary button on the page and start the game from it. Safari may be stricter, so T1 checks the first clip in each browser.
 
@@ -189,7 +219,7 @@ This counts 6 scenes, 28 cutscene pieces, 6 close views of traces, 68 clear draw
 - **Cut each layer to its object.** Ten layers at the full size of the scene would need about 440 MB of memory instead of 23.
 - **The heaviest moment stays at about 170 MB** if the game releases the layers before the cutscene. Every listed object has been found by then.
 - **The first scene still loads in time.** With light loss, ten layers add about 2 MB, or 2 seconds at 10 megabits a second. The prototype's files were about a quarter of the size that our light-loss assumption gives, so this is probably high.
-- **This does not change the engine recommendation.** All three engines can draw pictures with transparency over a background.
+- **This does not change the engine recommendation.** All three engines and a web page can draw pictures with transparency over a background.
 
 **This is one dark, rough scene, so other scenes will differ.** It was rendered in 3D, where a clean background costs only another render. A painted picture has to be finished by hand behind every listed object. That work is the larger cost, and this page does not estimate it.
 
@@ -214,7 +244,7 @@ The open question is automated work without the editor window, which is how our 
 
 ## Platforms (Q-008)
 
-**Joff decided the order: desktop, then web, then mobile (D-037).** All three engines support it, so the order does not pick the engine. Still `OPEN`: the operating systems, the stores, whether this is also the release order, whether the browser version is the full game, and which phones come later.
+**Joff decided the order: desktop, then web, then mobile (D-037).** All three engines support it, so the order does not pick the engine. We have not studied how a browser-made game would ship on phones. Still `OPEN`: the operating systems, the stores, whether this is also the release order, whether the browser version is the full game, and which phones come later.
 
 **The order has a known cost.** Two surveys in the [player research](../research/players-and-platforms.md) put phones at 95% of Filipino gamers and PC at 28% to 49%.
 
@@ -224,17 +254,49 @@ The open question is automated work without the editor window, which is how our 
 
 ## What only a prototype can answer
 
-Each test needs Joff's permission, as a separate request under [Q-018](../management/open-questions.md). A yes to the throwaway gameplay test in Q-004 does not cover them. One small throwaway project, built for desktop and for browsers, could cover all five. The limits are our proposals. Operating systems follow Joff's choice.
+### Start with one room beside the browser version
+
+**PROPOSED: this is the smallest test that could change the decision.** Rebuild one search room and one story scene with moving mist or light in Godot. Run them on desktop and in a browser, beside the preview's own version, which we would wrap as a desktop app and also run in a browser.
+
+**It needs Joff's permission, which he has not given.** That permission must also cover wrapping the preview and using its pictures. The request would also ask whether he is willing to judge the effects himself (`PROPOSED`). If he is not, we would agree another judge with him first. Install and build nothing for the test before then, and keep the test private.
+
+**Keep it fair.** Use the same pictures, picture size, test laptop and browsers. Make one new light or mist effect in both versions from the same written brief, and record the hours spent on each version.
+
+**Basic conditions, the same for both versions (`PROPOSED`):**
+
+- Every click lands on the item the player points at.
+- Movement shows no visible stutter on the test laptop, on desktop and in a browser.
+- A screen reader can read the item list on desktop and in a browser. In a browser, Godot may use our added page layer.
+- In a browser, the room is ready within 60 seconds at 10 megabits a second.
+
+**Godot has a clear advantage (`PROPOSED`) if either of these is true:**
+
+- Joff prefers its version of the new effect without knowing which is which. Show him the pair twice on the test laptop's desktop versions, in the opposite order the second time. It counts only if he picks Godot both times. Pure guessing would still give that result one time in four.
+- He has no clear preference, meaning that he picks each version once or sees no difference, and the effect took at most half as long to make in Godot.
+
+| Result | Then |
+|---|---|
+| Both versions meet every condition, and Godot has a clear advantage | Propose Godot, and run T1 to T5 on it |
+| Both meet every condition, and Godot has no clear advantage | Propose the browser-made game, and run T1 to T5 on it. It has the smaller browser download and should need no added page layer |
+| Only one version meets the conditions on desktop, and it also meets them in a browser | Propose that one, and run T1 to T5 on it |
+| A version meets them on desktop but fails in a browser, or the result fits no other row | Report it. Joff chooses between a repair, a stated limit for the browser version and the other option |
+| Neither version meets them on desktop | Repair and repeat, or look at Unity and Flutter again |
+
+**The test would show whether Godot's advantages are real for BAKAS.** It would not prove a full game, phones, or whether the search is fun.
+
+### Then test the leading option in full
+
+Each test needs Joff's permission, as a separate request under [Q-018](../management/open-questions.md). A yes to the throwaway gameplay test in Q-004 does not cover them. One small throwaway project, built for desktop and for browsers, could cover all five. A browser-made game should need no added page layer for T1, but nobody has tried it with a screen reader. T4 compares its shot with the one-room test's Godot version. The limits are our proposals. Operating systems follow Joff's choice.
 
 | Test | Question | Passes when | If it fails |
 |---|---|---|---|
-| **T1. Screen reader, keyboard and speech** (first) | With the screen covered and only the keyboard, can someone turn on sound, start the game, change a setting, and hear the full list, one description, both hint steps, the trace request, a line of dialogue and the case file? Do it in Filipino and English, first with a screen reader, then with only the game reading aloud. With a screen reader, Filipino passes if the right text reaches it, because we know of no Filipino voice there. On desktop, use the system's screen readers. In a browser, use our added page layer, with NVDA and with VoiceOver if a Mac is supported, in a window and in full screen | Every step works in the desktop version and in each supported browser. Speech starts within half a second of a key press. The game's own reader and the screen reader do not talk over each other. The first clip plays right after "Turn on sound" | **On desktop:** redraw only on change, then test again. If it still fails, try Unity once its license is clear, or Flutter. **Only in a browser:** compare Flutter with a game made as a web page, then Joff chooses between a move and a stated limit for the browser version |
+| **T1. Screen reader, keyboard and speech** (first of the five) | With the screen covered and only the keyboard, can someone turn on sound, start the game, change a setting, and hear the full list, one description, both hint steps, the trace request, a line of dialogue and the case file? Do it in Filipino and English, first with a screen reader, then with only the game reading aloud. With a screen reader, Filipino passes if the right text reaches it, because we know of no Filipino voice there. On desktop, use the system's screen readers. In a browser, use our added page layer, with NVDA and with VoiceOver if a Mac is supported, in a window and in full screen | Every step works in the desktop version and in each supported browser. Speech starts within half a second of a key press. The game's own reader and the screen reader do not talk over each other. The first clip plays right after "Turn on sound" | **On desktop:** redraw only on change, then test again. If it still fails, try the other of Godot and the browser-made game, unless it has already failed. After that, look at Unity, once its license is clear, or Flutter. **Only in a browser:** compare Godot with our page layer, the browser-made game and Flutter, leaving out any that has already failed, then Joff chooses between a move and a stated limit for the browser version |
 | **T2. Scene and loading** | Does a full-size scene open quickly, move smoothly and look the same in both versions? | On the test laptop, a downloaded scene opens in under 2 seconds and zooms without visible stutter. There is no blur or banding (QT-44). At 10 megabits a second, the first scene is ready within 60 seconds. After an hour in a browser, memory is at most 70 MB above its level after ten minutes (our proposal, borrowed from the QA plan's growth limit). All of this holds on a 4 GB computer | Light loss, then GPU compression, then a smaller first download. If only memory fails, raise the least memory for the browser |
 | **T3. Clicks** | Does a click always land where the picture shows it? Test in a window and full screen, at display scales of 100% to 200%, at browser zoom of 50% to 200%, after moving the window between two screens, and by touch on a touch laptop. In a browser, also press Escape in full screen, once when the game's button started it and once when the browser did | The drawn shape and its click area never differ by more than one screen pixel, and the square keeps its proposed size at every zoom. When the game's button started full screen, the Escape press that leaves it does nothing else in the game. For full screen started by the browser, record what happens. Neither loses progress | Correct the shared position function, or raise the scene's stored minimum width |
-| **T4. Cutscene** | Is one motion comic shot with one mist or light effect practical to describe in data? Make the same shot in Godot's editor and compare. Also time the effect written only in code, as Flutter would need | It looks the same on desktop and in a browser. Its timing can be changed without code. The still version works. Speech and subtitles stay together, also after the player leaves the browser tab and returns. It takes no more than twice as long as in the editor | Make cutscenes in the engine's editor. That weakens Flutter, so compare Godot and Unity again |
+| **T4. Cutscene** | Is one motion comic shot with one mist or light effect practical to describe in data? Make the same shot in Godot's editor and compare. Also time the effect written only in code, as Flutter or a browser-made game would need | It looks the same on desktop and in a browser. Its timing can be changed without code. The still version works. Speech and subtitles stay together, also after the player leaves the browser tab and returns. It takes no more than twice as long as in the editor | Repair faults in the look, the still version, or speech and subtitles, then test again. If a fault remains, report it, and Joff chooses between a simpler shot and another option. If the shot cannot be timed without code, or takes more than twice as long as in the editor, make cutscenes in an engine's editor. That weakens Flutter and the browser-made game, so compare Godot and Unity again |
 | **T5. Sudden close** | Does every finished action survive? An action that saves is finished once the player has seen or heard its result. On desktop, force the game to close. In each browser, close the tab while the browser keeps running, and also close the last window. Close right after a result shows, during the second after a find, and while a save is being written. Repeat in a private window, with storage blocked, and with the game open in two tabs. Record how often a working save takes longer than 0.1 seconds, one second and five seconds. Separately, end every process of each browser right after a result shows, as in QT-67 | In 50 closes of each kind, no finished action is lost (QT-22) and no save is damaged. Only storage that is blocked, full or unavailable excuses a loss, and only if the player was warned. Data that the browser deletes when a private window closes also needs only a warning. Slow saves are counted here, not passed or failed. The QA plan's 0.1-second limit for a click is a separate check. For ended browsers, report counts, not a pass | Change the save method. If a browser still loses a finished action when all of it is forced to close, what we promise there is `OPEN` and needs Joff's decision |
 
-T2 needs a test picture. Joff has not approved making one ([Q-003](../management/open-questions.md)), so use a plain pattern or a photograph with clear rights.
+T2 needs a full-size test picture, and the preview's pictures are smaller. Joff has not approved making one ([Q-003](../management/open-questions.md)), so use a plain pattern or a photograph with clear rights.
 
 **Fifty closes without a loss would not prove that loss is impossible.** The true rate could still be about 6%. Around 300 automated closes would bring that down to about 1%.
 
@@ -242,15 +304,22 @@ T2 needs a test picture. Joff has not approved making one ([Q-003](../management
 
 ## What would change this recommendation
 
+**Each row changes only what we propose next.** The engine stays `OPEN` until Joff decides, and every test needs his permission.
+
 | If this happens | Then |
 |---|---|
-| Joff wants the browser version to work fully with a screen reader, and our page layer fails T1 | Compare Flutter with a [game made as a web page](#left-out-of-the-comparison). Either must pass T1 and T4. Weaker effects tools are the price |
-| Godot fails T1, T2 or T4 on desktop | Unity, once its license is clear. If it is not, Flutter |
+| The [one-room test](#start-with-one-room-beside-the-browser-version) gives a result | Its table says what we propose next, or what Joff would choose between |
+| Joff does not want the one-room test | The engine stays `OPEN`. We would propose running T1 to T5 on the browser-made game first, if Joff permits them. T4 could not compare the shot with Godot's editor, and we would not know what Godot could add |
+| The option we are testing fails T1 only in a browser, and Joff wants that version to work fully with a screen reader | Compare Godot with our page layer, the [browser-made game](#a-browser-made-game-is-godots-main-rival) and Flutter, leaving out any that has already failed. The one we propose must pass T1 and T4. With the browser-made game or Flutter, weaker effects tools are the price |
+| The option we are testing still fails T2, T3 or T5 only in a browser, after the repairs in the test table | Report it. Joff chooses between more repair, a stated limit for the browser version and another option |
+| Godot still fails T1, T2, T3 or T5 on desktop after the repairs in the test table | Propose testing the browser-made game next. If it has already failed, look at Unity, once its license is clear, or Flutter |
+| T4 shows that shots cannot be timed without code, or take more than twice as long as in the editor | Make cutscenes in an engine's editor, and compare Godot and Unity again. That weakens the browser-made game and Flutter |
+| The browser-made game still fails T1, T2, T3 or T5 on desktop after those repairs, or Joff finds its wrapper's size unacceptable | Propose testing Godot next. If it has already failed, look at Unity, once its license is clear, or Flutter |
 | Unity confirms in writing that agents may work on terms we accept | Unity becomes a close rival. It would come first if cutscenes need an editor |
 | Cutscenes become full animation (Q-015) | Compare Unity again, once its license is clear |
-| Cutscenes become stills and dialogue only | Flutter gets stronger, because its main weakness matters less |
-| T4 shows that the editor helps little | Flutter gets stronger |
-| The web moves ahead of desktop, or becomes the only version | Flutter gets stronger, and a [game made as a web page](#left-out-of-the-comparison) needs a proper look |
+| Cutscenes become stills and dialogue only | The browser-made game and Flutter get stronger, because their main weakness matters less |
+| T4 shows that the editor helps little | The browser-made game and Flutter get stronger |
+| The web moves ahead of desktop, or becomes the only version | The browser-made game and Flutter get stronger. Compare them properly first |
 | Godot adds browser screen reader support | Godot gets stronger |
 | Mobile starts and the iPhone fault is still there | Repair Godot's library ourselves, delay iPhone, or accept the cost of moving |
 
@@ -342,17 +411,16 @@ Run these on the Galaxy A07 (4 GB) and the iPhone SE (3rd generation), as the QA
 
 ## Left out of the comparison
 
-These are judgments, without the same research.
+These are judgments, without the same research. The [browser-made game](#a-browser-made-game-is-godots-main-rival) was in this list until 31 Dec 2026.
 
 | Option | Why |
 |---|---|
-| **A game made as a web page**, wrapped as an app for desktop | **The new order makes this a serious fourth option.** It should have the smallest download and the best text and screen reader support in a browser, and [Electron][w-electron] can turn it into a desktop app. It has no visual editor for light and effects, which matters most here (D-035), and we have not studied it on phones. Compare it properly before choosing Flutter, if our page layer fails T1, or if the browser version becomes more important than desktop |
 | Unreal Engine | Built for large 3D games. The accessibility page found its screen reader support experimental |
 | Separate versions for each platform | The best access to each system's features, but every rule and cutscene is built and tested several times |
 
 ## What we could not verify
 
-1. We ran no engine, and tested no game made with one. The rough prototype is one web page with no engine, so it says nothing about any engine. The team has run its version 5 only in headless Chromium on Linux, with scripted checks at 16 window sizes. No other device, screen reader or player outside the team has tested it. Before that, the team made three limited checks, for architecture, accessibility and interface. Only one tested saving: it used a blank page to compare [ways of saving](architecture-options.md#saving-in-a-browser). None ran an engine or any part of BAKAS. All engine claims come from documentation, source code and issue reports. We measured only download sizes, from files that Godot and Flutter publish, and the size of the prototype's [object patches](#object-layers-add-little-if-they-are-cut-to-size). A finished game will differ.
+1. We ran no engine, and tested no game made with one. The rough private preview is one web page with no engine, so it says nothing about how an engine would perform. Agents have tested its current version by script: in Chromium at desktop and phone sizes, in a Linux build of WebKit at phone sizes only, and in Safari in an iPhone simulator, where touch was not proven. They did not run it in Firefox or in Safari on a Mac. The team has not tested it on a real phone or with a screen reader, and no player has tested it. Separately, the team made three limited checks, for architecture, accessibility and interface. Only one tested saving: it used a blank page to compare [ways of saving](architecture-options.md#saving-in-a-browser). None ran an engine or any part of BAKAS. All engine claims come from documentation, source code and issue reports. We measured only download sizes, from files that Godot, Flutter and Electron publish, and the size of the prototype's [object patches](#object-layers-add-little-if-they-are-cut-to-size). A finished game will differ.
 2. We did not reproduce any reported fault or fix: the desktop screen reader lag, Flutter's desktop faults, the browser memory growth, the VoiceOver bug on iPhone or the Android crash.
 3. Nobody has tried a page layer for screen readers with BAKAS. The only evidence that it can work is one small add-on and its author's own report.
 4. Loading time, battery use and the memory of each engine are unknown. So is the size of a Unity browser build.
@@ -361,10 +429,11 @@ These are judgments, without the same research.
 7. The bits per pixel, cutscene picture size, number of layers, minutes of speech and music, and size of fonts and screens are assumptions. Only rough prototype art and sound exist. We have [sizes for its object patches](#object-layers-add-little-if-they-are-cut-to-size) from one scene, and have not measured the rest.
 8. We did not check picture size limits on real laptops, and we did not confirm the largest picture size on the A07 or the density it reports.
 9. We did not check Apple's download size limits. Our search for speech in Unity was brief.
+10. We did not research the browser-made game as fully as the three toolkits. We have not wrapped it as a desktop app, or checked its memory, smoothness, full screen, saving or stores there. The wrapper's size is Electron 45.8.3's own [download][w-electronfiles] for 64-bit Windows (159 MB), before the game is added. That is the compressed size, like Godot's 37 MB. For Linux it is 124 MB, and for newer Macs 121 MB. Electron 45 needs [macOS 13 or later][w-electronreadme]. Godot asks for the same on newer Macs, but [runs from macOS 11 on Intel Macs][g-sys]. Electron supports only its [latest three major versions][w-electronsupport] and releases one every eight weeks, so the wrapper would need regular updates.
 
 ## Sources
 
-All opened on 27 Dec 2026. The makers' own pages are strong evidence for what they claim to support, and weak evidence for how well it works. The Research Lead assigns `SRC-` numbers.
+All opened on 27 Dec 2026, except Electron's pages, opened on 31 Dec 2026. The makers' own pages are strong evidence for what they claim to support, and weak evidence for how well it works. The Research Lead assigns `SRC-` numbers.
 
 [g-48]: https://godotengine.org/releases/4.8/
 [g-policy]: https://docs.godotengine.org/en/stable/about/release_policy.html
@@ -456,3 +525,6 @@ All opened on 27 Dec 2026. The makers' own pages are strong evidence for what th
 [w-autoplay]: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
 [w-webgl]: https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices
 [w-electron]: https://www.electronjs.org/docs/latest/
+[w-electronfiles]: https://github.com/electron/electron/releases/tag/v45.8.3
+[w-electronreadme]: https://github.com/electron/electron/blob/v45.8.3/README.md#platform-support
+[w-electronsupport]: https://github.com/electron/electron/blob/v45.8.3/docs/tutorial/electron-timelines.md
